@@ -1,0 +1,162 @@
+-- 1. Tablas independientes (Catálogos y maestros)
+CREATE TABLE marca (
+    id_marca     BIGINT NOT NULL,
+    nombre_marca VARCHAR(100) NOT NULL,
+    descripcion  TEXT,
+    CONSTRAINT marca_pk PRIMARY KEY (id_marca)
+);
+
+CREATE TABLE modelo (
+    id_modelo     BIGINT NOT NULL,
+    nombre_modelo VARCHAR(100) NOT NULL,
+    descripcion   TEXT,
+    CONSTRAINT modelo_pk PRIMARY KEY (id_modelo)
+);
+
+CREATE TABLE usuario (
+    id_usuario     BIGINT NOT NULL,
+    nombre_usuario VARCHAR(50) NOT NULL,
+    passwd         VARCHAR(255) NOT NULL,
+    correo         VARCHAR(100) NOT NULL,
+    CONSTRAINT usuario_pk PRIMARY KEY (id_usuario)
+);
+
+CREATE TABLE mecanico (
+    id_mecanico     BIGINT NOT NULL,
+    nombre_mecanico VARCHAR(100) NOT NULL,
+    CONSTRAINT mecanico_pk PRIMARY KEY (id_mecanico)
+);
+
+CREATE TABLE motivo (
+    id_motivo     BIGINT NOT NULL,
+    nombre_motivo VARCHAR(100) NOT NULL,
+    descripcion   TEXT,
+    CONSTRAINT motivo_pk PRIMARY KEY (id_motivo)
+);
+
+CREATE TABLE estado (
+    id_estado     BIGINT NOT NULL,
+    nombre_estado VARCHAR(50) NOT NULL,
+    descripcion   TEXT,
+    CONSTRAINT estado_pk PRIMARY KEY (id_estado)
+);
+
+CREATE TABLE metodo_de_pago (
+    id_metodo_pago BIGINT NOT NULL,
+    nombre_metodo  VARCHAR(50) NOT NULL,
+    descripcion    TEXT,
+    CONSTRAINT metodo_de_pago_pk PRIMARY KEY (id_metodo_pago)
+);
+
+CREATE TABLE accion (
+    id_accion     BIGINT NOT NULL,
+    nombre_accion VARCHAR(50) NOT NULL,
+    descripcion   TEXT,
+    CONSTRAINT accion_pk PRIMARY KEY (id_accion)
+);
+
+-- 2. Tablas dependientes
+CREATE TABLE cliente (
+    id_cliente      BIGINT NOT NULL,
+    nombre          VARCHAR(100) NOT NULL,
+    numero_telefono BIGINT,
+    correo          VARCHAR(100),
+    direccion       VARCHAR(200),
+    id_usuario      BIGINT NOT NULL,
+    rut             VARCHAR(15) NOT NULL,
+    CONSTRAINT cliente_pk PRIMARY KEY (id_cliente)
+);
+
+CREATE TABLE vehiculo (
+    id_vehiculo      VARCHAR(20) NOT NULL,
+    id_marca         BIGINT NOT NULL,
+    id_cliente       BIGINT NOT NULL,
+    kilometraje      INTEGER,
+    es_a_combustion  CHAR(1) NOT NULL,
+    es_manual        CHAR(1) NOT NULL,
+    patente          VARCHAR(15) NOT NULL,
+    anio_fabricacion VARCHAR(4),
+    id_modelo        BIGINT NOT NULL,
+    CONSTRAINT vehiculo_pk PRIMARY KEY (id_vehiculo)
+);
+
+CREATE TABLE agenda (
+    id_agenda        BIGINT NOT NULL,
+    fecha_agenda     DATE NOT NULL,
+    hora_agenda      TIMESTAMPTZ NOT NULL,
+    id_vehiculo      VARCHAR(20) NOT NULL,
+    id_estado        BIGINT NOT NULL,
+    id_motivo        BIGINT NOT NULL,
+    id_orden_trabajo BIGINT,
+    CONSTRAINT agenda_pk PRIMARY KEY (id_agenda)
+);
+
+CREATE TABLE orden_trabajo (
+    id_orden_trabajo    BIGINT NOT NULL,
+    fecha_ingreso       DATE NOT NULL,
+    fecha_entrega       DATE,
+    diagnostico         TEXT,
+    kilometraje_entrada INTEGER NOT NULL,
+    id_vehiculo         VARCHAR(20) NOT NULL,
+    id_agenda           BIGINT,
+    id_mecanico         BIGINT NOT NULL,
+    CONSTRAINT orden_trabajo_pk PRIMARY KEY (id_orden_trabajo)
+);
+
+CREATE TABLE servicios_orden (
+    id_detalle       BIGINT NOT NULL,
+    nombre_servicio  VARCHAR(100) NOT NULL,
+    valor_servicio   NUMERIC(12, 2) NOT NULL,
+    descripcion      TEXT,
+    id_orden_trabajo BIGINT NOT NULL,
+    CONSTRAINT servicios_orden_pk PRIMARY KEY (id_detalle)
+);
+
+CREATE TABLE repuestos (
+    id_repuesto      BIGINT NOT NULL,
+    nombre_repuesto  VARCHAR(100) NOT NULL,
+    descripcion      TEXT,
+    id_orden_trabajo BIGINT NOT NULL,
+    cantidad         INTEGER NOT NULL,
+    valor_unitario   NUMERIC(12, 2) NOT NULL,
+    CONSTRAINT repuestos_pk PRIMARY KEY (id_repuesto)
+);
+
+CREATE TABLE estado_orden (
+    id_estado_orden  BIGINT NOT NULL,
+    nombre_estado    VARCHAR(50) NOT NULL,
+    descripcion      TEXT,
+    id_orden_trabajo BIGINT NOT NULL,
+    CONSTRAINT estado_orden_pk PRIMARY KEY (id_estado_orden)
+);
+
+CREATE TABLE historial_orden_trabajo (
+    id_historial_ot  BIGINT NOT NULL,
+    estado_anterior  VARCHAR(50) NOT NULL,
+    fecha_cambio     DATE NOT NULL,
+    observacion      TEXT,
+    id_orden_trabajo BIGINT NOT NULL,
+    CONSTRAINT historial_orden_trabajo_pk PRIMARY KEY (id_historial_ot)
+);
+
+CREATE TABLE pago (
+    id_pago          BIGINT NOT NULL,
+    codigo_pago      BIGINT NOT NULL,
+    id_orden_trabajo BIGINT NOT NULL,
+    pagado           CHAR(1) NOT NULL,
+    id_metodo_pago   BIGINT NOT NULL,
+    monto_a_pagar    NUMERIC(12, 2) NOT NULL,
+    fecha_pago       DATE,
+    CONSTRAINT pago_pk PRIMARY KEY (id_pago)
+);
+
+CREATE TABLE historial_pagos (
+    id_historial_pago BIGINT NOT NULL,
+    monto_registrado  NUMERIC(12, 2) NOT NULL,
+    estadi_pago       CHAR(1) NOT NULL,
+    fecha_registro    DATE NOT NULL,
+    motivo_cambio     TEXT,
+    id_accion         BIGINT NOT NULL,
+    id_pago           BIGINT NOT NULL,
+    CONSTRAINT historial_pagos_pk PRIMARY KEY (id_historial_pago)
+);
