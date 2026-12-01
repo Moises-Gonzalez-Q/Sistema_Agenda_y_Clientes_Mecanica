@@ -1,0 +1,70 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="6CC62980-AC98-4F12-0136-A23AAA6CCE6B" name="ACCION">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:53:34 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_accion" id="00D98578-7E50-9149-A693-ACD2F01B78E0">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:53:44 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="nombre_accion" id="00BB4E70-9499-62C9-00B8-C762F053D0BE">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:54:01 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="descripcion" id="6AE9FA30-5CA1-3E13-52A6-E164F818C3EE">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:54:31 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT040</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="60688C66-32B8-BEBA-F939-1584B92D1492" name="ACCION PK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:53:59 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>00D98578-7E50-9149-A693-ACD2F01B78E0</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

@@ -1,0 +1,80 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="544D4E45-E7B9-7862-62AD-EF71D2A5F433" name="USUARIO">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 02:57:49 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_usuario" id="05E41D37-7973-E231-E663-C1E42E424EAD">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 02:57:57 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="nombre_usuario" id="FEB0D3E3-8529-C8C1-89D4-6D24C121CB07">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 02:58:38 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="passwd" id="B1DADE38-9BC3-5F14-9B63-1A3C94210F8A">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 02:58:54 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="correo" id="87A4DC0E-F2EC-2211-3383-6DC8209486D4">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 02:59:05 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="288C8CBA-8C39-9324-C435-2E8D2F30082E" name="USUARIO PK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 02:59:42 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>05E41D37-7973-E231-E663-C1E42E424EAD</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

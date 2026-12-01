@@ -1,0 +1,48 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="E3DDC30A-5921-2C21-7A29-7433E3612B4B" name="MECANICO">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>BAC36DC2-76ED-8287-C456-981918AFD9F3</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_mecanico" id="1C7E48C7-52BB-1F59-DC45-DB58797DDEED">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>1E1B3229-316D-0A71-7A9B-62262829CB93</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nombre_mecanico" id="903D40E2-A3BC-70AD-4A65-66FC36550052">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>157D62B5-2915-8AE6-497B-51E7EA37ABB0</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="D172AD0F-5430-FFC7-3C3E-6D62BDEBE73C" name="MECANICO_PK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>21A78F17-AC44-8695-E41F-021C8DACF456</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="1C7E48C7-52BB-1F59-DC45-DB58797DDEED"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="64DFAAD3-90F6-1286-BE95-8452A2036F0C" containerWithKeyObject="36F3240A-4883-61F5-1A16-C6605DD61019" localFKIndex="43C3BC1F-B387-6275-7D72-4F11C31B9322" name="ORDEN_TRABAJO_AGENDA_FK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>C75A58DC-E63A-4E33-7B2E-CF0DB9FA7E45</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<referredTableLongName>AGENDA</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>52AA76A5-A4D6-32CB-560C-0BBADD5656E4</referredTableID>
+<keyObject>6F1463DF-6041-FC02-FC45-AC4BADD43B50</keyObject>
+<referredKeyID>6F1463DF-6041-FC02-FC45-AC4BADD43B50</referredKeyID>
+<mandatory>false</mandatory>
+<refColNames>id_agenda</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

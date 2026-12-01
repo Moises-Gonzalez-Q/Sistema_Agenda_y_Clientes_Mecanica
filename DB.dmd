@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="DB" id="3B69955F-F46B-AF7E-9363-D3C78AADAFE5" version="3.5">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 02:51:11 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>3B69955F-F46B-AF7E-9363-D3C78AADAFE5</designId>
+</OSDM_Design>

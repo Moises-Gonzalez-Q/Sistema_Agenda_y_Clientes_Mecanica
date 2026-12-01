@@ -1,0 +1,60 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="C9ACC090-AD30-4ABB-B3D2-10E19E569694" name="METODO_DE_PAGO">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>B534AFE8-088C-F35E-FDFC-40F662204751</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_metodo_pago" id="8433FF5C-C1B6-D5B2-B2C4-C1BF5F69A5A8">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>51B89B35-AAFD-38CA-22F9-5251C07C471F</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nombre_metodo" id="FA40E0E4-A5AF-A790-6680-8F32F0825129">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>1658FE7F-41ED-FF8C-7D63-EFF8EC71EBFD</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="descripcion" id="943D2E9E-6AC9-D9E2-4257-F4D21CAB9033">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>C3ED155D-8DEC-DF2C-9F7E-397BC9EA0941</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT040</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="0CBBB769-8AD4-5C8A-F424-EEEB8FD51B16" name="METODO_DE_PAGO_PK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>1FF54380-21EB-70FE-CAA2-B51339E1C17B</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="8433FF5C-C1B6-D5B2-B2C4-C1BF5F69A5A8"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

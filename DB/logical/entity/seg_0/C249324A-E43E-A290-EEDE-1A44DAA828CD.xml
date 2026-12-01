@@ -1,0 +1,126 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="C249324A-E43E-A290-EEDE-1A44DAA828CD" name="AGENDA">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:10:01 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_agenda" id="5528BECD-D41C-8371-2674-9333DFE4F69C">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:10:06 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="fecha_agenda" id="0DD8F03A-158F-71E3-32B2-86EFEC958FF9">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:10:17 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="hora_agenda" id="6E85DF84-1FFF-32E1-21A0-4EA7AC406642">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:10:46 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT046</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_vehiculo" id="732CEE8D-D6AD-2F21-07C9-48B3CE5E80C3">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:14:24 UTC</createdTime>
+<generatorID>7D8D1540-1D2B-9C6A-99FA-EA071EE5FBD7</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<referedAttribute>CF3832D6-DDDA-4B25-F3CC-7EEEB4578A41</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_estado" id="D313C99E-FD4B-D31E-0F04-9F18FB037F0F">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:18:44 UTC</createdTime>
+<generatorID>37821099-DB4C-A937-A046-577D8AC7ED96</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<referedAttribute>5DF32F88-CE36-2F2F-26A2-528C07B10758</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_motivo" id="78C1A5D1-D95C-AC11-B5C7-B85250579C48">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:18:52 UTC</createdTime>
+<generatorID>4500DA63-7E94-A7E4-6330-4F623691385D</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<referedAttribute>0E2B869C-EA1C-2F66-4BDB-25D04FBFE78E</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_orden_trabajo" id="CA087009-5643-99BB-739E-6B64213D57F1">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:39:15 UTC</createdTime>
+<generatorID>C75A58DC-E63A-4E33-7B2E-CF0DB9FA7E45</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<referedAttribute>6B313FB1-1670-AB6E-4FD8-3E9CB27F852C</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="1176F980-A7C8-CB9C-510E-B8DA349A2F6F" name="AGENDA PK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:10:15 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>5528BECD-D41C-8371-2674-9333DFE4F69C</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

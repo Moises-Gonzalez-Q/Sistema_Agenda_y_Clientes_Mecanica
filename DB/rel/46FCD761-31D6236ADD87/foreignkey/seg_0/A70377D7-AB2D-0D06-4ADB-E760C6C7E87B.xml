@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="A70377D7-AB2D-0D06-4ADB-E760C6C7E87B" containerWithKeyObject="66E27237-6CC3-4796-3720-4AB8FA0EED2C" localFKIndex="45D71660-D2D3-605B-C952-2FD72EB0A3D3" name="HISTORIAL_ORDEN_TRABAJO_ORDEN_TRABAJO_FK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>E711D00C-C992-E6B5-CFB1-8E11AEA2F1E9</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<referredTableLongName>ORDEN_TRABAJO</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>36F3240A-4883-61F5-1A16-C6605DD61019</referredTableID>
+<keyObject>E84C1397-BDF3-6F72-4DFB-17F1D677AAC1</keyObject>
+<referredKeyID>E84C1397-BDF3-6F72-4DFB-17F1D677AAC1</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_orden_trabajo</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

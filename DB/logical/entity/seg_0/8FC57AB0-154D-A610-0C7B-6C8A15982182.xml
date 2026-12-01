@@ -1,0 +1,123 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="8FC57AB0-154D-A610-0C7B-6C8A15982182" name="PAGO">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:32:51 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_pago" id="DBD4266C-DE06-7241-239C-A86662A5E7EA">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:32:57 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="codigo_pago" id="28A303A5-B54B-D325-D1FC-22FA0D8FEE8B">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:33:12 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_orden_trabajo" id="FE7324BE-84A2-5EF9-0701-74A555AE9B3E">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:34:40 UTC</createdTime>
+<generatorID>4CD46CDC-F98B-5673-BB84-10293E146833</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<referedAttribute>6B313FB1-1670-AB6E-4FD8-3E9CB27F852C</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="pagado" id="EB4C9D8F-E73B-927B-2875-5A4F468CAEC4">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:36:07 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_metodo_pago" id="27CF63C1-C707-45AF-1FE1-B2DE358D39E1">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:37:44 UTC</createdTime>
+<generatorID>D8498802-BD87-20EB-B962-0EF357C558C8</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<referedAttribute>51B89B35-AAFD-38CA-22F9-5251C07C471F</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="monto_a_pagar" id="A3A6FDC9-BC82-C471-EA0B-9ED2101B1DF6">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:40:22 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="fecha_pago" id="62FBD71B-A56A-1FDF-42C0-359497570D31">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:40:51 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="A0928EAA-685B-9963-0E67-14EA824C54B4" name="PAGO PK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:33:07 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<engineerTo>
+<item key="46FCD761-C01E-4944-F39D-31D6236ADD87" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>DBD4266C-DE06-7241-239C-A86662A5E7EA</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="42C12B33-45FD-1897-5814-85E4F661A435" containerWithKeyObject="52AA76A5-A4D6-32CB-560C-0BBADD5656E4" localFKIndex="F41958DC-30B2-8BF5-5D6F-9B8460B46BA7" name="AGENDA_MOTIVO_FK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>4500DA63-7E94-A7E4-6330-4F623691385D</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<referredTableLongName>MOTIVO</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>2735AF6F-349B-B0FE-7BAD-27061C6988B7</referredTableID>
+<keyObject>45E3E18F-AC34-0684-BADF-5EC918E28FA4</keyObject>
+<referredKeyID>45E3E18F-AC34-0684-BADF-5EC918E28FA4</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_motivo</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

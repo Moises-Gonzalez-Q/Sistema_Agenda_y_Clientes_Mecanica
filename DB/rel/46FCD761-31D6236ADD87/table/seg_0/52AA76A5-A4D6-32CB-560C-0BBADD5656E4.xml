@@ -1,0 +1,175 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="52AA76A5-A4D6-32CB-560C-0BBADD5656E4" name="AGENDA">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>C249324A-E43E-A290-EEDE-1A44DAA828CD</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_agenda" id="FC8B284F-438A-41BB-E410-27FBCAA1EACD">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>5528BECD-D41C-8371-2674-9333DFE4F69C</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="fecha_agenda" id="0362BFD5-B87B-3DA8-7D38-6D7F9A52A611">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>0DD8F03A-158F-71E3-32B2-86EFEC958FF9</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="hora_agenda" id="BFD36E43-1DD7-B5F3-2346-67BEABE92A39">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>6E85DF84-1FFF-32E1-21A0-4EA7AC406642</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT046</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="id_vehiculo" id="B170B47A-3E6E-0AE8-F6AB-BB9722197650">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>732CEE8D-D6AD-2F21-07C9-48B3CE5E80C3</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="A8EC4F7F-6A81-9E83-5E0F-E09EBAD1F8B2" referredColumn="CAE2951B-1365-95E0-9D4B-4AF4B5A315E7"/>
+</associations>
+</Column>
+<Column name="id_estado" id="78943068-9C8B-D39D-9C37-02B7F1D70A9C">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>D313C99E-FD4B-D31E-0F04-9F18FB037F0F</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="90839880-A0AF-5BB6-4812-D1F7B61475A2" referredColumn="044BDE40-2B5E-98C4-E201-0AFF80D1273E"/>
+</associations>
+</Column>
+<Column name="id_motivo" id="1DDDA49C-7C2C-B461-3290-48E698A13D47">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>78C1A5D1-D95C-AC11-B5C7-B85250579C48</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="42C12B33-45FD-1897-5814-85E4F661A435" referredColumn="A2DF0299-B716-90CF-6279-9C9E1F80EB1E"/>
+</associations>
+</Column>
+<Column name="id_orden_trabajo" id="A6ACDB44-A9D2-B814-A3D4-E656D718A8C0">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>CA087009-5643-99BB-739E-6B64213D57F1</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="456179F4-15FE-861D-2637-C8AF57401A6F" referredColumn="C7F46156-457A-1664-A6FA-0A259D21A456"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="6F1463DF-6041-FC02-FC45-AC4BADD43B50" name="AGENDA_PK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>1176F980-A7C8-CB9C-510E-B8DA349A2F6F</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="FC8B284F-438A-41BB-E410-27FBCAA1EACD"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="9F2E3A97-82C5-2D5E-AAE1-1F15BE670750" name="AGENDA__IDX">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<relationGeneratorID>C75A58DC-E63A-4E33-7B2E-CF0DB9FA7E45</relationGeneratorID>
+<indexColumnUsage>
+<colUsage columnID="A6ACDB44-A9D2-B814-A3D4-E656D718A8C0"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="F41958DC-30B2-8BF5-5D6F-9B8460B46BA7" name="AGENDA_MOTIVO_FK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>4500DA63-7E94-A7E4-6330-4F623691385D</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="1DDDA49C-7C2C-B461-3290-48E698A13D47"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="9439341F-AF12-D222-18D8-D4A7FACAE068" name="AGENDA_ORDEN_TRABAJO_FK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>C75A58DC-E63A-4E33-7B2E-CF0DB9FA7E45</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="A6ACDB44-A9D2-B814-A3D4-E656D718A8C0"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="BDBC2196-5E97-F06D-6D76-3AD9A15682B4" name="AGENDA_VEHICULO_FK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>7D8D1540-1D2B-9C6A-99FA-EA071EE5FBD7</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="B170B47A-3E6E-0AE8-F6AB-BB9722197650"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="3F2D72A1-F327-3DB9-BFDF-E117C5182D08" name="AGENDA_ESTADO_FK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-01 03:56:54 UTC</createdTime>
+<generatorID>37821099-DB4C-A937-A046-577D8AC7ED96</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="78943068-9C8B-D39D-9C37-02B7F1D70A9C"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>
