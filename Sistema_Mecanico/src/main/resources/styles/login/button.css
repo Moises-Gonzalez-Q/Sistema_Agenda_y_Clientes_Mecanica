@@ -1,0 +1,24 @@
+/*>>>>>> ESTILO GENERAL <<<<<<*/
+
+/*Estado normal del boton*/
+#btnIngresar {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+
+/*>>>>>> REACTIVIDAD <<<<<<*/
+
+/* Iluminacion al pasar por encima*/
+#btnIngresar:hover {
+    -fx-background-color: #3b82f6;
+    -fx-effect: dropshadow(three-pass-box, rgba(59, 130, 246, 0.6), 12, 0, 0, 0);
+}
+
+/* Cuando haces clic */
+#btnIngresar:pressed {
+    -fx-background-color: #1d4ed8;
+}
