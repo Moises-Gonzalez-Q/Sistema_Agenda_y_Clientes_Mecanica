@@ -4,15 +4,11 @@ package dao;
 import config.ConexionBD;
 import model.login.UsuarioLogin;
 
-import javax.xml.transform.Result;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
 
-public class LoginJdbc {
+public class LoginJdbcDAO {
 
     public boolean validarLogin(UsuarioLogin usuarioLogin) {
         String sql = "SELECT u.id_usuario " +

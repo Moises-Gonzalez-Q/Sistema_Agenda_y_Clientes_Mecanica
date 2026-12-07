@@ -1,6 +1,6 @@
 package controller;
 
-import dao.LoginJdbc;
+import dao.LoginJdbcDAO;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -26,7 +26,7 @@ public class LoginController {
     @FXML
     private TextField tfUsuario;
 
-    private final LoginJdbc loginJdbc = new LoginJdbc();
+    private final LoginJdbcDAO loginJdbc = new LoginJdbcDAO();
     @FXML
     void iniciarSesion(ActionEvent event) {
 
