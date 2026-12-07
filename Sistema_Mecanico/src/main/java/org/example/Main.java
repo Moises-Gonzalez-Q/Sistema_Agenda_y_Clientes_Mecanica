@@ -5,11 +5,17 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import java.util.TimeZone;
 
 import java.io.IOException;
 import java.net.URL;
 
 public class Main extends Application {
+
+    static {
+        //Zona horaria independiente, soluciona dependencia de la zona horaria que causa errores de conexion en la DB
+        TimeZone.setDefault(TimeZone.getTimeZone("America/Santiago"));
+    }
 
     @Override
     public void start(Stage primaryStage) throws IOException {

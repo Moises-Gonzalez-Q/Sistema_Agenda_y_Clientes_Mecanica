@@ -1,0 +1,57 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="2D47E24F-503B-BE82-2756-ECF2145E3D74" name="ESTADO_EMPRESA">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-06 21:49:04 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<ordsAlias>table_20</ordsAlias>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_estado" id="E550ADB2-3AC2-C353-075A-02D984987D36">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-06 21:49:19 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nombre_estado" id="0E8804B5-E5D4-DC72-85E5-7FAF8EE3378E">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-06 21:49:36 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100</dataTypeSize>
+<ownDataTypeParameters>100,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="descripcion" id="3C5BE094-93F8-02F6-68F0-D30BD2631AD3">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-06 21:50:16 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT040</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="15112B99-EF36-576F-AF3A-B0D7B1D7129B" name="ESTADO_EMPRESA_PK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-06 21:49:19 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="E550ADB2-3AC2-C353-075A-02D984987D36"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

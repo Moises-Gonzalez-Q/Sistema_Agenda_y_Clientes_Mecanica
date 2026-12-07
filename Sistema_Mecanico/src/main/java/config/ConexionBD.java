@@ -6,6 +6,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
+import java.util.TimeZone;
 
 public class ConexionBD {
 
@@ -14,6 +15,9 @@ public class ConexionBD {
     private static String password;
 
     static {
+        //Zona horaria independiente, soluciona dependencia de la zona horaria que causa errores de conexion en la DB
+        TimeZone.setDefault(TimeZone.getTimeZone("America/Santiago"));
+
         try (InputStream input = ConexionBD.class.getClassLoader().getResourceAsStream("db.properties")) {
             if (input == null) {
                 throw new RuntimeException("No se encontró el archivo db.properties en resources");

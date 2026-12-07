@@ -1,0 +1,69 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="CA8A6E0B-DD79-A924-C81C-0E751F77A150" name="EMPRESA">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-06 21:05:57 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<ordsAlias>table_19</ordsAlias>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_empresa" id="37B74DA5-639B-BF67-EFA4-1DDDB34076DF">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-06 21:06:21 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>999</dataTypePrecision>
+<ownDataTypeParameters>,999,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nombre_empresa" id="35CFFF09-550F-5AB2-959E-5358AA0259B4">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-06 21:06:36 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>60</dataTypeSize>
+<ownDataTypeParameters>60,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="razon_social" id="8D121641-5A67-5168-E427-2D84E2AE88AB">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-06 21:06:51 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100</dataTypeSize>
+<ownDataTypeParameters>100,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="correo" id="A1507ABF-2495-20E2-12BD-070F4CE792A7">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-06 21:07:04 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>150</dataTypeSize>
+<ownDataTypeParameters>150,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="DF5A0FBA-6A5C-DAC3-AE3F-54822AC657F9" name="EMPRESA_PK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-06 21:06:21 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="37B74DA5-639B-BF67-EFA4-1DDDB34076DF"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>
