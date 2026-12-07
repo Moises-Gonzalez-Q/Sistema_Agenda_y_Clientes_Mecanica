@@ -20,7 +20,7 @@ public class LoginJdbc {
                 "INNER JOIN empresa e ON u.id_empresa = e.id_empresa " +
                 "WHERE e.nombre_empresa = ? " +
                 "AND u.nombre_usuario = ? " +
-                "AND u.contrasena = ?";
+                "AND u.passwd = ?";
 
         try (Connection conexion = ConexionBD.obtenerConexion();
              PreparedStatement ps = conexion.prepareStatement(sql)) {

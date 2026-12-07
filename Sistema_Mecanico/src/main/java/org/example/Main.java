@@ -1,20 +1,33 @@
 package org.example;
 
-import config.ConexionBD;
-import java.sql.Connection;
-import java.sql.SQLException;
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 
-public class Main {
-    public static void main(String[] args) {
-        try (Connection conn = ConexionBD.obtenerConexion()) {
-            if (conn != null && !conn.isClosed()) {
-                System.out.println("¡Conexión exitosa a PostgreSQL!");
-            }
-        } catch (SQLException e) {
-            System.err.println("Error al conectar con la base de datos:");
-            e.printStackTrace();
+import java.io.IOException;
+import java.net.URL;
+
+public class Main extends Application {
+
+    @Override
+    public void start(Stage primaryStage) throws IOException {
+        URL fxmlLocation = getClass().getResource("/view/ui-login.fxml");
+        if (fxmlLocation == null) {
+            throw new RuntimeException("No se encontró /view/ui-login.fxml en resources");
         }
 
+        Parent root = FXMLLoader.load(fxmlLocation);
+        Scene scene = new Scene(root);
 
+        primaryStage.setTitle("Sistema Mecánico - Iniciar Sesión");
+        primaryStage.setScene(scene);
+        primaryStage.setResizable(false);
+        primaryStage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
     }
 }
