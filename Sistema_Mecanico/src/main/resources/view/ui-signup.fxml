@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+
+<BorderPane fx:id="bpContenedorPrincipal" minHeight="720.0" minWidth="1000.0" prefHeight="740.0" prefWidth="1200.0" stylesheets="@../styles/login/ui-singup.css" xmlns="http://javafx.com/javafx/23.0.2" xmlns:fx="http://javafx.com/fxml/1">
+   <center>
+      <TitledPane fx:id="tpPanelRegistroInicial" animated="false" collapsible="false" text="Configuración de Registro Inicial">
+         <content>
+            <AnchorPane fx:id="apContenedorRegistro" minHeight="0.0" minWidth="0.0">
+               <children>
+                  <VBox fx:id="vbContenedorVertical" alignment="TOP_LEFT" spacing="18.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="170.0" AnchorPane.topAnchor="0.0">
+                     <children>
+                        <TitledPane fx:id="tpDatosEmpresa" animated="false" collapsible="false" text="Datos de la Empresa">
+                           <content>
+                              <GridPane fx:id="gpDatosEmpresa" hgap="16.0" maxWidth="1.7976931348623157E308" styleClass="formulario" vgap="12.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints maxWidth="170.0" minWidth="140.0" prefWidth="150.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" minWidth="240.0" />
+                                 </columnConstraints>
+                                 <rowConstraints>
+                                    <RowConstraints minHeight="40.0" prefHeight="40.0" />
+                                    <RowConstraints minHeight="40.0" prefHeight="40.0" />
+                                    <RowConstraints minHeight="40.0" prefHeight="40.0" />
+                                 </rowConstraints>
+                                 <children>
+                                    <Label fx:id="lbNombreEmpresa" text="Nombre Empresa:" GridPane.halignment="RIGHT" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <TextField fx:id="tfNombreEmpresa" promptText="Tech Solutions S.A." GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    <Label fx:id="lbRazonSocial" text="Razón Social:" GridPane.halignment="RIGHT" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                    <TextField fx:id="tfRazonSocial" promptText="Tech Solutions S.A. de C.V." GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <Label fx:id="lbCorreoEmpresa" text="Correo Empresa:" GridPane.halignment="RIGHT" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                    <TextField fx:id="tfCorreoEmpresa" promptText="contacto@techsolutions.com" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                 </children>
+                              </GridPane>
+                           </content>
+                        </TitledPane>
+                        <TitledPane fx:id="tpDatosAdministrador" animated="false" collapsible="false" text="Datos del Usuario Administrador">
+                           <content>
+                              <GridPane fx:id="gpDatosAdministrador" hgap="16.0" maxWidth="1.7976931348623157E308" styleClass="formulario" vgap="12.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints maxWidth="170.0" minWidth="140.0" prefWidth="150.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" minWidth="240.0" />
+                                 </columnConstraints>
+                                 <rowConstraints>
+                                    <RowConstraints minHeight="40.0" prefHeight="40.0" />
+                                    <RowConstraints minHeight="40.0" prefHeight="40.0" />
+                                    <RowConstraints minHeight="40.0" prefHeight="40.0" />
+                                 </rowConstraints>
+                                 <children>
+                                    <Label fx:id="lbNombreUsuario" text="Nombre Usuario:" GridPane.halignment="RIGHT" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <TextField fx:id="tfNombreUsuario" promptText="admin_tech" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    <Label fx:id="lbContrasena" text="Contraseña:" GridPane.halignment="RIGHT" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                    <HBox fx:id="hbContrasena" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                       <children>
+                                          <PasswordField fx:id="pfContrasena" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" promptText="Mínimo 8 caracteres" HBox.hgrow="ALWAYS" />
+                                          <Button fx:id="btnMostrarContrasena" mnemonicParsing="false" accessibleText="Mostrar u ocultar contraseña" text="Mostrar contraseña">
+                                          </Button>
+                                       </children>
+                                    </HBox>
+                                    <Label fx:id="lbCorreoAdministrador" text="Correo:" GridPane.halignment="RIGHT" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                    <TextField fx:id="tfCorreoAdministrador" promptText="admin@techsolutions.com" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                 </children>
+                              </GridPane>
+                           </content>
+                        </TitledPane>
+                     </children>
+                  </VBox>
+                  <ImageView fitHeight="116.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true" styleClass="logo-marca" AnchorPane.rightAnchor="8.0" AnchorPane.topAnchor="4.0">
+                     <image>
+                        <Image url="@../img/Logo1.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </AnchorPane>
+         </content>
+      </TitledPane>
+   </center>
+   <bottom>
+      <HBox fx:id="hbContenedorBotones" alignment="CENTER_RIGHT" spacing="12.0" BorderPane.alignment="CENTER">
+         <children>
+            <Button fx:id="btnCancelar" mnemonicParsing="false" text="Cancelar" />
+            <Button fx:id="btnCrearEmpresaUsuario" alignment="CENTER" mnemonicParsing="false" text="Crear Empresa y Usuario" />
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>
