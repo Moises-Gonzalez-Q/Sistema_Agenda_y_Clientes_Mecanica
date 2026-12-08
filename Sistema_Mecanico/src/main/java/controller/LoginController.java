@@ -7,6 +7,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import model.login.SesionUsuario;
 import model.login.UsuarioLogin;
 
 public class LoginController {
@@ -27,25 +28,36 @@ public class LoginController {
     private TextField tfUsuario;
 
     private final LoginJdbcDAO loginJdbc = new LoginJdbcDAO();
+
+    private SesionUsuario sesionActual;
+
     @FXML
     void iniciarSesion(ActionEvent event) {
 
         String empresa = tfEmpresa.getText().trim();
         String usuario = tfUsuario.getText().trim();
-        String password = tfContraseña.getText().trim();
+        String password = tfContraseña.getText();
 
+        UsuarioLogin usuarioLogin = new UsuarioLogin(usuario, password, empresa);
 
-        UsuarioLogin usuarioLogin = new UsuarioLogin(usuario,password,empresa);
+        try {
+            SesionUsuario sesion = loginJdbc.validarLogin(usuarioLogin);
 
-        try
-        {
-            boolean esValido = loginJdbc.validarLogin(usuarioLogin);
-            if (esValido) {
-                lblMsgLogin.setStyle("-fx-text-fill: green;");
-                lblMsgLogin.setText("Usuario Encontrado");
-            } else {
+            if (sesion == null) {
                 lblMsgLogin.setStyle("-fx-text-fill: red;");
-                lblMsgLogin.setText("Usuario no valido");
+                lblMsgLogin.setText("Usuario o contraseña incorrectos");
+                return;
+            }
+
+            sesionActual = sesion;
+
+            if (sesion.estaPendienteAprobacion()) {
+                lblMsgLogin.setStyle("-fx-text-fill: orange;");
+                lblMsgLogin.setText("Bienvenido " + sesion.getNombreUsuario()
+                        + ". Empresa pendiente de aprobación: acceso limitado");
+            } else {
+                lblMsgLogin.setStyle("-fx-text-fill: green;");
+                lblMsgLogin.setText("Usuario Encontrado: " + sesion.getNombreUsuario());
             }
 
         } catch (RuntimeException e) {
@@ -53,8 +65,5 @@ public class LoginController {
             lblMsgLogin.setText("Error de conexión con la base de datos");
             e.printStackTrace();
         }
-
-
     }
-
 }
