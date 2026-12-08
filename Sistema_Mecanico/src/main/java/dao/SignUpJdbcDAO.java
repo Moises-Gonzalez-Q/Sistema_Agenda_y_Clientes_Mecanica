@@ -9,7 +9,11 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import security.PasswordHasher;
+import java.sql.Statement;
+
 public class SignUpJdbcDAO {
+    private static final long ESTADO_EMPRESA_PENDIENTE = 2L;
 
 
     // TRUE = NOMBRE VÁLIDO (NO EXISTE EL NOMBRE EN LA DB)
@@ -43,13 +47,18 @@ public class SignUpJdbcDAO {
     //TRUE = LOS DATOS DE EMPRESA Y USUARIO SE INGRESARON CORRECTAMENTE
     //FALSE= LOS DATOS DE EMPRESA O SUARIO DIERON PROBLEMA.
     //LOS THROWS INDICARÁN CUÁL FUE EL ERROR
-    public boolean SignUpEmpresaUsuario(EmpresaSignUp empresa, UsuarioSignUp usuario) {
+    public boolean RegistrarEmpresaUsuario(EmpresaSignUp empresa, UsuarioSignUp usuario) {
 
-        String sqlEmpresa = "INSERT INTO empresa(nombre_empresa,razon_social,correo)" +
-                "VALUES(?,?,?)";
+        String sqlEmpresa =
+                "INSERT INTO empresa(nombre_empresa, razon_social, correo, estado_empresa) " +
+                        "VALUES (?, ?, ?, ?)";
 
-        String sqlUsuario = "INSERT INTO usuario(nombre_usuario,passwd,correo,id_empresa)" +
-                "  VALUES(?,?,?,?)";
+        String sqlUsuario =
+                "INSERT INTO usuario(nombre_usuario, passwd, correo, id_empresa) " +
+                        "VALUES (?, ?, ?, ?)";
+
+        String hash = PasswordHasher.hash(usuario.getPasswd());
+
 
         try (Connection conexion = ConexionBD.obtenerConexion()) {
             //setAutoCommit(FALSE) = TRANSACCION MANUAL, TODO SERA TEMPORAL HASTA QUE SE VALIDE
@@ -63,27 +72,27 @@ public class SignUpJdbcDAO {
                 psEmpresa.setString(1, empresa.getNombreEmpresa());
                 psEmpresa.setString(2, empresa.getRazonSocial());
                 psEmpresa.setString(3, empresa.getCorreo());
+                psEmpresa.setLong(4,ESTADO_EMPRESA_PENDIENTE);
                 psEmpresa.executeUpdate();
 
 
                 //RECUPERAR ID GENERADO PARA EMPRESA
-                int idEmpresaGenerado;
+                long idEmpresaGenerado;
+
                 try (ResultSet rsKeys = psEmpresa.getGeneratedKeys()) {
-                    if (rsKeys.next()) {
-                        idEmpresaGenerado = rsKeys.getInt(1);
-                    } else {
+                    if (!rsKeys.next()) {
                         throw new SQLException("No se pudo obtener el ID generado de la empresa");
                     }
-
+                    idEmpresaGenerado = rsKeys.getLong(1);
                 } catch (Exception ex) {
                     throw new RuntimeException(ex);
                 }
 
                 //INSERSION DE USUARIO
                 psUsuario.setString(1, usuario.getNombreUsuario());
-                psUsuario.setString(2, usuario.getPasswd());
+                psUsuario.setString(2, hash);
                 psUsuario.setString(3, usuario.getCorreo());
-                psUsuario.setInt(4, idEmpresaGenerado);
+                psUsuario.setLong(4, idEmpresaGenerado);
                 psUsuario.executeUpdate();
 
                 conexion.commit();
