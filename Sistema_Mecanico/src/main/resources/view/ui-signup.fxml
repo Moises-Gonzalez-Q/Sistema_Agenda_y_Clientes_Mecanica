@@ -15,8 +15,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-
-<BorderPane fx:id="bpContenedorPrincipal" minHeight="720.0" minWidth="1000.0" prefHeight="740.0" prefWidth="1200.0" stylesheets="@../styles/login/ui-singup.css" xmlns="http://javafx.com/javafx/23.0.2" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane fx:id="bpContenedorPrincipal" minHeight="720.0" minWidth="1000.0" prefHeight="740.0" prefWidth="1200.0" stylesheets="@../styles/login/ui-singup.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.SignUpController">
    <center>
       <TitledPane fx:id="tpPanelRegistroInicial" animated="false" collapsible="false" text="Configuración de Registro Inicial">
          <content>
@@ -37,11 +36,11 @@
                                     <RowConstraints minHeight="40.0" prefHeight="40.0" />
                                  </rowConstraints>
                                  <children>
-                                    <Label fx:id="lbNombreEmpresa" text="Nombre Empresa:" GridPane.halignment="RIGHT" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <Label fx:id="lbNombreEmpresa" text="Nombre Empresa:" GridPane.columnIndex="0" GridPane.halignment="RIGHT" GridPane.rowIndex="0" />
                                     <TextField fx:id="tfNombreEmpresa" promptText="Tech Solutions S.A." GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                                    <Label fx:id="lbRazonSocial" text="Razón Social:" GridPane.halignment="RIGHT" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                    <Label fx:id="lbRazonSocial" text="Razón Social:" GridPane.columnIndex="0" GridPane.halignment="RIGHT" GridPane.rowIndex="1" />
                                     <TextField fx:id="tfRazonSocial" promptText="Tech Solutions S.A. de C.V." GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                                    <Label fx:id="lbCorreoEmpresa" text="Correo Empresa:" GridPane.halignment="RIGHT" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                    <Label fx:id="lbCorreoEmpresa" text="Correo Empresa:" GridPane.columnIndex="0" GridPane.halignment="RIGHT" GridPane.rowIndex="2" />
                                     <TextField fx:id="tfCorreoEmpresa" promptText="contacto@techsolutions.com" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                                  </children>
                               </GridPane>
@@ -60,17 +59,17 @@
                                     <RowConstraints minHeight="40.0" prefHeight="40.0" />
                                  </rowConstraints>
                                  <children>
-                                    <Label fx:id="lbNombreUsuario" text="Nombre Usuario:" GridPane.halignment="RIGHT" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <Label fx:id="lbNombreUsuario" text="Nombre Usuario:" GridPane.columnIndex="0" GridPane.halignment="RIGHT" GridPane.rowIndex="0" />
                                     <TextField fx:id="tfNombreUsuario" promptText="admin_tech" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                                    <Label fx:id="lbContrasena" text="Contraseña:" GridPane.halignment="RIGHT" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                    <Label fx:id="lbContrasena" text="Contraseña:" GridPane.columnIndex="0" GridPane.halignment="RIGHT" GridPane.rowIndex="1" />
                                     <HBox fx:id="hbContrasena" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1">
                                        <children>
                                           <PasswordField fx:id="pfContrasena" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" promptText="Mínimo 8 caracteres" HBox.hgrow="ALWAYS" />
-                                          <Button fx:id="btnMostrarContrasena" mnemonicParsing="false" accessibleText="Mostrar u ocultar contraseña" text="Mostrar contraseña">
+                                          <Button fx:id="btnMostrarContrasena" accessibleText="Mostrar u ocultar contraseña" mnemonicParsing="false" text="Mostrar contraseña">
                                           </Button>
                                        </children>
                                     </HBox>
-                                    <Label fx:id="lbCorreoAdministrador" text="Correo:" GridPane.halignment="RIGHT" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                    <Label fx:id="lbCorreoAdministrador" text="Correo:" GridPane.columnIndex="0" GridPane.halignment="RIGHT" GridPane.rowIndex="2" />
                                     <TextField fx:id="tfCorreoAdministrador" promptText="admin@techsolutions.com" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                                  </children>
                               </GridPane>

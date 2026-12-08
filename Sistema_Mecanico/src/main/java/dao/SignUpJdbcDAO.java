@@ -66,7 +66,8 @@ public class SignUpJdbcDAO {
 
             conexion.setAutoCommit(false);
 
-            try (PreparedStatement psEmpresa = conexion.prepareStatement(sqlEmpresa);
+            try (PreparedStatement psEmpresa = conexion.prepareStatement(
+                        sqlEmpresa, Statement.RETURN_GENERATED_KEYS);
                  PreparedStatement psUsuario = conexion.prepareStatement(sqlUsuario)) {
                 //INSERSION DE EMPRESA
                 psEmpresa.setString(1, empresa.getNombreEmpresa());
@@ -84,8 +85,6 @@ public class SignUpJdbcDAO {
                         throw new SQLException("No se pudo obtener el ID generado de la empresa");
                     }
                     idEmpresaGenerado = rsKeys.getLong(1);
-                } catch (Exception ex) {
-                    throw new RuntimeException(ex);
                 }
 
                 //INSERSION DE USUARIO
@@ -99,9 +98,13 @@ public class SignUpJdbcDAO {
                 return true;
 
 
-            } catch (SQLException e) {
-                conexion.rollback();
-                throw e;
+            } catch (Exception e) {
+                try {
+                    conexion.rollback();
+                } catch (SQLException rollbackEx) {
+                    e.addSuppressed(rollbackEx);
+                }
+                throw new RuntimeException("Error al registrar empresa y usuario", e);
             }
 
 
