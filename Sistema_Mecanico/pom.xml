@@ -30,6 +30,13 @@
             <version>23.0.2</version>
         </dependency>
 
+        <!-- HASHEO -->
+        <dependency>
+            <groupId>at.favre.lib</groupId>
+            <artifactId>bcrypt</artifactId>
+            <version>0.10.2</version>
+        </dependency>
+
     </dependencies>
     <build>
         <plugins>
