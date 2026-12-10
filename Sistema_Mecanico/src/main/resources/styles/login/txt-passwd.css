@@ -1,0 +1,9 @@
+/* Estado vacío: el promptText "Mi clave segura" se ve a tamaño normal */
+.password-field {
+    -fx-font-size: 13px;
+}
+
+/* Estado con caracteres: los puntos se reducen a 10px */
+.password-field.con-texto {
+    -fx-font-size: 10px;
+}
