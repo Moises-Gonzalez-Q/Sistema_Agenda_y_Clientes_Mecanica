@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+
+
+<AnchorPane fx:id="apSuscripcion" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <VBox alignment="TOP_LEFT" spacing="14.0" style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #e1e6ed; -fx-border-radius: 12; -fx-padding: 32;" AnchorPane.bottomAnchor="28.0" AnchorPane.leftAnchor="28.0" AnchorPane.rightAnchor="28.0" AnchorPane.topAnchor="28.0">
+         <children>
+            <Label text="Suscripción" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1f2a37;" />
+            <Label text="Vista de Suscripción" style="-fx-font-size: 16px; -fx-text-fill: #5b6b80;" />
+            <Separator prefWidth="200.0" />
+            <Label text="Módulo en construcción. Aquí se mostrará el plan contratado, su estado y las opciones de gestión." style="-fx-font-size: 14px; -fx-text-fill: #6b7a8c;" wrapText="true" />
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

@@ -1,0 +1,34 @@
+/* ==========================================================================
+   main-stage.css
+   Estilo base del menú lateral del Main Stage.
+   Se usa la clase .menu-button para que los próximos botones del menú
+   mantengan la misma apariencia.
+   ========================================================================== */
+
+.menu-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-text-fill: #253243;
+    -fx-font-family: "System";
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+    -fx-padding: 12 16;
+    -fx-cursor: hand;
+}
+
+.menu-button:hover {
+    -fx-background-color: #eef2f7;
+}
+
+.menu-button:pressed {
+    -fx-background-color: #e3e9f0;
+}
+
+.menu-button:focused {
+    -fx-border-color: #4a90d9;
+}
