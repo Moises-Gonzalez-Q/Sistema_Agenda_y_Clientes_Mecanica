@@ -52,6 +52,20 @@
 <ownDataTypeParameters>150,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
+<Column name="ESTADO_EMPRESA_id_estado" id="D3330E73-F5DF-9FC5-E75C-65CD568D8B0A">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-08 21:58:11 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="B8901449-E202-7AAD-9D5C-34B16C7396C0" referredColumn="E550ADB2-3AC2-C353-075A-02D984987D36"/>
+</associations>
+</Column>
 </columns>
 <indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
 <ind_PK_UK id="DF5A0FBA-6A5C-DAC3-AE3F-54822AC657F9" name="EMPRESA_PK">
@@ -63,6 +77,16 @@
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
 <colUsage columnID="37B74DA5-639B-BF67-EFA4-1DDDB34076DF"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="7CBFFD9D-15BD-C859-8193-984DAD09188E" name="EMPRESA_ESTADO_EMPRESA_FK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-08 21:58:11 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D3330E73-F5DF-9FC5-E75C-65CD568D8B0A"/>
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>
