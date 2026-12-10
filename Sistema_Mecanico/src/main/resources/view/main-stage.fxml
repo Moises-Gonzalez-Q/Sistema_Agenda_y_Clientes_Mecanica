@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.VBox?>
 
 
-<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="540.0" minWidth="960.0" prefHeight="620.0" prefWidth="1230.0" stylesheets="@../styles/main/main-stage.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="540.0" minWidth="960.0" prefHeight="620.0" prefWidth="1230.0" fx:controller="controller.MainStageController" stylesheets="@../styles/main/main-stage.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <left>
       <VBox fx:id="vbMenuLateral" prefHeight="620.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
