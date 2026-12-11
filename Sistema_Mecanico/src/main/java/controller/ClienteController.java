@@ -1,7 +1,7 @@
 package controller;
 
 import dao.ClienteJdbcDAO;
-import dao.ClienteJdbcDAO.Cliente;
+import model.mainmodels.Cliente;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;

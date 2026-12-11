@@ -5,6 +5,7 @@ import model.login.GestorSesion;
 import model.login.SesionUsuario;
 import model.login.UsuarioLogin;
 import model.mainmodels.Automovil;
+import model.mainmodels.Cliente;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -34,7 +35,7 @@ public class ClienteJdbcDAO {
             "SELECT id_empresa FROM empresa WHERE nombre_empresa = ? ORDER BY id_empresa LIMIT 1";
 
     private static final String SQL_LISTAR_CLIENTES =
-            "SELECT c.id_cliente, c.nombre, c.numero_telefono, c.correo, c.direccion, c.rut " +
+            "SELECT c.id_cliente, c.id_empresa, c.nombre, c.numero_telefono, c.correo, c.direccion, c.rut " +
             "FROM cliente c WHERE c.id_empresa = ? ORDER BY c.nombre";
 
     private final VehiculoJdbcDAO vehiculoJdbcDAO = new VehiculoJdbcDAO();
@@ -81,6 +82,7 @@ public class ClienteJdbcDAO {
                 while (rs.next()) {
                     Cliente cliente = new Cliente();
                     cliente.setIdCliente(rs.getLong("id_cliente"));
+                    cliente.setIdEmpresa(rs.getLong("id_empresa"));
                     cliente.setNombre(rs.getString("nombre"));
 
                     int telefono = rs.getInt("numero_telefono");
@@ -183,7 +185,10 @@ public class ClienteJdbcDAO {
     private long insertarCliente(Connection conexion, Cliente cliente, long idEmpresa)
             throws SQLException {
 
-        validarCliente(cliente);
+        if (cliente == null) {
+            throw new IllegalArgumentException("El cliente no puede ser nulo.");
+        }
+        cliente.validar();
 
         try (PreparedStatement ps = conexion.prepareStatement(
                 SQL_INSERT_CLIENTE, Statement.RETURN_GENERATED_KEYS)) {
@@ -202,7 +207,10 @@ public class ClienteJdbcDAO {
             ps.setLong(6, idEmpresa);
 
             ps.executeUpdate();
-            return obtenerIdGenerado(ps, "cliente");
+            long idCliente = obtenerIdGenerado(ps, "cliente");
+            cliente.setIdCliente(idCliente);
+            cliente.setIdEmpresa(idEmpresa);
+            return idCliente;
         }
     }
 
@@ -263,33 +271,6 @@ public class ClienteJdbcDAO {
         }
     }
 
-    private void validarCliente(Cliente cliente) {
-        if (cliente == null) {
-            throw new IllegalArgumentException("El cliente no puede ser nulo.");
-        }
-        if (estaVacio(cliente.getNombre())) {
-            throw new IllegalArgumentException("El nombre del cliente es obligatorio.");
-        }
-        if (cliente.getNombre().length() > 100) {
-            throw new IllegalArgumentException("El nombre del cliente supera los 100 caracteres.");
-        }
-        if (estaVacio(cliente.getRut())) {
-            throw new IllegalArgumentException("El RUT del cliente es obligatorio.");
-        }
-        if (cliente.getRut().length() > 15) {
-            throw new IllegalArgumentException("El RUT del cliente supera los 15 caracteres.");
-        }
-        if (cliente.getCorreo() != null && cliente.getCorreo().length() > 150) {
-            throw new IllegalArgumentException("El correo del cliente supera los 150 caracteres.");
-        }
-        if (cliente.getDireccion() != null && cliente.getDireccion().length() > 200) {
-            throw new IllegalArgumentException("La dirección del cliente supera los 200 caracteres.");
-        }
-        if (cliente.getNumeroTelefono() != null && cliente.getNumeroTelefono() < 0) {
-            throw new IllegalArgumentException("El teléfono del cliente no puede ser negativo.");
-        }
-    }
-
     private boolean estaVacio(String valor) {
         return valor == null || valor.trim().isEmpty();
     }
@@ -297,47 +278,6 @@ public class ClienteJdbcDAO {
     // ---------------------------------------------------------------------
     // DTOs y resultado
     // ---------------------------------------------------------------------
-
-    public static class Cliente {
-        private long idCliente;
-        private List<Automovil> automoviles = new ArrayList<>();
-        private String nombre;
-        private Integer numeroTelefono;
-        private String correo;
-        private String direccion;
-        private String rut;
-
-        public Cliente() {
-        }
-
-        public Cliente(String nombre, Integer numeroTelefono, String correo,
-                       String direccion, String rut) {
-            this.nombre = nombre;
-            this.numeroTelefono = numeroTelefono;
-            this.correo = correo;
-            this.direccion = direccion;
-            this.rut = rut;
-        }
-
-        public long getIdCliente() { return idCliente; }
-        public List<Automovil> getAutomoviles() { return automoviles; }
-        public int getVehiculosAsociados() { return automoviles.size(); }
-        public String getNombre() { return nombre; }
-        public Integer getNumeroTelefono() { return numeroTelefono; }
-        public String getCorreo() { return correo; }
-        public String getDireccion() { return direccion; }
-        public String getRut() { return rut; }
-
-        public void setIdCliente(long idCliente) { this.idCliente = idCliente; }
-        public void setAutomoviles(List<Automovil> automoviles) {
-            this.automoviles = automoviles == null ? new ArrayList<>() : automoviles;
-        }
-        public void setNombre(String nombre) { this.nombre = nombre; }
-        public void setNumeroTelefono(Integer numeroTelefono) { this.numeroTelefono = numeroTelefono; }
-        public void setCorreo(String correo) { this.correo = correo; }
-        public void setDireccion(String direccion) { this.direccion = direccion; }
-        public void setRut(String rut) { this.rut = rut; }
-    }
 
     public static class RegistroClienteAutomovil {
         private final long idCliente;
