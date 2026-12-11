@@ -8,11 +8,17 @@ import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
+import javafx.scene.control.RadioButton;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import model.login.GestorSesion;
 import model.login.SesionUsuario;
 import model.mainmodels.Automovil;
@@ -107,11 +113,36 @@ public class VehiculoController {
     @FXML
     private Button btnEditarDatos;
 
+    // Controles del pop-up de registro de vehículo (definidos en vehiculo-view.fxml)
+    @FXML
+    private VBox popupRegistroVehiculo;
+
+    @FXML
+    private VBox panelClienteExistente;
+
+    @FXML
+    private VBox panelClienteNuevo;
+
+    @FXML
+    private RadioButton rbClienteExistente;
+
+    @FXML
+    private RadioButton rbClienteNuevo;
+
+    @FXML
+    private Button btnCancelarRegistroVehiculo;
+
+    @FXML
+    private Button btnGuardarVehiculo;
+
+    private Dialog<Void> dialogoRegistroVehiculo;
+
     @FXML
     public void initialize() {
         configurarColumnas();
         configurarTabla();
         configurarAcciones();
+        configurarPopupRegistroVehiculo();
         cargarVehiculos();
     }
 
@@ -146,13 +177,83 @@ public class VehiculoController {
     }
 
     private void configurarAcciones() {
-        btnRegistrarVehiculo.setOnAction(event -> accionPendiente("Registrar Vehículo"));
+        btnRegistrarVehiculo.setOnAction(event -> abrirFormularioRegistroVehiculo());
         btnHistorialTecnico.setOnAction(event -> accionPendiente("Historial Técnico"));
         btnImprimirFicha.setOnAction(event -> accionPendiente("Imprimir Ficha"));
 
         btnVerOrdenTrabajo.setOnAction(event -> accionPendiente("Ver Orden de Trabajo"));
         btnRegistrarDiagnostico.setOnAction(event -> accionPendiente("Registrar Diagnóstico"));
         btnEditarDatos.setOnAction(event -> accionPendiente("Editar Datos"));
+    }
+
+    /**
+     * Prepara el pop-up de registro: conecta sus botones y la alternancia
+     * entre cliente existente y cliente nuevo.
+     */
+    private void configurarPopupRegistroVehiculo() {
+        btnCancelarRegistroVehiculo.setOnAction(evento -> cerrarFormularioRegistroVehiculo());
+        rbClienteExistente.selectedProperty().addListener(
+                (observable, anterior, seleccionado) -> actualizarSeleccionCliente());
+        rbClienteNuevo.selectedProperty().addListener(
+                (observable, anterior, seleccionado) -> actualizarSeleccionCliente());
+        actualizarSeleccionCliente();
+    }
+
+    /**
+     * Cierra el pop-up de registro. Se cierra la ventana del diálogo (igual que
+     * con la "X") para que {@link Dialog#showAndWait()} retorne correctamente.
+     */
+    private void cerrarFormularioRegistroVehiculo() {
+        if (dialogoRegistroVehiculo == null) {
+            return;
+        }
+
+        if (dialogoRegistroVehiculo.getDialogPane().getScene() != null
+                && dialogoRegistroVehiculo.getDialogPane().getScene().getWindow() instanceof Stage) {
+            ((Stage) dialogoRegistroVehiculo.getDialogPane().getScene().getWindow()).close();
+        } else {
+            dialogoRegistroVehiculo.close();
+        }
+    }
+
+    /**
+     * Muestra el pop-up de registro de vehículo definido en vehiculo-view.fxml.
+     * El diálogo se crea una sola vez y se reutiliza en cada apertura.
+     */
+    private void abrirFormularioRegistroVehiculo() {
+        if (dialogoRegistroVehiculo == null) {
+            dialogoRegistroVehiculo = new Dialog<>();
+            dialogoRegistroVehiculo.setTitle("Registrar Vehículo");
+            dialogoRegistroVehiculo.setHeaderText(null);
+            dialogoRegistroVehiculo.initModality(Modality.WINDOW_MODAL);
+            if (btnRegistrarVehiculo.getScene() != null
+                    && btnRegistrarVehiculo.getScene().getWindow() != null) {
+                dialogoRegistroVehiculo.initOwner(btnRegistrarVehiculo.getScene().getWindow());
+            }
+
+            DialogPane panelDialogo = dialogoRegistroVehiculo.getDialogPane();
+            panelDialogo.setContent(popupRegistroVehiculo);
+            panelDialogo.getButtonTypes().clear();
+            panelDialogo.setPrefSize(820, 560);
+        }
+
+        // Cada vez que se abre, se parte con "Cliente existente" seleccionado.
+        rbClienteExistente.setSelected(true);
+        actualizarSeleccionCliente();
+        dialogoRegistroVehiculo.showAndWait();
+    }
+
+    /**
+     * Alterna el panel de cliente según la opción elegida en el pop-up.
+     * "Cliente existente" muestra el buscador; "Cliente nuevo" muestra el formulario.
+     */
+    private void actualizarSeleccionCliente() {
+        boolean clienteNuevo = rbClienteNuevo.isSelected();
+
+        panelClienteNuevo.setVisible(clienteNuevo);
+        panelClienteNuevo.setManaged(clienteNuevo);
+        panelClienteExistente.setVisible(!clienteNuevo);
+        panelClienteExistente.setManaged(!clienteNuevo);
     }
 
     private void cargarVehiculos() {
