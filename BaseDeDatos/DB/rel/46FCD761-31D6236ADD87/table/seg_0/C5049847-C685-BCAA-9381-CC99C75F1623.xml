@@ -77,7 +77,6 @@
 <createdTime>2026-12-01 03:56:54 UTC</createdTime>
 <generatorID>A3A6FDC9-BC82-C471-EA0B-9ED2101B1DF6</generatorID>
 <ownerDesignName>DB</ownerDesignName>
-<nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>

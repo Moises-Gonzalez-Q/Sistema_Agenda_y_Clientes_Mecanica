@@ -57,6 +57,7 @@
 <nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
@@ -120,6 +121,17 @@
 <associations>
 <colAssociation fkAssociation="E81718F3-4BF9-5B37-8139-D80E6AF4D50A" referredColumn="0F5C1AB9-6901-23DC-3952-2EE80B8D08A2"/>
 </associations>
+</Column>
+<Column name="es_automovil" id="3A7F0459-AB95-03BC-32CE-C1EE95A5E4A3">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 04:28:07 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
 </Column>
 </columns>
 <indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">

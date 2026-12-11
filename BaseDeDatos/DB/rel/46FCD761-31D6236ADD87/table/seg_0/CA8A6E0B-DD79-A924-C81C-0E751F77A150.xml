@@ -66,6 +66,30 @@
 <colAssociation fkAssociation="B8901449-E202-7AAD-9D5C-34B16C7396C0" referredColumn="E550ADB2-3AC2-C353-075A-02D984987D36"/>
 </associations>
 </Column>
+<Column name="fecha_ultimo_pago" id="70FF6154-C7D6-4192-8F22-75BB94453E5F">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 12:47:13 UTC</createdTime>
+<generatorID>6E1BC208-32E6-4F9D-96CA-FD613C182017</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<defaultValue>CURRENT_DATE</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="hora_ultimo_pago" id="8D0F850A-1E5B-4D5A-AC98-789B53164C7A">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 12:47:13 UTC</createdTime>
+<generatorID>AEBCC2F1-85AF-47E2-9CF0-7143E308C4C1</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT046</logicalDatatype>
+<defaultValue>now()</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
 </columns>
 <indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
 <ind_PK_UK id="DF5A0FBA-6A5C-DAC3-AE3F-54822AC657F9" name="EMPRESA_PK">
