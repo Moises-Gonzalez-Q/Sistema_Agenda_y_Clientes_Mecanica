@@ -24,36 +24,38 @@ public class VehiculoJdbcDAO {
 
     private static final String SQL_INSERTAR =
             "INSERT INTO vehiculo(id_marca, id_cliente, kilometraje, es_a_combustion, " +
-            "es_manual, patente, anio_fabricacion, id_modelo, es_automovil) " +
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            "es_manual, patente, anio_fabricacion, id_modelo, es_automovil, " +
+            "color, estado_taller, activo) " +
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
     private static final String SQL_ACTUALIZAR =
             "UPDATE vehiculo SET id_marca = ?, id_cliente = ?, kilometraje = ?, " +
             "es_a_combustion = ?, es_manual = ?, patente = ?, anio_fabricacion = ?, " +
-            "id_modelo = ?, es_automovil = ? WHERE id_vehiculo = ?";
+            "id_modelo = ?, es_automovil = ?, color = ?, estado_taller = ?, activo = ? " +
+            "WHERE id_vehiculo = ?";
 
     private static final String SQL_SELECT =
             "SELECT v.id_vehiculo, v.id_marca, m.nombre_marca, v.id_modelo, " +
             "mo.nombre_modelo, v.id_cliente, c.nombre AS nombre_cliente, " +
             "v.kilometraje, v.es_a_combustion, v.es_manual, v.patente, " +
-            "v.anio_fabricacion, v.es_automovil " +
+            "v.anio_fabricacion, v.es_automovil, v.color, v.estado_taller, v.activo " +
             "FROM vehiculo v " +
             "INNER JOIN marca m ON m.id_marca = v.id_marca " +
             "INNER JOIN modelo mo ON mo.id_modelo = v.id_modelo " +
             "INNER JOIN cliente c ON c.id_cliente = v.id_cliente";
 
     private static final String SQL_LISTAR_POR_CLIENTE =
-            SQL_SELECT + " WHERE v.id_cliente = ? ORDER BY v.patente";
+            SQL_SELECT + " WHERE v.id_cliente = ? AND v.activo = true ORDER BY v.patente";
 
     private static final String SQL_LISTAR_POR_EMPRESA =
             SQL_SELECT +
-            " WHERE c.id_empresa = ? ORDER BY v.id_cliente, v.patente";
+            " WHERE c.id_empresa = ? AND v.activo = true ORDER BY v.id_cliente, v.patente";
 
     private static final String SQL_BUSCAR_POR_ID =
             SQL_SELECT + " WHERE v.id_vehiculo = ?";
 
     private static final String SQL_ELIMINAR =
-            "DELETE FROM vehiculo WHERE id_vehiculo = ?";
+            "UPDATE vehiculo SET activo = false WHERE id_vehiculo = ? AND activo = true";
 
     // ---------------------------------------------------------------------
     // CRUD
@@ -99,12 +101,14 @@ public class VehiculoJdbcDAO {
         }
         validarIdCliente(automovil.getIdCliente());
 
-        try (Connection conexion = ConexionBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(SQL_ACTUALIZAR)) {
+        try (Connection conexion = ConexionBD.obtenerConexion()) {
+            validarPatenteUnica(conexion, automovil, automovil.getIdVehiculo());
 
-            setDatos(ps, automovil, automovil.getIdCliente(), 1);
-            ps.setLong(10, automovil.getIdVehiculo());
-            return ps.executeUpdate() > 0;
+            try (PreparedStatement ps = conexion.prepareStatement(SQL_ACTUALIZAR)) {
+                setDatos(ps, automovil, automovil.getIdCliente(), 1);
+                ps.setLong(13, automovil.getIdVehiculo());
+                return ps.executeUpdate() > 0;
+            }
 
         } catch (SQLException e) {
             throw new RuntimeException("Error al actualizar el automóvil", e);
@@ -136,6 +140,7 @@ public class VehiculoJdbcDAO {
 
         validarIdCliente(idCliente);
         validarAutomovil(automovil);
+        validarPatenteUnica(conexion, automovil, 0);
 
         try (PreparedStatement ps = conexion.prepareStatement(
                 SQL_INSERTAR, Statement.RETURN_GENERATED_KEYS)) {
@@ -179,6 +184,9 @@ public class VehiculoJdbcDAO {
 
         ps.setLong(i++, automovil.getIdModelo());
         ps.setBoolean(i++, automovil.isEsAutomovil());
+        ps.setString(i++, automovil.getColor());
+        ps.setString(i++, automovil.getEstadoTaller());
+        ps.setBoolean(i++, automovil.isActivo());
 
         return i;
     }
@@ -225,6 +233,9 @@ public class VehiculoJdbcDAO {
         Date fecha = rs.getDate("anio_fabricacion");
         automovil.setAnioFabricacion(fecha == null ? null : fecha.toLocalDate());
         automovil.setEsAutomovil(rs.getBoolean("es_automovil"));
+        automovil.setColor(rs.getString("color"));
+        automovil.setEstadoTaller(rs.getString("estado_taller"));
+        automovil.setActivo(rs.getBoolean("activo"));
 
         return automovil;
     }
@@ -253,5 +264,27 @@ public class VehiculoJdbcDAO {
             throw new IllegalArgumentException("El automóvil no puede ser nulo.");
         }
         automovil.validar();
+    }
+
+    private void validarPatenteUnica(Connection conexion, Automovil automovil,
+                                     long idExcluir) throws SQLException {
+        String sql = "SELECT 1 FROM vehiculo WHERE lower(patente) = lower(?) " +
+                "AND activo = true" +
+                (idExcluir > 0 ? " AND id_vehiculo <> ?" : "") +
+                " LIMIT 1";
+
+        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+            ps.setString(1, automovil.getPatente());
+            if (idExcluir > 0) {
+                ps.setLong(2, idExcluir);
+            }
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    throw new IllegalArgumentException(
+                            "Ya existe un vehículo activo con la patente " + automovil.getPatente() + ".");
+                }
+            }
+        }
     }
 }
