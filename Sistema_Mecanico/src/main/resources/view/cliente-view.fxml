@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+
+<BorderPane fx:id="bpClientes" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="1000.0" style="-fx-background-color: #f4f6f8;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #ffffff; -fx-border-color: transparent transparent #e1e6ed transparent; -fx-border-width: 0 0 1 0; -fx-padding: 14 24 14 24;">
+         <children>
+            <VBox spacing="2.0">
+               <children>
+                  <Label text="Módulo de Clientes" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1f2a37;" />
+                  <Label text="Clientes  &gt;  Gestión de Clientes" style="-fx-font-size: 13px; -fx-text-fill: #6b7a8c;" />
+               </children>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <TextField fx:id="tfBuscar" prefWidth="280.0" promptText="Buscar por nombre, DNI, teléfono..." style="-fx-background-color: #ffffff; -fx-border-color: #d5dce5; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8 12 8 12; -fx-font-size: 13px; -fx-prompt-text-fill: #9aa6b5;" />
+            <Button fx:id="btnNuevoCliente" mnemonicParsing="false" style="-fx-background-color: #2f7fbe; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 9 16 9 16; -fx-cursor: hand;" text="+  Nuevo Cliente" />
+            <Button fx:id="btnExportar" mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-text-fill: #253243; -fx-font-weight: bold; -fx-border-color: #d5dce5; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 9 16 9 16; -fx-cursor: hand;" text="Exportar Excel" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <VBox style="-fx-padding: 20 24 24 24;" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox spacing="10.0" style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #dfe4ea; -fx-border-radius: 12; -fx-effect: dropshadow(gaussian, rgba(31, 42, 55, 0.05), 16, 0.0, 0, 4); -fx-padding: 16;" VBox.vgrow="ALWAYS">
+               <children>
+                  <Label text="Vista Clientes" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1f2a37;" />
+                  <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <TableView fx:id="tvClientes" style="-fx-background-color: transparent; -fx-border-color: #e1e6ed; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-size: 12px;" VBox.vgrow="ALWAYS">
+                                 <columns>
+                                    <TableColumn fx:id="colId" prefWidth="45.0" text="ID" />
+                                    <TableColumn fx:id="colNombre" prefWidth="140.0" text="Nombre" />
+                                    <TableColumn fx:id="colRut" prefWidth="85.0" text="RUT" />
+                                    <TableColumn fx:id="colTelefono" prefWidth="95.0" text="Teléfono" />
+                                    <TableColumn fx:id="colEmail" prefWidth="180.0" text="Email" />
+                                    <TableColumn fx:id="colVehiculos" prefWidth="125.0" text="Vehículos Asociados" />
+                                    <TableColumn fx:id="colUltimaVisita" prefWidth="100.0" text="Última Visita" />
+                                    <TableColumn fx:id="colEstado" prefWidth="75.0" text="Estado" />
+                                 </columns>
+                                 <placeholder>
+                                    <VBox alignment="CENTER" spacing="4.0">
+                                       <children>
+                                          <Label text="Sin clientes registrados" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #6b7a8c;" />
+                                          <Label text="Los clientes aparecerán aquí al cargar la vista." style="-fx-font-size: 12px; -fx-text-fill: #9aa6b5;" />
+                                       </children>
+                                    </VBox>
+                                 </placeholder>
+                              </TableView>
+                              <HBox alignment="CENTER_LEFT" spacing="4.0">
+                                 <children>
+                                    <Button mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-border-color: #d5dce5; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 4 8 4 8; -fx-font-size: 12px;" text="«" />
+                                    <Button mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-border-color: #d5dce5; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 4 8 4 8; -fx-font-size: 12px;" text="‹" />
+                                    <Button mnemonicParsing="false" style="-fx-background-color: #2f7fbe; -fx-text-fill: #ffffff; -fx-border-color: #2f7fbe; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 4 8 4 8; -fx-font-size: 12px;" text="1" />
+                                    <Button mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-border-color: #d5dce5; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 4 8 4 8; -fx-font-size: 12px;" text="2" />
+                                    <Button mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-border-color: #d5dce5; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 4 8 4 8; -fx-font-size: 12px;" text="3" />
+                                    <Button mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-border-color: #d5dce5; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 4 8 4 8; -fx-font-size: 12px;" text="4" />
+                                    <Button mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-border-color: #d5dce5; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 4 8 4 8; -fx-font-size: 12px;" text="5" />
+                                    <Button mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-border-color: #d5dce5; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 4 8 4 8; -fx-font-size: 12px;" text="6" />
+                                    <Button mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-border-color: #d5dce5; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 4 8 4 8; -fx-font-size: 12px;" text="8" />
+                                    <Button mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-border-color: #d5dce5; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 4 8 4 8; -fx-font-size: 12px;" text="›" />
+                                    <Button mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-border-color: #d5dce5; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 4 8 4 8; -fx-font-size: 12px;" text="»" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label fx:id="lblTotalRegistros" text="Registros totales: 0" style="-fx-font-size: 12px; -fx-text-fill: #6b7a8c;" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <VBox minWidth="240.0" prefWidth="260.0" spacing="10.0" style="-fx-border-color: #e1e6ed transparent transparent #e1e6ed; -fx-border-width: 0 0 0 1; -fx-padding: 0 0 0 16;">
+                           <children>
+                              <Label text="Detalles del Cliente Seleccionado" wrapText="true" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1f2a37;" />
+                              <GridPane hgap="8.0" vgap="8.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints minWidth="84.0" prefWidth="90.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" />
+                                 </columnConstraints>
+                                 <children>
+                                    <Label text="Nombre" style="-fx-font-size: 13px; -fx-text-fill: #6b7a8c;" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <Label fx:id="lblDetalleNombre" maxWidth="1.7976931348623157E308" text="—" wrapText="true" style="-fx-font-size: 13px; -fx-text-fill: #253243;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    <Label text="DNI / RUT" style="-fx-font-size: 13px; -fx-text-fill: #6b7a8c;" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                    <Label fx:id="lblDetalleRut" maxWidth="1.7976931348623157E308" text="—" wrapText="true" style="-fx-font-size: 13px; -fx-text-fill: #253243;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <Label text="Teléfono" style="-fx-font-size: 13px; -fx-text-fill: #6b7a8c;" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                    <Label fx:id="lblDetalleTelefono" maxWidth="1.7976931348623157E308" text="—" wrapText="true" style="-fx-font-size: 13px; -fx-text-fill: #253243;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    <Label text="Dirección" style="-fx-font-size: 13px; -fx-text-fill: #6b7a8c;" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                    <Label fx:id="lblDetalleDireccion" maxWidth="1.7976931348623157E308" text="—" wrapText="true" style="-fx-font-size: 13px; -fx-text-fill: #253243;" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <Label text="Fecha registro" style="-fx-font-size: 13px; -fx-text-fill: #6b7a8c;" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                    <Label fx:id="lblDetalleFechaRegistro" maxWidth="1.7976931348623157E308" text="—" wrapText="true" style="-fx-font-size: 13px; -fx-text-fill: #253243;" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                 </children>
+                              </GridPane>
+                              <Separator />
+                              <Label text="Historial de Visitas" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #253243;" />
+                              <Label fx:id="lblDetalleHistorial" text="Selecciona un cliente para ver su historial." wrapText="true" style="-fx-font-size: 12px; -fx-text-fill: #6b7a8c;" />
+                              <Region VBox.vgrow="ALWAYS" />
+                              <GridPane hgap="8.0" vgap="8.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints hgrow="ALWAYS" />
+                                    <ColumnConstraints hgrow="ALWAYS" />
+                                 </columnConstraints>
+                                 <children>
+                                    <Button fx:id="btnEditarCliente" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-text-fill: #253243; -fx-border-color: #d5dce5; -fx-border-radius: 7; -fx-background-radius: 7; -fx-padding: 8 6 8 6; -fx-font-size: 12px; -fx-cursor: hand;" text="Editar Cliente" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <Button fx:id="btnEliminarCliente" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #fdf2f2; -fx-text-fill: #c0392b; -fx-border-color: #e8b4b0; -fx-border-radius: 7; -fx-background-radius: 7; -fx-padding: 8 6 8 6; -fx-font-size: 12px; -fx-cursor: hand;" text="Eliminar" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    <Button fx:id="btnVerVehiculos" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-text-fill: #253243; -fx-border-color: #d5dce5; -fx-border-radius: 7; -fx-background-radius: 7; -fx-padding: 8 6 8 6; -fx-font-size: 12px; -fx-cursor: hand;" text="Ver Vehículos" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                    <Button fx:id="btnHistorial" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-text-fill: #253243; -fx-border-color: #d5dce5; -fx-border-radius: 7; -fx-background-radius: 7; -fx-padding: 8 6 8 6; -fx-font-size: 12px; -fx-cursor: hand;" text="Historial" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                 </children>
+                              </GridPane>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
