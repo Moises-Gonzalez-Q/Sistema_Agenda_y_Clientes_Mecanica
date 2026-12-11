@@ -1,5 +1,9 @@
 package controller;
 
+import dao.SuscripcionJdbcDAO;
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -8,21 +12,30 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import model.login.GestorSesion;
 import model.login.SesionUsuario;
+import model.mainmodels.PlanSuscripcion;
+import model.mainmodels.Suscripcion;
 
 import java.io.IOException;
 import java.net.URL;
 import java.util.Optional;
+import javafx.util.Duration;
 
 public class MainStageController {
 
     private static final String VISTA_CLIENTES = "/view/cliente-view.fxml";
     private static final String VISTA_VEHICULOS = "/view/vehiculo-view.fxml";
     private static final String VISTA_SUSCRIPCION = "/view/Suscripcion.fxml";
+
+    private static MainStageController instancia;
+
+    private final SuscripcionJdbcDAO suscripcionDAO = new SuscripcionJdbcDAO();
+    private Timeline controlSuscripcion;
 
     @FXML
     private Button btnClientes;
@@ -46,6 +59,15 @@ public class MainStageController {
     private Label lblEstado;
 
     @FXML
+    private Label lblUsoSuscripcion;
+
+    @FXML
+    private ProgressBar pbUsoSuscripcion;
+
+    @FXML
+    private Label lblTiempoSuscripcion;
+
+    @FXML
     private VBox vbMenuLateral;
 
     @FXML
@@ -64,7 +86,10 @@ public class MainStageController {
             return;
         }
 
+        instancia = this;
         mostrarSesion(sesion);
+        actualizarProgresoSuscripcion();
+        iniciarControlSuscripcion();
         btnClientes.setOnAction(event -> mostrarVista(VISTA_CLIENTES, "Clientes"));
         btnVehiculos.setOnAction(event -> mostrarVista(VISTA_VEHICULOS, "Vehículos"));
         btnSuscripcion.setOnAction(event -> mostrarVista(VISTA_SUSCRIPCION, "Suscripción"));
@@ -75,6 +100,60 @@ public class MainStageController {
         lblEmpresa.setText("Empresa: " + sesion.getNombreEmpresa());
         lblUsuario.setText("Usuario: " + sesion.getNombreUsuario());
         lblEstado.setText("Estado: " + textoEstado(sesion));
+    }
+
+    public static void refrescarBarraSuscripcion() {
+        if (instancia != null) {
+            Platform.runLater(instancia::actualizarProgresoSuscripcion);
+        }
+    }
+
+    private void iniciarControlSuscripcion() {
+        controlSuscripcion = new Timeline(new KeyFrame(Duration.seconds(10), event -> {
+            try {
+                suscripcionDAO.actualizarVencidas();
+                actualizarProgresoSuscripcion();
+            } catch (RuntimeException e) {
+                e.printStackTrace();
+            }
+        }));
+        controlSuscripcion.setCycleCount(Animation.INDEFINITE);
+        controlSuscripcion.play();
+    }
+
+    private void actualizarProgresoSuscripcion() {
+        SesionUsuario sesion = GestorSesion.obtenerSesion();
+        if (sesion == null) return;
+
+        try {
+            Suscripcion suscripcion = suscripcionDAO.buscarUltimaPorEmpresa(sesion.getIdEmpresa());
+
+            if (suscripcion == null) {
+                lblUsoSuscripcion.setText("Suscripción: sin pago");
+                pbUsoSuscripcion.setProgress(0);
+                lblTiempoSuscripcion.setText("Realiza el pago para activar.");
+                return;
+            }
+
+            PlanSuscripcion plan = suscripcion.getPlan();
+            String nombrePlan = plan == null ? "—" : plan.getNombrePlan();
+
+            if (suscripcion.estaVigente()) {
+                lblUsoSuscripcion.setText("Suscripción: " + nombrePlan);
+                pbUsoSuscripcion.setProgress(suscripcion.getProgresoPeriodo());
+                lblTiempoSuscripcion.setText("Tiempo restante: "
+                        + suscripcion.getMinutosRestantes() + " min");
+                lblEstado.setText("Estado: Activa");
+            } else {
+                lblUsoSuscripcion.setText("Suscripción: " + nombrePlan + " (vencida)");
+                pbUsoSuscripcion.setProgress(1);
+                lblTiempoSuscripcion.setText("Renueva para reactivar.");
+                lblEstado.setText("Estado: Impaga");
+            }
+
+        } catch (RuntimeException e) {
+            e.printStackTrace();
+        }
     }
 
     private String textoEstado(SesionUsuario sesion) {
