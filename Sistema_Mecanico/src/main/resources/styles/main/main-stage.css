@@ -5,6 +5,19 @@
    mantengan la misma apariencia.
    ========================================================================== */
 
+.menu-empresa {
+    -fx-font-family: "System";
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a37;
+}
+
+.menu-dato {
+    -fx-font-family: "System";
+    -fx-font-size: 12px;
+    -fx-text-fill: #5b6b80;
+}
+
 .menu-button {
     -fx-background-color: transparent;
     -fx-background-insets: 0;

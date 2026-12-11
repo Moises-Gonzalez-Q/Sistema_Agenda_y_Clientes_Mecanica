@@ -8,18 +8,16 @@ import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.time.OffsetDateTime;
 
 public class SuscripcionJdbcDAO {
 
-    /**
-     * Actualiza el estado de la empresa a ACTIVO y registra la fecha de pago y vencimiento.
-     * Retorna true si se actualizó correctamente.
-     */
-    public boolean registrarPagoSuscripcion(long idEmpresa, LocalDate fechaPago, LocalDate fechaVencimiento) {
+    // Marca la empresa como activa y registra el último pago.
+    public boolean registrarPagoSuscripcion(long idEmpresa, LocalDate fechaPago, OffsetDateTime horaPago) {
         String sql = "UPDATE empresa " +
                 "SET estado_empresa = ?, " +
                 "    fecha_ultimo_pago = ?, " +
-                "    fecha_vencimiento = ? " +
+                "    hora_ultimo_pago = ? " +
                 "WHERE id_empresa = ?";
 
         try (Connection conexion = ConexionBD.obtenerConexion();
@@ -27,7 +25,7 @@ public class SuscripcionJdbcDAO {
 
             ps.setLong(1, SesionUsuario.ESTADO_ACTIVO);
             ps.setDate(2, Date.valueOf(fechaPago));
-            ps.setDate(3, Date.valueOf(fechaVencimiento));
+            ps.setObject(3, horaPago);
             ps.setLong(4, idEmpresa);
 
             int filasAfectadas = ps.executeUpdate();

@@ -13,7 +13,7 @@ import security.PasswordHasher;
 import java.sql.Statement;
 
 public class SignUpJdbcDAO {
-    private static final long ESTADO_EMPRESA_PENDIENTE = 2L;
+    private static final long ESTADO_EMPRESA_NUEVO = 1L;
 
 
     // TRUE = NOMBRE VÁLIDO (NO EXISTE EL NOMBRE EN LA DB)
@@ -73,7 +73,7 @@ public class SignUpJdbcDAO {
                 psEmpresa.setString(1, empresa.getNombreEmpresa());
                 psEmpresa.setString(2, empresa.getRazonSocial());
                 psEmpresa.setString(3, empresa.getCorreo());
-                psEmpresa.setLong(4,ESTADO_EMPRESA_PENDIENTE);
+                psEmpresa.setLong(4,ESTADO_EMPRESA_NUEVO);
                 psEmpresa.executeUpdate();
 
 
