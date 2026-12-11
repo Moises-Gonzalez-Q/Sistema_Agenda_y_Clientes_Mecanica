@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+
+<BorderPane fx:id="bpVehiculos" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="1000.0" style="-fx-background-color: #f4f6f8;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="8.0" style="-fx-background-color: #ffffff; -fx-border-color: transparent transparent #e1e6ed transparent; -fx-border-width: 0 0 1 0; -fx-padding: 14 24 14 24;">
+         <children>
+            <VBox spacing="2.0">
+               <children>
+                  <Label text="Gestión de Vehículos" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1f2a37;" />
+                  <Label text="Vehículos  &gt;  Flota" style="-fx-font-size: 13px; -fx-text-fill: #6b7a8c;" />
+               </children>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <TextField fx:id="tfBuscarVehiculo" prefWidth="280.0" promptText="Buscar por Patente, Marca, Modelo, Cliente..." style="-fx-background-color: #ffffff; -fx-border-color: #d5dce5; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8 12 8 12; -fx-font-size: 12px; -fx-prompt-text-fill: #9aa6b5;" />
+            <Button fx:id="btnRegistrarVehiculo" mnemonicParsing="false" style="-fx-background-color: #2f7fbe; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 8 14 8 14; -fx-font-size: 12px; -fx-cursor: hand;" text="+  Registrar Vehículo" />
+            <Button fx:id="btnHistorialTecnico" mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-text-fill: #253243; -fx-font-weight: bold; -fx-border-color: #d5dce5; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8 12 8 12; -fx-font-size: 12px; -fx-cursor: hand;" text="Historial Técnico" />
+            <Button fx:id="btnImprimirFicha" mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-text-fill: #253243; -fx-font-weight: bold; -fx-border-color: #d5dce5; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8 12 8 12; -fx-font-size: 12px; -fx-cursor: hand;" text="Imprimir Ficha" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <VBox spacing="10.0" style="-fx-padding: 16 24 20 24;" VBox.vgrow="ALWAYS">
+         <children>
+            <Label text="Vista Vehículos" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1f2a37;" />
+            <HBox spacing="16.0" maxHeight="1.7976931348623157E308" VBox.vgrow="ALWAYS">
+               <children>
+                  <VBox spacing="10.0" HBox.hgrow="ALWAYS" maxHeight="1.7976931348623157E308">
+                     <children>
+            <HBox spacing="12.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="8.0" style="-fx-background-color: #ffffff; -fx-border-color: #dfe4ea; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 8 10 8 10;" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="🚘" style="-fx-font-size: 16px; -fx-background-color: #e8f1fb; -fx-background-radius: 8; -fx-padding: 4 6 4 6;" />
+                        <VBox spacing="1.0">
+                           <children>
+                              <Label text="Total Vehículos" style="-fx-font-size: 10px; -fx-text-fill: #6b7a8c;" />
+                              <Label fx:id="lblTotalVehiculos" text="184" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1f2a37;" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="8.0" style="-fx-background-color: #ffffff; -fx-border-color: #dfe4ea; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 8 10 8 10;" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="🛠" style="-fx-font-size: 16px; -fx-background-color: #fdecec; -fx-background-radius: 8; -fx-padding: 4 6 4 6;" />
+                        <VBox spacing="1.0">
+                           <children>
+                              <Label text="En Taller" style="-fx-font-size: 10px; -fx-text-fill: #6b7a8c;" />
+                              <Label fx:id="lblEnTaller" text="22" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1f2a37;" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="8.0" style="-fx-background-color: #ffffff; -fx-border-color: #dfe4ea; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 8 10 8 10;" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="✅" style="-fx-font-size: 16px; -fx-background-color: #e8f7ee; -fx-background-radius: 8; -fx-padding: 4 6 4 6;" />
+                        <VBox spacing="1.0">
+                           <children>
+                              <Label text="Listos para Entrega" style="-fx-font-size: 10px; -fx-text-fill: #6b7a8c;" />
+                              <Label fx:id="lblListosEntrega" text="7" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1f2a37;" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="8.0" style="-fx-background-color: #ffffff; -fx-border-color: #dfe4ea; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 8 10 8 10;" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="⏳" style="-fx-font-size: 16px; -fx-background-color: #fff6e5; -fx-background-radius: 8; -fx-padding: 4 6 4 6;" />
+                        <VBox spacing="1.0">
+                           <children>
+                              <Label text="En Espera" style="-fx-font-size: 10px; -fx-text-fill: #6b7a8c;" />
+                              <Label fx:id="lblEnEspera" text="11" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1f2a37;" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </HBox>
+
+                  <VBox spacing="8.0" maxHeight="1.7976931348623157E308" style="-fx-background-color: #ffffff; -fx-border-color: #dfe4ea; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 10;" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+                     <children>
+                        <TableView fx:id="tvVehiculos" style="-fx-background-color: transparent; -fx-border-color: #e1e6ed; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-size: 11px;" VBox.vgrow="ALWAYS">
+                           <columns>
+                              <TableColumn fx:id="colPatente" prefWidth="95.0" text="Patente / Placa" />
+                              <TableColumn fx:id="colMarca" prefWidth="60.0" text="Marca" />
+                              <TableColumn fx:id="colModelo" prefWidth="60.0" text="Modelo" />
+                              <TableColumn fx:id="colAnio" prefWidth="45.0" text="Año" />
+                              <TableColumn fx:id="colColor" prefWidth="55.0" text="Color" />
+                              <TableColumn fx:id="colPropietario" prefWidth="100.0" text="Propietario" />
+                              <TableColumn fx:id="colKilometraje" prefWidth="70.0" text="Kilometraje" />
+                              <TableColumn fx:id="colEstado" prefWidth="100.0" text="Estado en Taller" />
+                              <TableColumn fx:id="colAcciones" prefWidth="65.0" text="Acciones" />
+                           </columns>
+                           <placeholder>
+                              <VBox alignment="CENTER" spacing="4.0">
+                                 <children>
+                                    <Label text="Sin vehículos registrados" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #6b7a8c;" />
+                                    <Label text="Los vehículos aparecerán aquí al cargar la vista." style="-fx-font-size: 11px; -fx-text-fill: #9aa6b5;" />
+                                 </children>
+                              </VBox>
+                           </placeholder>
+                        </TableView>
+                        <HBox alignment="CENTER_LEFT" spacing="4.0">
+                           <children>
+                              <Label text="Total registros" style="-fx-font-size: 11px; -fx-text-fill: #6b7a8c;" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Button mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-border-color: #d5dce5; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 3 7 3 7; -fx-font-size: 11px;" text="«" />
+                              <Button mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-border-color: #d5dce5; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 3 7 3 7; -fx-font-size: 11px;" text="‹" />
+                              <Button mnemonicParsing="false" style="-fx-background-color: #2f7fbe; -fx-text-fill: #ffffff; -fx-border-color: #2f7fbe; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 3 7 3 7; -fx-font-size: 11px;" text="1" />
+                              <Button mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-border-color: #d5dce5; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 3 7 3 7; -fx-font-size: 11px;" text="2" />
+                              <Label text="de 2" style="-fx-font-size: 11px; -fx-text-fill: #6b7a8c;" />
+                              <Button mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-border-color: #d5dce5; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 3 7 3 7; -fx-font-size: 11px;" text="›" />
+                              <Button mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-border-color: #d5dce5; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 3 7 3 7; -fx-font-size: 11px;" text="»" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                     </children>
+                  </VBox>
+                  <VBox minWidth="240.0" prefWidth="260.0" spacing="5.0" maxHeight="1.7976931348623157E308" style="-fx-background-color: #ffffff; -fx-border-color: #dfe4ea; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 12;" VBox.vgrow="ALWAYS">
+                     <children>
+                        <Label text="Ficha del Vehículo" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1f2a37;" />
+                        <VBox alignment="CENTER" spacing="2.0" style="-fx-background-color: #f7f9fb; -fx-background-radius: 10; -fx-padding: 4;" minHeight="46.0" prefHeight="46.0">
+                           <children>
+                              <Label text="🚘" style="-fx-font-size: 28px;" />
+                           </children>
+                        </VBox>
+                        <Label text="Patente del Vehículo" style="-fx-font-size: 11px; -fx-text-fill: #6b7a8c;" />
+                        <Label fx:id="lblFichaPatente" text="—" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1f2a37;" />
+                        <GridPane hgap="6.0" vgap="2.0">
+                           <columnConstraints>
+                              <ColumnConstraints minWidth="86.0" prefWidth="92.0" />
+                              <ColumnConstraints hgrow="ALWAYS" />
+                           </columnConstraints>
+                           <children>
+                              <Label text="VIN:" style="-fx-font-size: 11px; -fx-text-fill: #6b7a8c;" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                              <Label fx:id="lblFichaVin" maxWidth="1.7976931348623157E308" text="—" style="-fx-font-size: 11px; -fx-text-fill: #253243;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                              <Label text="Motor:" style="-fx-font-size: 11px; -fx-text-fill: #6b7a8c;" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                              <Label fx:id="lblFichaMotor" maxWidth="1.7976931348623157E308" text="—" style="-fx-font-size: 11px; -fx-text-fill: #253243;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Label text="Chasis:" style="-fx-font-size: 11px; -fx-text-fill: #6b7a8c;" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                              <Label fx:id="lblFichaChasis" maxWidth="1.7976931348623157E308" text="—" style="-fx-font-size: 11px; -fx-text-fill: #253243;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <Label text="Seguro:" style="-fx-font-size: 11px; -fx-text-fill: #6b7a8c;" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                              <Label fx:id="lblFichaSeguro" maxWidth="1.7976931348623157E308" text="—" style="-fx-font-size: 11px; -fx-text-fill: #253243;" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                              <Label text="Fecha compra:" style="-fx-font-size: 11px; -fx-text-fill: #6b7a8c;" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                              <Label fx:id="lblFichaFechaCompra" maxWidth="1.7976931348623157E308" text="—" style="-fx-font-size: 11px; -fx-text-fill: #253243;" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                              <Label text="Último servicio:" style="-fx-font-size: 11px; -fx-text-fill: #6b7a8c;" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                              <Label fx:id="lblFichaUltimoServicio" maxWidth="1.7976931348623157E308" text="—" style="-fx-font-size: 11px; -fx-text-fill: #253243;" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                           </children>
+                        </GridPane>
+                        <Region VBox.vgrow="ALWAYS" />
+                        <Button fx:id="btnVerOrdenTrabajo" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #2f7fbe; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 7; -fx-border-radius: 7; -fx-padding: 4 6 4 6; -fx-font-size: 11px; -fx-cursor: hand;" text="Ver Orden de Trabajo" />
+                        <Button fx:id="btnRegistrarDiagnostico" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-text-fill: #253243; -fx-border-color: #d5dce5; -fx-border-radius: 7; -fx-background-radius: 7; -fx-padding: 4 6 4 6; -fx-font-size: 11px; -fx-cursor: hand;" text="Registrar Diagnóstico" />
+                        <Button fx:id="btnEditarDatos" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-text-fill: #253243; -fx-border-color: #d5dce5; -fx-border-radius: 7; -fx-background-radius: 7; -fx-padding: 4 6 4 6; -fx-font-size: 11px; -fx-cursor: hand;" text="Editar Datos" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

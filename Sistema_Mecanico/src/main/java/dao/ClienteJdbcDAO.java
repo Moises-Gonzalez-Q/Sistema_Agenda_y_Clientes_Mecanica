@@ -4,25 +4,25 @@ import config.ConexionBD;
 import model.login.GestorSesion;
 import model.login.SesionUsuario;
 import model.login.UsuarioLogin;
+import model.mainmodels.Automovil;
 
 import java.sql.Connection;
-import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Types;
-import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
- * DAO para el alta de clientes y vehículos.
+ * DAO de clientes.
  *
- * El cliente siempre se inserta con el id_empresa de la sesión activa.
- * Si se recibe un UsuarioLogin, se usa la empresa del objeto; cuando existe
- * una sesión activa con la misma empresa se reutiliza su id_empresa y, si no,
- * se resuelve por nombre contra la tabla empresa.
+ * La lógica CRUD de automóviles vive en {@link VehiculoJdbcDAO}; este DAO
+ * la usa para adjuntar los automóviles de cada cliente y para el alta
+ * conjunta cliente + automóvil.
  */
 public class ClienteJdbcDAO {
 
@@ -30,26 +30,19 @@ public class ClienteJdbcDAO {
             "INSERT INTO cliente(nombre, numero_telefono, correo, direccion, rut, id_empresa) " +
             "VALUES (?, ?, ?, ?, ?, ?)";
 
-    private static final String SQL_INSERT_VEHICULO =
-            "INSERT INTO vehiculo(id_marca, id_cliente, kilometraje, es_a_combustion, es_manual, " +
-            "patente, anio_fabricacion, id_modelo) " +
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-
     private static final String SQL_BUSCAR_EMPRESA =
             "SELECT id_empresa FROM empresa WHERE nombre_empresa = ? ORDER BY id_empresa LIMIT 1";
 
     private static final String SQL_LISTAR_CLIENTES =
-            "SELECT c.id_cliente, c.nombre, c.numero_telefono, c.correo, c.direccion, c.rut, " +
-            "(SELECT COUNT(*) FROM vehiculo v WHERE v.id_cliente = c.id_cliente) AS vehiculos " +
+            "SELECT c.id_cliente, c.nombre, c.numero_telefono, c.correo, c.direccion, c.rut " +
             "FROM cliente c WHERE c.id_empresa = ? ORDER BY c.nombre";
+
+    private final VehiculoJdbcDAO vehiculoJdbcDAO = new VehiculoJdbcDAO();
 
     // ---------------------------------------------------------------------
     // Registro de cliente
     // ---------------------------------------------------------------------
 
-    /**
-     * Registra un cliente usando explícitamente el id_empresa indicado.
-     */
     public long registrarCliente(Cliente cliente, long idEmpresa) {
         validarIdEmpresa(idEmpresa);
 
@@ -60,10 +53,6 @@ public class ClienteJdbcDAO {
         }
     }
 
-    /**
-     * Registra un cliente con la empresa de la sesión activa.
-     * Es la vía recomendada cuando ya existe un login válido.
-     */
     public long registrarCliente(Cliente cliente, SesionUsuario sesion) {
         if (sesion == null) {
             throw new IllegalStateException("No hay una sesión activa para obtener la empresa.");
@@ -71,32 +60,8 @@ public class ClienteJdbcDAO {
         return registrarCliente(cliente, sesion.getIdEmpresa());
     }
 
-    /**
-     * Registra un cliente con la empresa asociada al UsuarioLogin.
-     * UsuarioLogin solo guarda el nombre de la empresa; el id se obtiene de la
-     * sesión activa o, en su defecto, se busca en la tabla empresa.
-     */
     public long registrarCliente(Cliente cliente, UsuarioLogin usuarioLogin) {
         return registrarCliente(cliente, resolverIdEmpresa(usuarioLogin));
-    }
-
-    // ---------------------------------------------------------------------
-    // Registro de vehículo
-    // ---------------------------------------------------------------------
-
-    /**
-     * Registra un vehículo asociado a un cliente ya existente.
-     */
-    public long registrarVehiculo(Vehiculo vehiculo, long idCliente) {
-        if (idCliente <= 0) {
-            throw new IllegalArgumentException("El id_cliente debe ser mayor que cero.");
-        }
-
-        try (Connection conexion = ConexionBD.obtenerConexion()) {
-            return insertarVehiculo(conexion, vehiculo, idCliente);
-        } catch (SQLException e) {
-            throw new RuntimeException("Error al registrar el vehículo", e);
-        }
     }
 
     // ---------------------------------------------------------------------
@@ -124,13 +89,24 @@ public class ClienteJdbcDAO {
                     cliente.setCorreo(rs.getString("correo"));
                     cliente.setDireccion(rs.getString("direccion"));
                     cliente.setRut(rs.getString("rut"));
-                    cliente.setVehiculosAsociados(rs.getInt("vehiculos"));
                     clientes.add(cliente);
                 }
             }
 
         } catch (SQLException e) {
             throw new RuntimeException("Error al listar los clientes", e);
+        }
+
+        List<Automovil> automoviles = vehiculoJdbcDAO.listarPorEmpresa(idEmpresa);
+        Map<Long, List<Automovil>> porCliente = new HashMap<>();
+
+        for (Automovil automovil : automoviles) {
+            porCliente.computeIfAbsent(automovil.getIdCliente(), clave -> new ArrayList<>())
+                    .add(automovil);
+        }
+
+        for (Cliente cliente : clientes) {
+            cliente.setAutomoviles(porCliente.getOrDefault(cliente.getIdCliente(), new ArrayList<>()));
         }
 
         return clientes;
@@ -144,13 +120,17 @@ public class ClienteJdbcDAO {
     }
 
     // ---------------------------------------------------------------------
-    // Alta conjunta cliente + vehículo (transacción)
+    // Alta conjunta cliente + automóvil (transacción)
     // ---------------------------------------------------------------------
 
-    public RegistroClienteVehiculo registrarClienteConVehiculo(
-            Cliente cliente, Vehiculo vehiculo, long idEmpresa) {
+    public RegistroClienteAutomovil registrarClienteConAutomovil(
+            Cliente cliente, Automovil automovil, long idEmpresa) {
 
         validarIdEmpresa(idEmpresa);
+        if (automovil == null) {
+            throw new IllegalArgumentException("El automóvil no puede ser nulo.");
+        }
+        automovil.validar();
 
         try (Connection conexion = ConexionBD.obtenerConexion()) {
             boolean autoCommitOriginal = conexion.getAutoCommit();
@@ -158,14 +138,14 @@ public class ClienteJdbcDAO {
 
             try {
                 long idCliente = insertarCliente(conexion, cliente, idEmpresa);
-                long idVehiculo = insertarVehiculo(conexion, vehiculo, idCliente);
+                long idAutomovil = vehiculoJdbcDAO.insertar(conexion, automovil, idCliente);
 
                 conexion.commit();
-                return new RegistroClienteVehiculo(idCliente, idVehiculo);
+                return new RegistroClienteAutomovil(idCliente, idAutomovil);
 
             } catch (SQLException e) {
                 rollback(conexion, e);
-                throw new RuntimeException("Error al registrar el cliente y el vehículo", e);
+                throw new RuntimeException("Error al registrar el cliente y el automóvil", e);
             } catch (RuntimeException e) {
                 rollback(conexion, e);
                 throw e;
@@ -177,27 +157,27 @@ public class ClienteJdbcDAO {
                 }
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Error al registrar el cliente y el vehículo", e);
+            throw new RuntimeException("Error al registrar el cliente y el automóvil", e);
         }
     }
 
-    public RegistroClienteVehiculo registrarClienteConVehiculo(
-            Cliente cliente, Vehiculo vehiculo, SesionUsuario sesion) {
+    public RegistroClienteAutomovil registrarClienteConAutomovil(
+            Cliente cliente, Automovil automovil, SesionUsuario sesion) {
 
         if (sesion == null) {
             throw new IllegalStateException("No hay una sesión activa para obtener la empresa.");
         }
-        return registrarClienteConVehiculo(cliente, vehiculo, sesion.getIdEmpresa());
+        return registrarClienteConAutomovil(cliente, automovil, sesion.getIdEmpresa());
     }
 
-    public RegistroClienteVehiculo registrarClienteConVehiculo(
-            Cliente cliente, Vehiculo vehiculo, UsuarioLogin usuarioLogin) {
+    public RegistroClienteAutomovil registrarClienteConAutomovil(
+            Cliente cliente, Automovil automovil, UsuarioLogin usuarioLogin) {
 
-        return registrarClienteConVehiculo(cliente, vehiculo, resolverIdEmpresa(usuarioLogin));
+        return registrarClienteConAutomovil(cliente, automovil, resolverIdEmpresa(usuarioLogin));
     }
 
     // ---------------------------------------------------------------------
-    // Inserción y resolución de empresa
+    // Inserción de cliente y resolución de empresa
     // ---------------------------------------------------------------------
 
     private long insertarCliente(Connection conexion, Cliente cliente, long idEmpresa)
@@ -226,42 +206,6 @@ public class ClienteJdbcDAO {
         }
     }
 
-    private long insertarVehiculo(Connection conexion, Vehiculo vehiculo, long idCliente)
-            throws SQLException {
-
-        validarVehiculo(vehiculo);
-
-        try (PreparedStatement ps = conexion.prepareStatement(
-                SQL_INSERT_VEHICULO, Statement.RETURN_GENERATED_KEYS)) {
-
-            ps.setLong(1, vehiculo.getIdMarca());
-            ps.setLong(2, idCliente);
-
-            if (vehiculo.getKilometraje() != null) {
-                ps.setInt(3, vehiculo.getKilometraje());
-            } else {
-                ps.setNull(3, Types.INTEGER);
-            }
-
-            ps.setString(4, vehiculo.isEsACombustion() ? "S" : "N");
-            ps.setString(5, vehiculo.isEsManual() ? "S" : "N");
-            ps.setString(6, vehiculo.getPatente());
-
-            if (vehiculo.getAnioFabricacion() != null) {
-                ps.setDate(7, Date.valueOf(vehiculo.getAnioFabricacion()));
-            } else {
-                ps.setNull(7, Types.DATE);
-            }
-
-            ps.setLong(8, vehiculo.getIdModelo());
-
-            ps.executeUpdate();
-            long idVehiculo = obtenerIdGenerado(ps, "vehículo");
-            vehiculo.setIdCliente(idCliente);
-            return idVehiculo;
-        }
-    }
-
     private long obtenerIdGenerado(PreparedStatement ps, String entidad) throws SQLException {
         try (ResultSet keys = ps.getGeneratedKeys()) {
             if (!keys.next()) {
@@ -276,7 +220,6 @@ public class ClienteJdbcDAO {
             throw new IllegalArgumentException("El usuario no tiene una empresa asociada.");
         }
 
-        // Si la sesión activa corresponde a la misma empresa, ya tenemos el id.
         SesionUsuario sesion = GestorSesion.obtenerSesion();
         if (sesion != null
                 && usuarioLogin.getNombreEmpresa().equalsIgnoreCase(sesion.getNombreEmpresa())) {
@@ -347,31 +290,6 @@ public class ClienteJdbcDAO {
         }
     }
 
-    private void validarVehiculo(Vehiculo vehiculo) {
-        if (vehiculo == null) {
-            throw new IllegalArgumentException("El vehículo no puede ser nulo.");
-        }
-        if (vehiculo.getIdMarca() <= 0) {
-            throw new IllegalArgumentException("El id_marca debe ser mayor que cero.");
-        }
-        if (vehiculo.getIdModelo() <= 0) {
-            throw new IllegalArgumentException("El id_modelo debe ser mayor que cero.");
-        }
-        if (estaVacio(vehiculo.getPatente())) {
-            throw new IllegalArgumentException("La patente del vehículo es obligatoria.");
-        }
-        if (vehiculo.getPatente().length() > 15) {
-            throw new IllegalArgumentException("La patente del vehículo supera los 15 caracteres.");
-        }
-        if (vehiculo.getKilometraje() != null && vehiculo.getKilometraje() < 0) {
-            throw new IllegalArgumentException("El kilometraje no puede ser negativo.");
-        }
-        if (vehiculo.getAnioFabricacion() != null
-                && vehiculo.getAnioFabricacion().isAfter(LocalDate.now())) {
-            throw new IllegalArgumentException("La fecha de fabricación no puede ser futura.");
-        }
-    }
-
     private boolean estaVacio(String valor) {
         return valor == null || valor.trim().isEmpty();
     }
@@ -382,7 +300,7 @@ public class ClienteJdbcDAO {
 
     public static class Cliente {
         private long idCliente;
-        private int vehiculosAsociados;
+        private List<Automovil> automoviles = new ArrayList<>();
         private String nombre;
         private Integer numeroTelefono;
         private String correo;
@@ -402,7 +320,8 @@ public class ClienteJdbcDAO {
         }
 
         public long getIdCliente() { return idCliente; }
-        public int getVehiculosAsociados() { return vehiculosAsociados; }
+        public List<Automovil> getAutomoviles() { return automoviles; }
+        public int getVehiculosAsociados() { return automoviles.size(); }
         public String getNombre() { return nombre; }
         public Integer getNumeroTelefono() { return numeroTelefono; }
         public String getCorreo() { return correo; }
@@ -410,7 +329,9 @@ public class ClienteJdbcDAO {
         public String getRut() { return rut; }
 
         public void setIdCliente(long idCliente) { this.idCliente = idCliente; }
-        public void setVehiculosAsociados(int vehiculosAsociados) { this.vehiculosAsociados = vehiculosAsociados; }
+        public void setAutomoviles(List<Automovil> automoviles) {
+            this.automoviles = automoviles == null ? new ArrayList<>() : automoviles;
+        }
         public void setNombre(String nombre) { this.nombre = nombre; }
         public void setNumeroTelefono(Integer numeroTelefono) { this.numeroTelefono = numeroTelefono; }
         public void setCorreo(String correo) { this.correo = correo; }
@@ -418,60 +339,16 @@ public class ClienteJdbcDAO {
         public void setRut(String rut) { this.rut = rut; }
     }
 
-    public static class Vehiculo {
-        private long idMarca;
-        private long idCliente;
-        private Integer kilometraje;
-        private boolean esACombustion;
-        private boolean esManual;
-        private String patente;
-        private LocalDate anioFabricacion;
-        private long idModelo;
-
-        public Vehiculo() {
-        }
-
-        public Vehiculo(long idMarca, Integer kilometraje, boolean esACombustion,
-                        boolean esManual, String patente, LocalDate anioFabricacion,
-                        long idModelo) {
-            this.idMarca = idMarca;
-            this.kilometraje = kilometraje;
-            this.esACombustion = esACombustion;
-            this.esManual = esManual;
-            this.patente = patente;
-            this.anioFabricacion = anioFabricacion;
-            this.idModelo = idModelo;
-        }
-
-        public long getIdMarca() { return idMarca; }
-        public long getIdCliente() { return idCliente; }
-        public Integer getKilometraje() { return kilometraje; }
-        public boolean isEsACombustion() { return esACombustion; }
-        public boolean isEsManual() { return esManual; }
-        public String getPatente() { return patente; }
-        public LocalDate getAnioFabricacion() { return anioFabricacion; }
-        public long getIdModelo() { return idModelo; }
-
-        public void setIdMarca(long idMarca) { this.idMarca = idMarca; }
-        public void setIdCliente(long idCliente) { this.idCliente = idCliente; }
-        public void setKilometraje(Integer kilometraje) { this.kilometraje = kilometraje; }
-        public void setEsACombustion(boolean esACombustion) { this.esACombustion = esACombustion; }
-        public void setEsManual(boolean esManual) { this.esManual = esManual; }
-        public void setPatente(String patente) { this.patente = patente; }
-        public void setAnioFabricacion(LocalDate anioFabricacion) { this.anioFabricacion = anioFabricacion; }
-        public void setIdModelo(long idModelo) { this.idModelo = idModelo; }
-    }
-
-    public static class RegistroClienteVehiculo {
+    public static class RegistroClienteAutomovil {
         private final long idCliente;
-        private final long idVehiculo;
+        private final long idAutomovil;
 
-        public RegistroClienteVehiculo(long idCliente, long idVehiculo) {
+        public RegistroClienteAutomovil(long idCliente, long idAutomovil) {
             this.idCliente = idCliente;
-            this.idVehiculo = idVehiculo;
+            this.idAutomovil = idAutomovil;
         }
 
         public long getIdCliente() { return idCliente; }
-        public long getIdVehiculo() { return idVehiculo; }
+        public long getIdAutomovil() { return idAutomovil; }
     }
 }

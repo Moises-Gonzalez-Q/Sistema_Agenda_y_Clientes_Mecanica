@@ -2,6 +2,7 @@ package controller;
 
 import dao.ClienteJdbcDAO;
 import dao.ClienteJdbcDAO.Cliente;
+import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -18,9 +19,12 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
 import model.login.GestorSesion;
+import model.mainmodels.Automovil;
 import model.login.SesionUsuario;
 
+import java.util.List;
 import java.util.Optional;
 
 public class ClienteController {
@@ -112,7 +116,8 @@ public class ClienteController {
         colRut.setCellValueFactory(new PropertyValueFactory<>("rut"));
         colTelefono.setCellValueFactory(new PropertyValueFactory<>("numeroTelefono"));
         colEmail.setCellValueFactory(new PropertyValueFactory<>("correo"));
-        colVehiculos.setCellValueFactory(new PropertyValueFactory<>("vehiculosAsociados"));
+        colVehiculos.setCellValueFactory(dato ->
+                new ReadOnlyIntegerWrapper(dato.getValue().getAutomoviles().size()).asObject());
 
         // El esquema actual no guarda última visita ni estado del cliente.
         colUltimaVisita.setCellValueFactory(dato -> new ReadOnlyStringWrapper("—"));
@@ -138,7 +143,7 @@ public class ClienteController {
 
         btnEditarCliente.setOnAction(event -> accionPendiente("Editar Cliente"));
         btnEliminarCliente.setOnAction(event -> accionPendiente("Eliminar Cliente"));
-        btnVerVehiculos.setOnAction(event -> accionPendiente("Ver Vehículos"));
+        btnVerVehiculos.setOnAction(event -> mostrarVehiculosCliente());
         btnHistorial.setOnAction(event -> accionPendiente("Historial"));
     }
 
@@ -308,6 +313,67 @@ public class ClienteController {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("El teléfono debe contener solo números.");
         }
+    }
+
+    private void mostrarVehiculosCliente() {
+        Cliente cliente = tvClientes.getSelectionModel().getSelectedItem();
+
+        if (cliente == null) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Cliente no seleccionado",
+                    "Selecciona un cliente para ver sus vehículos.");
+            return;
+        }
+
+        List<Automovil> automoviles = cliente.getAutomoviles();
+
+        if (automoviles == null || automoviles.isEmpty()) {
+            mostrarAlerta(Alert.AlertType.INFORMATION, "Sin vehículos",
+                    "El cliente " + cliente.getNombre() + " no tiene vehículos registrados.");
+            return;
+        }
+
+        TableView<Automovil> tabla = new TableView<>();
+        tabla.getItems().setAll(automoviles);
+        tabla.setPrefSize(640, 320);
+
+        TableColumn<Automovil, String> colPatente = new TableColumn<>("Patente");
+        colPatente.setCellValueFactory(new PropertyValueFactory<>("patente"));
+
+        TableColumn<Automovil, String> colMarca = new TableColumn<>("Marca");
+        colMarca.setCellValueFactory(new PropertyValueFactory<>("nombreMarca"));
+
+        TableColumn<Automovil, String> colModelo = new TableColumn<>("Modelo");
+        colModelo.setCellValueFactory(new PropertyValueFactory<>("nombreModelo"));
+
+        TableColumn<Automovil, String> colAnio = new TableColumn<>("Año");
+        colAnio.setCellValueFactory(dato -> new ReadOnlyStringWrapper(
+                dato.getValue().getAnioFabricacion() == null
+                        ? "—" : dato.getValue().getAnioFabricacion().toString()));
+
+        TableColumn<Automovil, Integer> colKilometraje = new TableColumn<>("Kilometraje");
+        colKilometraje.setCellValueFactory(new PropertyValueFactory<>("kilometraje"));
+
+        TableColumn<Automovil, String> colTipo = new TableColumn<>("Tipo");
+        colTipo.setCellValueFactory(dato -> new ReadOnlyStringWrapper(
+                dato.getValue().isEsAutomovil() ? "Automóvil" : "Otro"));
+
+        tabla.getColumns().add(colPatente);
+        tabla.getColumns().add(colMarca);
+        tabla.getColumns().add(colModelo);
+        tabla.getColumns().add(colAnio);
+        tabla.getColumns().add(colKilometraje);
+        tabla.getColumns().add(colTipo);
+
+        VBox contenido = new VBox(8, new Label("Cliente: " + cliente.getNombre()), tabla);
+
+        Dialog<ButtonType> dialogo = new Dialog<>();
+        dialogo.setTitle("Vehículos del Cliente");
+        dialogo.setHeaderText("Vehículos asociados a " + cliente.getNombre());
+        dialogo.initOwner(tvClientes.getScene().getWindow());
+        dialogo.getDialogPane().setContent(contenido);
+        dialogo.getDialogPane().getButtonTypes().add(
+                new ButtonType("Cerrar", ButtonBar.ButtonData.CANCEL_CLOSE));
+        dialogo.showAndWait();
     }
 
     private void accionPendiente(String accion) {
