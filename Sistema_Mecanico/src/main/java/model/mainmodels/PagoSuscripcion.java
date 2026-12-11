@@ -13,6 +13,7 @@ public class PagoSuscripcion {
     private LocalDate fechaPago;
     private OffsetDateTime horaPago;
     private String referencia;
+    private String nombrePlan;
 
     public PagoSuscripcion() {
     }
@@ -24,6 +25,7 @@ public class PagoSuscripcion {
     public LocalDate getFechaPago() { return fechaPago; }
     public OffsetDateTime getHoraPago() { return horaPago; }
     public String getReferencia() { return referencia; }
+    public String getNombrePlan() { return nombrePlan; }
 
     public void setIdPagoSuscripcion(long idPagoSuscripcion) {
         this.idPagoSuscripcion = idPagoSuscripcion;
@@ -34,6 +36,7 @@ public class PagoSuscripcion {
     public void setFechaPago(LocalDate fechaPago) { this.fechaPago = fechaPago; }
     public void setHoraPago(OffsetDateTime horaPago) { this.horaPago = horaPago; }
     public void setReferencia(String referencia) { this.referencia = referencia; }
+    public void setNombrePlan(String nombrePlan) { this.nombrePlan = nombrePlan; }
 
     public void validar() {
         if (idSuscripcion <= 0) {
