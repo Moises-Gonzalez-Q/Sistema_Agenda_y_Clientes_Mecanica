@@ -92,10 +92,21 @@ public class AuthController {
 
     private void cargarVista(String rutaFxml, Pane destino) {
         try {
-            Parent vista = FXMLLoader.load(getClass().getResource(rutaFxml));
+            FXMLLoader cargador = new FXMLLoader(getClass().getResource(rutaFxml));
+            Parent vista = cargador.load();
             destino.getChildren().setAll(vista);
+
+            if (cargador.getController() instanceof SignUpController signUpController) {
+                signUpController.setAlRegistroExitoso(this::volverAlLogin);
+            }
         } catch (IOException e) {
             e.printStackTrace();
+        }
+    }
+
+    private void volverAlLogin() {
+        if (mostrandoRegistro) {
+            alternarVista();
         }
     }
 }
