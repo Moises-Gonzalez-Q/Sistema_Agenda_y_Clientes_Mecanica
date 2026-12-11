@@ -47,8 +47,14 @@ public class SignUpController {
 
     private final SignUpJdbcDAO signUpJdbcDAO = new SignUpJdbcDAO();
 
+    private Runnable alRegistroExitoso;
+
     private TextField tfContrasenaVisible;
     private boolean contrasenaVisible = false;
+
+    public void setAlRegistroExitoso(Runnable alRegistroExitoso) {
+        this.alRegistroExitoso = alRegistroExitoso;
+    }
 
     @FXML
     private void initialize() {
@@ -100,6 +106,10 @@ public class SignUpController {
                 mostrarAlerta(Alert.AlertType.INFORMATION, "Registro exitoso",
                         "La empresa y el usuario fueron creados. La empresa queda pendiente de aprobación.");
                 limpiarCampos();
+
+                if (alRegistroExitoso != null) {
+                    alRegistroExitoso.run();
+                }
             } else {
                 mostrarAlerta(Alert.AlertType.ERROR, "No se pudo registrar",
                         "No se pudo crear la empresa y el usuario.");
