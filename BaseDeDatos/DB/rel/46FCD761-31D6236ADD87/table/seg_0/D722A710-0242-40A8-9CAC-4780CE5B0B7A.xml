@@ -1,0 +1,135 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="D722A710-0242-40A8-9CAC-4780CE5B0B7A" name="PAGO_SUSCRIPCION">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 13:33:30 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_pago_suscripcion" id="957023FF-235E-4C8E-81A2-67FA9EF0B9AA">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 13:33:30 UTC</createdTime>
+<generatorID>B83F0DD0-56AD-48D8-AE55-2D663C67F2DA</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="id_suscripcion" id="BABD7F7C-CD94-4A69-970D-DF07D68FAB94">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 13:33:30 UTC</createdTime>
+<generatorID>57EC416E-B620-40B0-982E-62A85EC44BEE</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="DDA39F49-A3C1-4248-87D4-7B17191FB7F8" referredColumn="006C10A2-780F-4EE1-86F7-04C3EDF06246"/>
+</associations>
+</Column>
+<Column name="id_metodo_pago" id="B9E7D673-BE92-4922-BD84-63F0D74BC27B">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 13:33:30 UTC</createdTime>
+<generatorID>1477069D-F3F0-4B28-A1D9-7409E429B0DC</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="90193827-372D-48ED-8995-7DBA409FADDD" referredColumn="8433FF5C-C1B6-D5B2-B2C4-C1BF5F69A5A8"/>
+</associations>
+</Column>
+<Column name="monto" id="D9D54481-AFD7-49DF-A4DD-22B564FD2193">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 13:33:30 UTC</createdTime>
+<generatorID>BCA9BBF2-A3B0-4685-96C0-2D93735BDF97</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>12</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,12,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="fecha_pago" id="ED630DB2-05DF-4FBB-9A02-3F4652361EBF">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 13:33:30 UTC</createdTime>
+<generatorID>46A046F6-AE23-471B-8C2F-DB250C4FE50B</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<defaultValue>CURRENT_DATE</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="hora_pago" id="9E11DF24-4E10-4640-AC07-80E3452CC001">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 13:33:30 UTC</createdTime>
+<generatorID>BF574B6D-B33B-4A47-B253-FDA4AD3B2890</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT046</logicalDatatype>
+<defaultValue>now()</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="referencia" id="9455D10F-38D6-49D6-ADC6-89209636A282">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 13:33:30 UTC</createdTime>
+<generatorID>F923403B-9571-4059-96B6-0B92E35CD247</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100</dataTypeSize>
+<ownDataTypeParameters>100,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="49684017-A5F3-40B5-8E62-F80EB77E9BA0" name="PAGO_SUSCRIPCION_PK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 13:33:30 UTC</createdTime>
+<generatorID>3E87AEAD-471C-41EA-8E57-CD50FC78362D</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="957023FF-235E-4C8E-81A2-67FA9EF0B9AA"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="3D5598B8-B4C3-44E0-8588-44F355A20729" name="PAGO_SUSCRIPCION_SUSCRIPCION_FK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 13:33:30 UTC</createdTime>
+<generatorID>6D9BF392-5D2A-48E1-ACF9-06D921A70EAD</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="BABD7F7C-CD94-4A69-970D-DF07D68FAB94"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="C3F01638-D676-4EDA-9275-32879AA251A2" name="PAGO_SUSCRIPCION_METODO_DE_PAGO_FK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 13:33:30 UTC</createdTime>
+<generatorID>74CC2908-43D9-4939-86C6-5A412070A019</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="B9E7D673-BE92-4922-BD84-63F0D74BC27B"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>
