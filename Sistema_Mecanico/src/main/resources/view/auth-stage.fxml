@@ -6,13 +6,13 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="620.0" prefWidth="980.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.AuthController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="620.0" prefWidth="980.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.AuthController">
    <center>
       <AnchorPane fx:id="anchorCentral" prefHeight="620.0" prefWidth="980.0" BorderPane.alignment="CENTER">
          <children>
-            <VBox fx:id="contenedorRegistro" layoutX="-784.0" prefHeight="620.0" prefWidth="784.0" visible="false" />
-            <VBox fx:id="contenedorLogin" layoutX="196.0" prefHeight="620.0" prefWidth="784.0" />
-            <VBox fx:id="vboxLateral" alignment="CENTER" prefHeight="620.0" prefWidth="196.0" spacing="20.0">
+            <VBox fx:id="contenedorRegistro" layoutX="-800.0" prefHeight="620.0" prefWidth="800.0" visible="false" />
+            <VBox fx:id="contenedorLogin" layoutX="180.0" prefHeight="620.0" prefWidth="800.0" />
+            <VBox fx:id="vboxLateral" alignment="CENTER" prefHeight="620.0" prefWidth="180.0" spacing="20.0">
                <children>
                   <Label fx:id="lblMensaje" text="¿Aún no tienes cuenta?" wrapText="true" />
                   <Button fx:id="btnCambiarVista" mnemonicParsing="false" onAction="#alternarVista" text="Regístrate" />

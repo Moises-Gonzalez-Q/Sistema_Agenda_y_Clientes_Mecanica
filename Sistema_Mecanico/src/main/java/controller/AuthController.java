@@ -24,11 +24,11 @@ public class AuthController {
     @FXML private Button btnCambiarVista;
 
     private boolean mostrandoRegistro = false;
-    private static final double DESPLAZAMIENTO = 984.0; // 80% de 1230 px
+    private static final double DESPLAZAMIENTO = 800.0; // ancho del área de vistas (980 - 180)
 
     @FXML
     public void initialize() {
-        // 1. Recorte (Clip) para que nada se vea fuera del área de 1230x620 al deslizarse
+        // 1. Recorte (Clip) para que nada se vea fuera del área de 980x620 al deslizarse
         Rectangle clip = new Rectangle();
         clip.widthProperty().bind(anchorCentral.widthProperty());
         clip.heightProperty().bind(anchorCentral.heightProperty());

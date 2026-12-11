@@ -22,14 +22,14 @@ public class AuthMain extends Application {
         }
 
         Parent root = FXMLLoader.load(fxmlUrl);
-        Scene scene = new Scene(root, 1230, 620);
+        Scene scene = new Scene(root, 980, 620);
 
         stage.setTitle("Sistema Mecánico - Autenticación");
         stage.setScene(scene);
 
         // Respeta las dimensiones exactas que definiste en Scene Builder
-        stage.setMinWidth(960);
-        stage.setMinHeight(540);
+        stage.setMinWidth(980);
+        stage.setMinHeight(620);
         stage.setResizable(false); // Cámbialo a true si quieres permitir redimensionar hasta el mínimo
 
         stage.show();
