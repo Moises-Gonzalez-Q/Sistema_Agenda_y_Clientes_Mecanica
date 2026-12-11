@@ -7,6 +7,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import model.login.GestorSesion;
 import model.login.SesionUsuario;
 import model.login.UsuarioLogin;
 
@@ -51,13 +52,19 @@ public class LoginController {
 
             sesionActual = sesion;
 
-            if (sesion.estaPendienteAprobacion()) {
+            GestorSesion.iniciarSesion(sesion);
+
+
+            if (sesion.esEmpresaNueva()) {
                 lblMsgLogin.setStyle("-fx-text-fill: orange;");
                 lblMsgLogin.setText("Bienvenido " + sesion.getNombreUsuario()
-                        + ". Empresa pendiente de aprobación: acceso limitado");
+                        + ". Cuenta nueva: debes pagar la suscripción para activar el servicio.");
+            } else if (sesion.esEmpresaImpaga()) {
+                lblMsgLogin.setStyle("-fx-text-fill: red;");
+                lblMsgLogin.setText("Suscripción vencida. Realiza el pago para reactivar el servicio.");
             } else {
                 lblMsgLogin.setStyle("-fx-text-fill: green;");
-                lblMsgLogin.setText("Usuario Encontrado: " + sesion.getNombreUsuario());
+                lblMsgLogin.setText("Bienvenido " + sesion.getNombreUsuario() + " (" + sesion.getNombreEmpresa() + ")");
             }
 
         } catch (RuntimeException e) {
