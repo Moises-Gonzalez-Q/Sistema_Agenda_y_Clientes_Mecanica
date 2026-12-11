@@ -12,7 +12,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.sql.Types;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -35,8 +34,9 @@ public class ClienteJdbcDAO {
             "SELECT id_empresa FROM empresa WHERE nombre_empresa = ? ORDER BY id_empresa LIMIT 1";
 
     private static final String SQL_LISTAR_CLIENTES =
-            "SELECT c.id_cliente, c.id_empresa, c.nombre, c.numero_telefono, c.correo, c.direccion, c.rut " +
-            "FROM cliente c WHERE c.id_empresa = ? ORDER BY c.nombre";
+            "SELECT c.id_cliente, c.id_empresa, c.nombre, c.numero_telefono, c.correo, " +
+            "c.direccion, c.rut, c.activo " +
+            "FROM cliente c WHERE c.id_empresa = ? AND c.activo = true ORDER BY c.nombre";
 
     private final VehiculoJdbcDAO vehiculoJdbcDAO = new VehiculoJdbcDAO();
 
@@ -91,6 +91,7 @@ public class ClienteJdbcDAO {
                     cliente.setCorreo(rs.getString("correo"));
                     cliente.setDireccion(rs.getString("direccion"));
                     cliente.setRut(rs.getString("rut"));
+                    cliente.setActivo(rs.getBoolean("activo"));
                     clientes.add(cliente);
                 }
             }
@@ -194,13 +195,7 @@ public class ClienteJdbcDAO {
                 SQL_INSERT_CLIENTE, Statement.RETURN_GENERATED_KEYS)) {
 
             ps.setString(1, cliente.getNombre());
-
-            if (cliente.getNumeroTelefono() != null) {
-                ps.setInt(2, cliente.getNumeroTelefono());
-            } else {
-                ps.setNull(2, Types.INTEGER);
-            }
-
+            ps.setInt(2, cliente.getNumeroTelefono());
             ps.setString(3, cliente.getCorreo());
             ps.setString(4, cliente.getDireccion());
             ps.setString(5, cliente.getRut());
