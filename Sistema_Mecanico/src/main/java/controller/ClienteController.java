@@ -119,9 +119,10 @@ public class ClienteController {
         colVehiculos.setCellValueFactory(dato ->
                 new ReadOnlyIntegerWrapper(dato.getValue().getAutomoviles().size()).asObject());
 
-        // El esquema actual no guarda última visita ni estado del cliente.
+        // La última visita no tiene columna; el estado sí viene de cliente.activo.
         colUltimaVisita.setCellValueFactory(dato -> new ReadOnlyStringWrapper("—"));
-        colEstado.setCellValueFactory(dato -> new ReadOnlyStringWrapper("Activo"));
+        colEstado.setCellValueFactory(dato -> new ReadOnlyStringWrapper(
+                dato.getValue().isActivo() ? "Activo" : "Inactivo"));
     }
 
     private void configurarTabla() {
@@ -281,11 +282,16 @@ public class ClienteController {
         }
 
         try {
+            String correoValor = correo.getText().trim();
+            if (correoValor.isEmpty()) {
+                throw new IllegalArgumentException("El correo del cliente es obligatorio.");
+            }
+
             Integer telefonoValor = parsearTelefono(telefono.getText());
             Cliente nuevo = new Cliente(
                     nombre.getText().trim(),
                     telefonoValor,
-                    correo.getText().trim(),
+                    correoValor,
                     direccion.getText().trim(),
                     rut.getText().trim()
             );
@@ -306,7 +312,7 @@ public class ClienteController {
 
     private Integer parsearTelefono(String texto) {
         if (texto == null || texto.trim().isEmpty()) {
-            return null;
+            throw new IllegalArgumentException("El teléfono del cliente es obligatorio.");
         }
         try {
             return Integer.valueOf(texto.trim());
