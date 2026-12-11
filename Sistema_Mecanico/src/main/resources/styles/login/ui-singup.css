@@ -18,7 +18,7 @@
     -fx-border-width: 1;
     -fx-border-insets: 14;
     -fx-border-radius: 14;
-    -fx-padding: 40 40 32 40;
+    -fx-padding: 24 32 20 32;
 }
 
 /* --------------------------------------------------------------------------
@@ -37,7 +37,7 @@
     -fx-background-insets: 0;
     -fx-border-color: transparent transparent #dfe4ea transparent;
     -fx-border-width: 0 0 1 0;
-    -fx-padding: 2 0 18 0;
+    -fx-padding: 0 0 10 0;
     -fx-font-size: 21px;
     -fx-font-weight: bold;
     -fx-text-fill: #1f2a37;
@@ -69,7 +69,7 @@
    3. Contenedor de la tarjeta y formularios
    -------------------------------------------------------------------------- */
 #apContenedorRegistro {
-    -fx-padding: 18 0 0 0;
+    -fx-padding: 10 0 0 0;
 }
 
 #vbContenedorVertical {
@@ -110,7 +110,7 @@
     -fx-background-insets: 0;
     -fx-border-color: transparent transparent #e4e9ef transparent;
     -fx-border-width: 0 0 1 0;
-    -fx-padding: 12 18 12 18;
+    -fx-padding: 10 16 10 16;
     -fx-font-size: 15px;
     -fx-font-weight: bold;
     -fx-text-fill: #253243;
@@ -125,7 +125,7 @@
 }
 
 .formulario {
-    -fx-padding: 18 20 20 20;
+    -fx-padding: 12 18 12 18;
 }
 
 .formulario .label {
@@ -232,7 +232,7 @@
    -------------------------------------------------------------------------- */
 #hbContenedorBotones {
     -fx-alignment: center-right;
-    -fx-padding: 18 4 4 4;
+    -fx-padding: 10 4 2 4;
 }
 
 #bpContenedorPrincipal .button {

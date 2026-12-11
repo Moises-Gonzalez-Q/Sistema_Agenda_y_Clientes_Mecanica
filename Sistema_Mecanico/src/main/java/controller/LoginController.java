@@ -33,6 +33,17 @@ public class LoginController {
     private SesionUsuario sesionActual;
 
     @FXML
+    public void initialize() {
+        tfContraseña.textProperty().addListener((obs, textoAnterior, textoNuevo) -> {
+        if (textoNuevo == null || textoNuevo.isEmpty()) {
+            tfContraseña.getStyleClass().remove("con-texto");
+        } else if (!tfContraseña.getStyleClass().contains("con-texto")) {
+            tfContraseña.getStyleClass().add("con-texto");
+        }
+    });
+    }
+
+    @FXML
     void iniciarSesion(ActionEvent event) {
 
         String empresa = tfEmpresa.getText().trim();
