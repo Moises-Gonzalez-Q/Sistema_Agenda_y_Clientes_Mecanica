@@ -12,6 +12,7 @@ public class Cliente {
     private String correo;
     private String direccion;
     private String rut;
+    private boolean activo = true;
     private List<Automovil> automoviles = new ArrayList<>();
 
     public Cliente() {
@@ -33,6 +34,7 @@ public class Cliente {
     public String getCorreo() { return correo; }
     public String getDireccion() { return direccion; }
     public String getRut() { return rut; }
+    public boolean isActivo() { return activo; }
     public List<Automovil> getAutomoviles() { return automoviles; }
     public int getVehiculosAsociados() { return automoviles.size(); }
 
@@ -43,6 +45,7 @@ public class Cliente {
     public void setCorreo(String correo) { this.correo = correo; }
     public void setDireccion(String direccion) { this.direccion = direccion; }
     public void setRut(String rut) { this.rut = rut; }
+    public void setActivo(boolean activo) { this.activo = activo; }
     public void setAutomoviles(List<Automovil> automoviles) {
         this.automoviles = automoviles == null ? new ArrayList<>() : automoviles;
     }
@@ -64,13 +67,19 @@ public class Cliente {
         if (rut.length() > 15) {
             throw new IllegalArgumentException("El RUT del cliente supera los 15 caracteres.");
         }
-        if (correo != null && correo.length() > 150) {
+        if (numeroTelefono == null) {
+            throw new IllegalArgumentException("El teléfono del cliente es obligatorio.");
+        }
+        if (correo == null || correo.trim().isEmpty()) {
+            throw new IllegalArgumentException("El correo del cliente es obligatorio.");
+        }
+        if (correo.length() > 150) {
             throw new IllegalArgumentException("El correo del cliente supera los 150 caracteres.");
         }
         if (direccion != null && direccion.length() > 200) {
             throw new IllegalArgumentException("La dirección del cliente supera los 200 caracteres.");
         }
-        if (numeroTelefono != null && numeroTelefono < 0) {
+        if (numeroTelefono < 0) {
             throw new IllegalArgumentException("El teléfono del cliente no puede ser negativo.");
         }
     }

@@ -8,6 +8,9 @@ import java.util.List;
 
 public class Suscripcion {
 
+    /** Duración del período de prueba. Cambiar este valor para producción. */
+    public static final int DURACION_PRUEBA_MINUTOS = 30;
+
     private long idSuscripcion;
     private long idEmpresa;
     private PlanSuscripcion plan;
@@ -62,9 +65,28 @@ public class Suscripcion {
         return Math.max(dias, 0);
     }
 
+    public OffsetDateTime getFechaHoraFin() {
+        return creadoEn == null ? null : creadoEn.plusMinutes(DURACION_PRUEBA_MINUTOS);
+    }
+
+    public long getMinutosRestantes() {
+        OffsetDateTime fin = getFechaHoraFin();
+        if (fin == null) return 0;
+        long minutos = java.time.Duration.between(OffsetDateTime.now(), fin).toMinutes();
+        return Math.max(minutos, 0);
+    }
+
+    public boolean estaVigente() {
+        if (estado == null || !estado.esActiva() || creadoEn == null) {
+            return false;
+        }
+        OffsetDateTime ahora = OffsetDateTime.now();
+        OffsetDateTime fin = getFechaHoraFin();
+        return !ahora.isBefore(creadoEn) && ahora.isBefore(fin);
+    }
+
     public boolean estaActiva() {
-        return estado != null && estado.esActiva()
-                && (fechaFin == null || !fechaFin.isBefore(LocalDate.now()));
+        return estaVigente();
     }
 
     public BigDecimal getTotalPagado() {
@@ -100,12 +122,12 @@ public class Suscripcion {
     }
 
     public double getProgresoPeriodo() {
-        if (fechaInicio == null || fechaFin == null || !fechaFin.isAfter(fechaInicio)) {
-            return 0;
-        }
-        long total = java.time.temporal.ChronoUnit.DAYS.between(fechaInicio, fechaFin);
-        long transcurridos = java.time.temporal.ChronoUnit.DAYS.between(fechaInicio, LocalDate.now());
-        double progreso = (double) transcurridos / total;
+        if (creadoEn == null) return 0;
+        OffsetDateTime ahora = OffsetDateTime.now();
+        OffsetDateTime fin = getFechaHoraFin();
+        long total = java.time.Duration.between(creadoEn, fin).toMillis();
+        long transcurrido = java.time.Duration.between(creadoEn, ahora).toMillis();
+        double progreso = total <= 0 ? 0 : (double) transcurrido / total;
         return Math.max(0, Math.min(1, progreso));
     }
 

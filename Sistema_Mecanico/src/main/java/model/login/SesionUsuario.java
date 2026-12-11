@@ -52,9 +52,9 @@ public class SesionUsuario {
         return this.estadoEmpresa == ESTADO_IMPAGO;
     }
 
-    // Solo una empresa activa puede usar los módulos del sistema.
+    // Las empresas en estado nuevo, activo o impago pueden ingresar al sistema.
     public boolean tieneAccesoAlSistema() {
-        return esEmpresaActiva();
+        return esEmpresaNueva() || esEmpresaActiva() || esEmpresaImpaga();
     }
 
     // Actualiza el estado en memoria después de confirmar el pago en la BD.

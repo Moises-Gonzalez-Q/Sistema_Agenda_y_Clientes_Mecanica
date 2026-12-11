@@ -127,9 +127,8 @@ public class VehiculoController {
                         ? "—"
                         : String.valueOf(dato.getValue().getAnioFabricacion().getYear())));
 
-        // El esquema actual no guarda color ni estado de taller del vehículo.
-        colColor.setCellValueFactory(dato -> new ReadOnlyStringWrapper("—"));
-        colEstado.setCellValueFactory(dato -> new ReadOnlyStringWrapper("—"));
+        colColor.setCellValueFactory(new PropertyValueFactory<>("color"));
+        colEstado.setCellValueFactory(new PropertyValueFactory<>("estadoTaller"));
         colAcciones.setCellValueFactory(dato -> new ReadOnlyStringWrapper("—"));
     }
 
@@ -200,10 +199,19 @@ public class VehiculoController {
     private void actualizarEstadisticas() {
         lblTotalVehiculos.setText(String.valueOf(vehiculos.size()));
 
-        // El esquema actual no guarda el estado de taller del vehículo.
-        lblEnTaller.setText("0");
-        lblListosEntrega.setText("0");
-        lblEnEspera.setText("0");
+        long enTaller = vehiculos.stream()
+                .filter(vehiculo -> "en_taller".equalsIgnoreCase(vehiculo.getEstadoTaller()))
+                .count();
+        long listos = vehiculos.stream()
+                .filter(vehiculo -> "listo".equalsIgnoreCase(vehiculo.getEstadoTaller()))
+                .count();
+        long enEspera = vehiculos.stream()
+                .filter(vehiculo -> "en_espera".equalsIgnoreCase(vehiculo.getEstadoTaller()))
+                .count();
+
+        lblEnTaller.setText(String.valueOf(enTaller));
+        lblListosEntrega.setText(String.valueOf(listos));
+        lblEnEspera.setText(String.valueOf(enEspera));
     }
 
     private void mostrarFicha(Automovil automovil) {

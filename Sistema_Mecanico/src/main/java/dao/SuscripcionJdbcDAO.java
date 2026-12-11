@@ -1,6 +1,7 @@
 package dao;
 
 import config.ConexionBD;
+import model.login.SesionUsuario;
 import model.mainmodels.EstadoSuscripcion;
 import model.mainmodels.MetodoPago;
 import model.mainmodels.PagoSuscripcion;
@@ -13,6 +14,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,22 +40,54 @@ public class SuscripcionJdbcDAO {
             "INNER JOIN plan_suscripcion p ON p.id_plan = s.id_plan " +
             "INNER JOIN estado_suscripcion e ON e.id_estado = s.id_estado";
 
-    private static final String SQL_BUSCAR_POR_EMPRESA =
+    private static final String SQL_BUSCAR_ULTIMA_POR_EMPRESA =
             SQL_SELECT_SUSCRIPCION +
             " WHERE s.id_empresa = ? " +
-            "ORDER BY s.fecha_inicio DESC, s.id_suscripcion DESC LIMIT 1";
+            "ORDER BY s.creado_en DESC, s.id_suscripcion DESC LIMIT 1";
 
     private static final String SQL_BUSCAR_POR_ID =
             SQL_SELECT_SUSCRIPCION + " WHERE s.id_suscripcion = ?";
 
-    private static final String SQL_LISTAR_PAGOS =
+    private static final String SQL_SELECT_PAGOS =
             "SELECT p.id_pago_suscripcion, p.id_suscripcion, p.monto, " +
             "p.fecha_pago, p.hora_pago, p.referencia, " +
-            "m.id_metodo_pago, m.nombre_metodo, m.descripcion AS metodo_descripcion " +
+            "m.id_metodo_pago, m.nombre_metodo, m.descripcion AS metodo_descripcion, " +
+            "pl.nombre_plan " +
             "FROM pago_suscripcion p " +
             "INNER JOIN metodo_de_pago m ON m.id_metodo_pago = p.id_metodo_pago " +
-            "WHERE p.id_suscripcion = ? " +
+            "INNER JOIN suscripcion s ON s.id_suscripcion = p.id_suscripcion " +
+            "INNER JOIN plan_suscripcion pl ON pl.id_plan = s.id_plan";
+
+    private static final String SQL_LISTAR_PAGOS =
+            SQL_SELECT_PAGOS + " WHERE p.id_suscripcion = ? " +
             "ORDER BY p.fecha_pago DESC, p.hora_pago DESC";
+
+    private static final String SQL_LISTAR_PAGOS_POR_EMPRESA =
+            SQL_SELECT_PAGOS + " WHERE s.id_empresa = ? " +
+            "ORDER BY p.fecha_pago DESC, p.hora_pago DESC";
+
+    private static final String SQL_ACTUALIZAR_VENCIDAS =
+            "UPDATE empresa e SET estado_empresa = 3 " +
+            "WHERE e.estado_empresa <> 3 " +
+            "AND EXISTS ( " +
+            "  SELECT 1 FROM suscripcion s " +
+            "  INNER JOIN estado_suscripcion es ON es.id_estado = s.id_estado " +
+            "  WHERE s.id_empresa = e.id_empresa " +
+            "    AND LOWER(es.nombre_estado) IN ('activa','activo') " +
+            "    AND s.creado_en + (? * INTERVAL '1 minute') <= now() " +
+            ") " +
+            "AND NOT EXISTS ( " +
+            "  SELECT 1 FROM suscripcion s2 " +
+            "  INNER JOIN estado_suscripcion es2 ON es2.id_estado = s2.id_estado " +
+            "  WHERE s2.id_empresa = e.id_empresa " +
+            "    AND LOWER(es2.nombre_estado) IN ('activa','activo') " +
+            "    AND s2.creado_en + (? * INTERVAL '1 minute') > now() " +
+            ")";
+
+    private static final String PLAN_PRUEBA = "Plan Prueba 30 minutos";
+    private static final BigDecimal PRECIO_PRUEBA = new BigDecimal("9990.00");
+    private static final long ESTADO_SUSCRIPCION_ACTIVA_ID = 2L;
+    private static final long ESTADO_SUSCRIPCION_VENCIDA_ID = 3L;
 
     private static final String SQL_LISTAR_PLANES =
             "SELECT id_plan, nombre_plan, descripcion AS plan_descripcion, precio, moneda, " +
@@ -84,15 +119,25 @@ public class SuscripcionJdbcDAO {
             "INSERT INTO pago_suscripcion(id_suscripcion, id_metodo_pago, monto, " +
             "fecha_pago, hora_pago, referencia) VALUES (?, ?, ?, ?, ?, ?)";
 
+    private static final String SQL_ACTUALIZAR_EMPRESA_PAGO =
+            "UPDATE empresa e SET estado_empresa = ?, fecha_ultimo_pago = ?, " +
+            "hora_ultimo_pago = ? FROM suscripcion s " +
+            "WHERE s.id_suscripcion = ? AND s.id_empresa = e.id_empresa";
+
     // ---------------------------------------------------------------------
     // Consultas
     // ---------------------------------------------------------------------
 
     public Suscripcion buscarPorEmpresa(long idEmpresa) {
+        Suscripcion ultima = buscarUltimaPorEmpresa(idEmpresa);
+        return ultima != null && ultima.estaVigente() ? ultima : null;
+    }
+
+    public Suscripcion buscarUltimaPorEmpresa(long idEmpresa) {
         if (idEmpresa <= 0) {
             throw new IllegalArgumentException("El id_empresa debe ser mayor que cero.");
         }
-        return buscarUno(SQL_BUSCAR_POR_EMPRESA, idEmpresa);
+        return buscarUno(SQL_BUSCAR_ULTIMA_POR_EMPRESA, idEmpresa);
     }
 
     public Suscripcion buscarPorId(long idSuscripcion) {
@@ -100,6 +145,127 @@ public class SuscripcionJdbcDAO {
             throw new IllegalArgumentException("El id_suscripcion debe ser mayor que cero.");
         }
         return buscarUno(SQL_BUSCAR_POR_ID, idSuscripcion);
+    }
+
+    public List<PagoSuscripcion> listarPagosPorEmpresa(long idEmpresa) {
+        if (idEmpresa <= 0) {
+            throw new IllegalArgumentException("El id_empresa debe ser mayor que cero.");
+        }
+
+        List<PagoSuscripcion> pagos = new ArrayList<>();
+
+        try (Connection conexion = ConexionBD.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(SQL_LISTAR_PAGOS_POR_EMPRESA)) {
+
+            ps.setLong(1, idEmpresa);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    pagos.add(mapearPago(rs));
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al listar las facturas de suscripción", e);
+        }
+
+        return pagos;
+    }
+
+    public int actualizarVencidas() {
+        try (Connection conexion = ConexionBD.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(SQL_ACTUALIZAR_VENCIDAS)) {
+
+            ps.setInt(1, Suscripcion.DURACION_PRUEBA_MINUTOS);
+            ps.setInt(2, Suscripcion.DURACION_PRUEBA_MINUTOS);
+            return ps.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al actualizar las suscripciones vencidas", e);
+        }
+    }
+
+    /**
+     * Pago ficticio para un usuario nuevo o para renovar una suscripción vencida.
+     * Inserta plan/estado/método de prueba si no existen y guarda suscripción,
+     * pago y actualización de empresa en una sola transacción.
+     */
+    public long pagarSuscripcionPrueba(long idEmpresa) {
+        if (idEmpresa <= 0) {
+            throw new IllegalArgumentException("El id_empresa debe ser mayor que cero.");
+        }
+
+        try (Connection conexion = ConexionBD.obtenerConexion()) {
+            boolean autoCommitOriginal = conexion.getAutoCommit();
+            conexion.setAutoCommit(false);
+
+            try {
+                long idPlan = obtenerOCrearPlanPrueba(conexion);
+                long idEstado = obtenerOCrearEstadoActivo(conexion);
+                long idEstadoVencida = obtenerOCrearEstadoVencida(conexion);
+                long idMetodo = obtenerOCrearMetodoPrueba(conexion);
+
+                // Libera el índice único de suscripción activa antes de crear una nueva.
+                try (PreparedStatement ps = conexion.prepareStatement(
+                        "UPDATE suscripcion SET id_estado = ? " +
+                        "WHERE id_empresa = ? AND id_estado = ?")) {
+                    ps.setLong(1, idEstadoVencida);
+                    ps.setLong(2, idEmpresa);
+                    ps.setLong(3, idEstado);
+                    ps.executeUpdate();
+                }
+
+                PlanSuscripcion plan = new PlanSuscripcion();
+                plan.setIdPlan(idPlan);
+                plan.setPrecio(PRECIO_PRUEBA);
+                plan.setMoneda("CLP");
+                plan.setDuracionDias(1);
+
+                EstadoSuscripcion estado = new EstadoSuscripcion();
+                estado.setIdEstado(idEstado);
+                estado.setNombreEstado("activa");
+
+                Suscripcion suscripcion = new Suscripcion();
+                suscripcion.setIdEmpresa(idEmpresa);
+                suscripcion.setPlan(plan);
+                suscripcion.setEstado(estado);
+                suscripcion.setFechaInicio(LocalDate.now());
+                suscripcion.setFechaFin(LocalDate.now().plusDays(1));
+                suscripcion.setMontoPactado(PRECIO_PRUEBA);
+                suscripcion.setRenovacionAutomatica(false);
+
+                long idSuscripcion = insertarSuscripcion(conexion, suscripcion);
+
+                MetodoPago metodo = new MetodoPago();
+                metodo.setIdMetodoPago(idMetodo);
+                metodo.setNombreMetodo("Pago Ficticio");
+
+                PagoSuscripcion pago = new PagoSuscripcion();
+                pago.setIdSuscripcion(idSuscripcion);
+                pago.setMetodoPago(metodo);
+                pago.setMonto(PRECIO_PRUEBA);
+                pago.setFechaPago(LocalDate.now());
+                pago.setHoraPago(OffsetDateTime.now());
+                pago.setReferencia("PAGO-PRUEBA-" + System.currentTimeMillis());
+
+                insertarPago(conexion, pago);
+                actualizarEmpresaPago(conexion, pago);
+
+                conexion.commit();
+                return idSuscripcion;
+
+            } catch (SQLException e) {
+                try { conexion.rollback(); } catch (SQLException ex) { e.addSuppressed(ex); }
+                throw new RuntimeException("Error al registrar el pago ficticio", e);
+            } catch (RuntimeException e) {
+                try { conexion.rollback(); } catch (SQLException ex) { e.addSuppressed(ex); }
+                throw e;
+            } finally {
+                try { conexion.setAutoCommit(autoCommitOriginal); } catch (SQLException ignored) { }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al registrar el pago ficticio", e);
+        }
     }
 
     public List<PagoSuscripcion> listarPagos(long idSuscripcion) {
@@ -201,7 +367,7 @@ public class SuscripcionJdbcDAO {
             ps.setDate(4, Date.valueOf(suscripcion.getFechaInicio()));
             ps.setDate(5, Date.valueOf(suscripcion.getFechaFin()));
             ps.setBigDecimal(6, suscripcion.getMontoPactado());
-            ps.setString(7, charBooleano(suscripcion.isRenovacionAutomatica()));
+            ps.setBoolean(7, suscripcion.isRenovacionAutomatica());
 
             ps.executeUpdate();
             long id = obtenerIdGenerado(ps, "suscripción");
@@ -219,21 +385,55 @@ public class SuscripcionJdbcDAO {
         }
         pago.validar();
 
-        try (Connection conexion = ConexionBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(
-                     SQL_INSERTAR_PAGO, Statement.RETURN_GENERATED_KEYS)) {
+        try (Connection conexion = ConexionBD.obtenerConexion()) {
+            boolean autoCommitOriginal = conexion.getAutoCommit();
+            conexion.setAutoCommit(false);
 
-            ps.setLong(1, pago.getIdSuscripcion());
-            ps.setLong(2, pago.getMetodoPago().getIdMetodoPago());
-            ps.setBigDecimal(3, pago.getMonto());
-            ps.setDate(4, Date.valueOf(pago.getFechaPago()));
-            ps.setObject(5, pago.getHoraPago());
-            ps.setString(6, pago.getReferencia());
+            try {
+                long idPago;
 
-            ps.executeUpdate();
-            long id = obtenerIdGenerado(ps, "pago de suscripción");
-            pago.setIdPagoSuscripcion(id);
-            return id;
+                try (PreparedStatement ps = conexion.prepareStatement(
+                        SQL_INSERTAR_PAGO, Statement.RETURN_GENERATED_KEYS)) {
+
+                    ps.setLong(1, pago.getIdSuscripcion());
+                    ps.setLong(2, pago.getMetodoPago().getIdMetodoPago());
+                    ps.setBigDecimal(3, pago.getMonto());
+                    ps.setDate(4, Date.valueOf(pago.getFechaPago()));
+                    ps.setObject(5, pago.getHoraPago());
+                    ps.setString(6, pago.getReferencia());
+
+                    ps.executeUpdate();
+                    idPago = obtenerIdGenerado(ps, "pago de suscripción");
+                }
+
+                try (PreparedStatement ps = conexion.prepareStatement(
+                        SQL_ACTUALIZAR_EMPRESA_PAGO)) {
+
+                    ps.setLong(1, SesionUsuario.ESTADO_ACTIVO);
+                    ps.setDate(2, Date.valueOf(pago.getFechaPago()));
+                    ps.setObject(3, pago.getHoraPago());
+                    ps.setLong(4, pago.getIdSuscripcion());
+                    ps.executeUpdate();
+                }
+
+                conexion.commit();
+                pago.setIdPagoSuscripcion(idPago);
+                return idPago;
+
+            } catch (SQLException e) {
+                try {
+                    conexion.rollback();
+                } catch (SQLException rollbackEx) {
+                    e.addSuppressed(rollbackEx);
+                }
+                throw new RuntimeException("Error al registrar el pago de la suscripción", e);
+            } finally {
+                try {
+                    conexion.setAutoCommit(autoCommitOriginal);
+                } catch (SQLException ignored) {
+                    // La conexión se cierra igualmente.
+                }
+            }
 
         } catch (SQLException e) {
             throw new RuntimeException("Error al registrar el pago de la suscripción", e);
@@ -257,7 +457,7 @@ public class SuscripcionJdbcDAO {
             ps.setDate(3, Date.valueOf(suscripcion.getFechaInicio()));
             ps.setDate(4, Date.valueOf(suscripcion.getFechaFin()));
             ps.setBigDecimal(5, suscripcion.getMontoPactado());
-            ps.setString(6, charBooleano(suscripcion.isRenovacionAutomatica()));
+            ps.setBoolean(6, suscripcion.isRenovacionAutomatica());
             ps.setLong(7, suscripcion.getIdSuscripcion());
 
             return ps.executeUpdate() > 0;
@@ -316,8 +516,7 @@ public class SuscripcionJdbcDAO {
         suscripcion.setFechaInicio(rs.getDate("fecha_inicio").toLocalDate());
         suscripcion.setFechaFin(rs.getDate("fecha_fin").toLocalDate());
         suscripcion.setMontoPactado(rs.getBigDecimal("monto_pactado"));
-        suscripcion.setRenovacionAutomatica(
-                esVerdadero(rs.getString("renovacion_automatica")));
+        suscripcion.setRenovacionAutomatica(rs.getBoolean("renovacion_automatica"));
         suscripcion.setCreadoEn(rs.getObject("creado_en", OffsetDateTime.class));
         suscripcion.setPlan(mapearPlan(rs));
         suscripcion.setEstado(mapearEstado(rs));
@@ -332,7 +531,7 @@ public class SuscripcionJdbcDAO {
         plan.setPrecio(rs.getBigDecimal("precio"));
         plan.setMoneda(rs.getString("moneda"));
         plan.setDuracionDias(rs.getInt("duracion_dias"));
-        plan.setActivo(esVerdadero(rs.getString("activo")));
+        plan.setActivo(rs.getBoolean("activo"));
         plan.setCreadoEn(rs.getObject("plan_creado_en", OffsetDateTime.class));
         return plan;
     }
@@ -362,6 +561,7 @@ public class SuscripcionJdbcDAO {
         pago.setFechaPago(rs.getDate("fecha_pago").toLocalDate());
         pago.setHoraPago(rs.getObject("hora_pago", OffsetDateTime.class));
         pago.setReferencia(rs.getString("referencia"));
+        pago.setNombrePlan(rs.getString("nombre_plan"));
         return pago;
     }
 
@@ -374,15 +574,127 @@ public class SuscripcionJdbcDAO {
         }
     }
 
-    private boolean esVerdadero(String valor) {
-        if (valor == null) return false;
-        String normalizado = valor.trim().toLowerCase();
-        return normalizado.equals("s") || normalizado.equals("1")
-                || normalizado.equals("t") || normalizado.equals("true")
-                || normalizado.equals("si") || normalizado.equals("sí");
+
+    private long insertarSuscripcion(Connection conexion, Suscripcion suscripcion)
+            throws SQLException {
+        suscripcion.validar();
+
+        try (PreparedStatement ps = conexion.prepareStatement(
+                SQL_INSERTAR_SUSCRIPCION, Statement.RETURN_GENERATED_KEYS)) {
+
+            ps.setLong(1, suscripcion.getIdEmpresa());
+            ps.setLong(2, suscripcion.getPlan().getIdPlan());
+            ps.setLong(3, suscripcion.getEstado().getIdEstado());
+            ps.setDate(4, Date.valueOf(suscripcion.getFechaInicio()));
+            ps.setDate(5, Date.valueOf(suscripcion.getFechaFin()));
+            ps.setBigDecimal(6, suscripcion.getMontoPactado());
+            ps.setBoolean(7, suscripcion.isRenovacionAutomatica());
+
+            ps.executeUpdate();
+            long id = obtenerIdGenerado(ps, "suscripción");
+            suscripcion.setIdSuscripcion(id);
+            return id;
+        }
     }
 
-    private String charBooleano(boolean valor) {
-        return valor ? "S" : "N";
+    private void insertarPago(Connection conexion, PagoSuscripcion pago)
+            throws SQLException {
+        pago.validar();
+
+        try (PreparedStatement ps = conexion.prepareStatement(
+                SQL_INSERTAR_PAGO, Statement.RETURN_GENERATED_KEYS)) {
+
+            ps.setLong(1, pago.getIdSuscripcion());
+            ps.setLong(2, pago.getMetodoPago().getIdMetodoPago());
+            ps.setBigDecimal(3, pago.getMonto());
+            ps.setDate(4, Date.valueOf(pago.getFechaPago()));
+            ps.setObject(5, pago.getHoraPago());
+            ps.setString(6, pago.getReferencia());
+
+            ps.executeUpdate();
+            pago.setIdPagoSuscripcion(obtenerIdGenerado(ps, "pago de suscripción"));
+        }
     }
+
+    private void actualizarEmpresaPago(Connection conexion, PagoSuscripcion pago)
+            throws SQLException {
+        try (PreparedStatement ps = conexion.prepareStatement(SQL_ACTUALIZAR_EMPRESA_PAGO)) {
+            ps.setLong(1, SesionUsuario.ESTADO_ACTIVO);
+            ps.setDate(2, Date.valueOf(pago.getFechaPago()));
+            ps.setObject(3, pago.getHoraPago());
+            ps.setLong(4, pago.getIdSuscripcion());
+            ps.executeUpdate();
+        }
+    }
+
+    private long obtenerOCrearPlanPrueba(Connection conexion) throws SQLException {
+        String sql = "INSERT INTO plan_suscripcion(nombre_plan, descripcion, precio, moneda, " +
+                "duracion_dias, activo) VALUES (?, ?, ?, 'CLP', 1, true) " +
+                "ON CONFLICT (nombre_plan) DO UPDATE SET descripcion = EXCLUDED.descripcion, " +
+                "precio = EXCLUDED.precio, duracion_dias = EXCLUDED.duracion_dias, activo = true " +
+                "RETURNING id_plan";
+
+        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+            ps.setString(1, PLAN_PRUEBA);
+            ps.setString(2, "Plan de prueba con duración configurable de 30 minutos.");
+            ps.setBigDecimal(3, PRECIO_PRUEBA);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getLong("id_plan");
+            }
+        }
+    }
+
+    private long obtenerOCrearEstadoActivo(Connection conexion) throws SQLException {
+        String sql = "INSERT INTO estado_suscripcion(id_estado, nombre_estado, descripcion) " +
+                "VALUES (?, 'activa', 'Suscripción vigente') " +
+                "ON CONFLICT (id_estado) DO UPDATE SET nombre_estado = EXCLUDED.nombre_estado, " +
+                "descripcion = EXCLUDED.descripcion RETURNING id_estado";
+
+        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+            ps.setLong(1, ESTADO_SUSCRIPCION_ACTIVA_ID);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getLong("id_estado");
+            }
+        }
+    }
+
+    private long obtenerOCrearEstadoVencida(Connection conexion) throws SQLException {
+        String sql = "INSERT INTO estado_suscripcion(id_estado, nombre_estado, descripcion) " +
+                "VALUES (?, 'vencida', 'Suscripción vencida') " +
+                "ON CONFLICT (id_estado) DO UPDATE SET nombre_estado = EXCLUDED.nombre_estado, " +
+                "descripcion = EXCLUDED.descripcion RETURNING id_estado";
+
+        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+            ps.setLong(1, ESTADO_SUSCRIPCION_VENCIDA_ID);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getLong("id_estado");
+            }
+        }
+    }
+
+    private long obtenerOCrearMetodoPrueba(Connection conexion) throws SQLException {
+        try (PreparedStatement ps = conexion.prepareStatement(
+                "SELECT id_metodo_pago FROM metodo_de_pago " +
+                "WHERE LOWER(nombre_metodo) = LOWER(?) ORDER BY id_metodo_pago LIMIT 1")) {
+            ps.setString(1, "Pago Ficticio");
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) return rs.getLong("id_metodo_pago");
+            }
+        }
+
+        try (PreparedStatement ps = conexion.prepareStatement(
+                "INSERT INTO metodo_de_pago(nombre_metodo, descripcion) " +
+                "VALUES (?, ?) RETURNING id_metodo_pago")) {
+            ps.setString(1, "Pago Ficticio");
+            ps.setString(2, "Método usado para el pago de prueba.");
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getLong("id_metodo_pago");
+            }
+        }
+    }
+
 }

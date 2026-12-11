@@ -54,8 +54,8 @@ public class SignUpJdbcDAO {
                         "VALUES (?, ?, ?, ?)";
 
         String sqlUsuario =
-                "INSERT INTO usuario(nombre_usuario, passwd, correo, id_empresa) " +
-                        "VALUES (?, ?, ?, ?)";
+                "INSERT INTO usuario(nombre_usuario, passwd, correo, id_empresa, rol) " +
+                        "VALUES (?, ?, ?, ?, 'admin')";
 
         String hash = PasswordHasher.hash(usuario.getPasswd());
 
