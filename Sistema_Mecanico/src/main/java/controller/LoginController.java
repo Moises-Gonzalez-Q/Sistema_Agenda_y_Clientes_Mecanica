@@ -60,6 +60,12 @@ public class LoginController {
                 return;
             }
 
+            if (!sesion.tieneAccesoAlSistema()) {
+                lblMsgLogin.setStyle("-fx-text-fill: #b76e00;");
+                lblMsgLogin.setText("La empresa no está activa para ingresar.");
+                return;
+            }
+
             GestorSesion.iniciarSesion(sesion);
             Navegacion.irAlMain((Stage) btnIngresar.getScene().getWindow());
 
