@@ -286,13 +286,14 @@ Los catálogos y los datos operativos están vacíos. Esto explica por qué algu
 
 ### 4.10 `controller/LoginController.java`
 
-**Ajuste obligatorio:**
+**Regla vigente:**
 
-1. Después de validar credenciales, comprobar `sesion.tieneAccesoAlSistema()`.
-2. Si la empresa no está activa, mostrar un mensaje y no navegar al Main Stage.
+1. Las empresas con `id_estado = 1`, `2` o `3` pueden ingresar al sistema.
+2. El login no debe bloquear por estado de empresa.
 3. Mantener el manejo actual de credenciales incorrectas y errores de conexión.
+4. `SesionUsuario.tieneAccesoAlSistema()` debe permitir los estados 1, 2 y 3.
 
-**Motivo:** `SesionUsuario` ya tiene la regla, pero el controller no la aplica.
+**Motivo:** el ingreso depende de las credenciales y del usuario activo, no del estado de la empresa.
 
 ---
 
@@ -309,7 +310,7 @@ Los catálogos y los datos operativos están vacíos. Esto explica por qué algu
 | `config/ConexionBD.java` | Solo gestiona la conexión. |
 | `security/PasswordHasher.java` | No depende del esquema. |
 | `controller/AuthController.java` y `controller/Navegacion.java` | No consultan la DB directamente. |
-| `controller/MainStageController.java` | No requiere cambios para los tipos; el control de acceso se resuelve en Login. |
+| `controller/MainStageController.java` | No requiere cambios; el login permite los estados 1, 2 y 3. |
 | `resources/view/cliente-view.fxml` | No cambia la estructura; los campos necesarios ya están en el controller. |
 | `resources/view/vehiculo-view.fxml` | Ya tiene columnas Color y Estado en Taller. |
 | `controller/SuscripcionController.java` | Usa `buscarPorEmpresa`; con el ajuste del DAO mostrará la suscripción vigente. No tiene incompatibilidad de tipos. Las tarjetas de planes estáticas quedan fuera de alcance. |
@@ -336,7 +337,7 @@ Los catálogos y los datos operativos están vacíos. Esto explica por qué algu
 
 8. `ClienteController`: estado real y formulario con campos obligatorios.
 9. `VehiculoController`: color, estado y estadísticas.
-10. `LoginController`: control de acceso por estado de empresa.
+10. `LoginController`: no bloquear empresas en estados 1, 2 o 3; mantener validación de credenciales.
 
 ### Fase 4 — Verificación
 
@@ -357,7 +358,7 @@ Sin modificar la base en esta fase, hay que considerar:
 - `plan_suscripcion`, `estado_suscripcion` y `metodo_de_pago` están vacíos: no habrá planes ni pagos que mostrar.
 - `vehiculo`, `suscripcion` y `pago_suscripcion` están vacíos: las vistas se verán vacías.
 - Los 8 usuarios actuales son `operador`; no hay administradores.
-- Hay empresas en estado `1` y `2`; el login debe respetar la regla de acceso.
+- Hay empresas en estado `1` y `2`; los estados `1`, `2` y `3` pueden ingresar al sistema.
 
 Estos puntos explican el estado vacío de la aplicación y no requieren cambios de código dentro de este plan.
 
@@ -381,7 +382,7 @@ No se incluye en este plan:
 El plan se considerará implementado correctamente cuando:
 
 - El proyecto compile sin errores.
-- El login rechace usuarios inactivos y empresas sin acceso.
+- El login rechace usuarios inactivos, pero permita empresas en estados 1, 2 y 3.
 - El listado de clientes solo muestre activos y el alta exija teléfono y correo.
 - Los vehículos lean y escriban color, estado de taller y activo, y la baja sea lógica.
 - Las estadísticas de vehículos usen `estado_taller`.
