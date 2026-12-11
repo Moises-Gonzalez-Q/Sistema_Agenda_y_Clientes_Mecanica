@@ -34,19 +34,20 @@ public class VehiculoJdbcDAO {
 
     private static final String SQL_SELECT =
             "SELECT v.id_vehiculo, v.id_marca, m.nombre_marca, v.id_modelo, " +
-            "mo.nombre_modelo, v.id_cliente, v.kilometraje, v.es_a_combustion, " +
-            "v.es_manual, v.patente, v.anio_fabricacion, v.es_automovil " +
+            "mo.nombre_modelo, v.id_cliente, c.nombre AS nombre_cliente, " +
+            "v.kilometraje, v.es_a_combustion, v.es_manual, v.patente, " +
+            "v.anio_fabricacion, v.es_automovil " +
             "FROM vehiculo v " +
             "INNER JOIN marca m ON m.id_marca = v.id_marca " +
-            "INNER JOIN modelo mo ON mo.id_modelo = v.id_modelo";
+            "INNER JOIN modelo mo ON mo.id_modelo = v.id_modelo " +
+            "INNER JOIN cliente c ON c.id_cliente = v.id_cliente";
 
     private static final String SQL_LISTAR_POR_CLIENTE =
             SQL_SELECT + " WHERE v.id_cliente = ? ORDER BY v.patente";
 
     private static final String SQL_LISTAR_POR_EMPRESA =
             SQL_SELECT +
-            " INNER JOIN cliente c ON c.id_cliente = v.id_cliente " +
-            "WHERE c.id_empresa = ? ORDER BY v.id_cliente, v.patente";
+            " WHERE c.id_empresa = ? ORDER BY v.id_cliente, v.patente";
 
     private static final String SQL_BUSCAR_POR_ID =
             SQL_SELECT + " WHERE v.id_vehiculo = ?";
@@ -212,6 +213,7 @@ public class VehiculoJdbcDAO {
         automovil.setIdModelo(rs.getLong("id_modelo"));
         automovil.setNombreModelo(rs.getString("nombre_modelo"));
         automovil.setIdCliente(rs.getLong("id_cliente"));
+        automovil.setNombreCliente(rs.getString("nombre_cliente"));
 
         int kilometraje = rs.getInt("kilometraje");
         automovil.setKilometraje(rs.wasNull() ? null : kilometraje);

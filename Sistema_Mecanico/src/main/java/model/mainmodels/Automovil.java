@@ -10,6 +10,7 @@ public class Automovil {
     private long idModelo;
     private String nombreModelo;
     private long idCliente;
+    private String nombreCliente;
     private Integer kilometraje;
     private boolean esACombustion;
     private boolean esManual;
@@ -39,6 +40,7 @@ public class Automovil {
     public long getIdModelo() { return idModelo; }
     public String getNombreModelo() { return nombreModelo; }
     public long getIdCliente() { return idCliente; }
+    public String getNombreCliente() { return nombreCliente; }
     public Integer getKilometraje() { return kilometraje; }
     public boolean isEsACombustion() { return esACombustion; }
     public boolean isEsManual() { return esManual; }
@@ -52,6 +54,7 @@ public class Automovil {
     public void setIdModelo(long idModelo) { this.idModelo = idModelo; }
     public void setNombreModelo(String nombreModelo) { this.nombreModelo = nombreModelo; }
     public void setIdCliente(long idCliente) { this.idCliente = idCliente; }
+    public void setNombreCliente(String nombreCliente) { this.nombreCliente = nombreCliente; }
     public void setKilometraje(Integer kilometraje) { this.kilometraje = kilometraje; }
     public void setEsACombustion(boolean esACombustion) { this.esACombustion = esACombustion; }
     public void setEsManual(boolean esManual) { this.esManual = esManual; }

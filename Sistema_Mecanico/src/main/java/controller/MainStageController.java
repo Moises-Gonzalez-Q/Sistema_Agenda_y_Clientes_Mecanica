@@ -21,10 +21,14 @@ import java.util.Optional;
 public class MainStageController {
 
     private static final String VISTA_CLIENTES = "/view/cliente-view.fxml";
+    private static final String VISTA_VEHICULOS = "/view/vehiculo-view.fxml";
     private static final String VISTA_SUSCRIPCION = "/view/Suscripcion.fxml";
 
     @FXML
     private Button btnClientes;
+
+    @FXML
+    private Button btnVehiculos;
 
     @FXML
     private Button btnSuscripcion;
@@ -62,6 +66,7 @@ public class MainStageController {
 
         mostrarSesion(sesion);
         btnClientes.setOnAction(event -> mostrarVista(VISTA_CLIENTES, "Clientes"));
+        btnVehiculos.setOnAction(event -> mostrarVista(VISTA_VEHICULOS, "Vehículos"));
         btnSuscripcion.setOnAction(event -> mostrarVista(VISTA_SUSCRIPCION, "Suscripción"));
         btnCerrarSesion.setOnAction(event -> cerrarSesion());
     }

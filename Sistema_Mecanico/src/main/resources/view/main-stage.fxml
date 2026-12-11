@@ -28,6 +28,11 @@
                   <Insets left="12.0" right="12.0" top="6.0" />
                </VBox.margin>
             </Button>
+            <Button fx:id="btnVehiculos" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Vehículos">
+               <VBox.margin>
+                  <Insets left="12.0" right="12.0" top="6.0" />
+               </VBox.margin>
+            </Button>
             <Button fx:id="btnSuscripcion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Suscripción">
                <VBox.margin>
                   <Insets left="12.0" right="12.0" top="6.0" />
