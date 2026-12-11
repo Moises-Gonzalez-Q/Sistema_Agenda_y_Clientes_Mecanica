@@ -1,0 +1,161 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="91DF1726-7E11-4C3B-BF17-48B9F386797B" name="SERVICIO">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_servicio" id="87289A7B-B3E5-4994-9965-1C451FD56F0B">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>FA793B00-3D83-4E1F-93A0-EEBDD3A444F2</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT027</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementOrder>false</autoIncrementOrder>
+</Column>
+<Column name="id_empresa" id="7EE2C893-FDEB-488E-B4CC-3A8AA97A85A1">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>F0FA3870-AF6B-46CB-AD05-48746431201E</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT027</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="5FA132FC-0FF1-4916-A9A5-0FDF5FCD4DAF" referredColumn="37B74DA5-639B-BF67-EFA4-1DDDB34076DF"/>
+</associations>
+</Column>
+<Column name="nombre" id="ACAF69A2-4481-4372-8359-331017A046C7">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>4725C7C9-3B0B-453F-93B3-8178EE33A3F2</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100</dataTypeSize>
+<ownDataTypeParameters>100,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="descripcion" id="85244675-D34B-40B3-8439-8175E523A8C7">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>EF69EB10-495A-471A-B3E8-7F12152F7FFC</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT040</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="tipo_mantenimiento" id="A52EA5ED-4BD8-4FAD-9BB5-80F376C7CEF1">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>C2BD8817-BFC8-48F7-9C3F-82E56D75FD47</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="duracion_estimada_min" id="8BF97DEE-98B2-4413-A509-9E6F4C134BB3">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>C2D2B21E-1B8D-4B1C-836F-86FEFDB3F6D1</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="precio_mano_obra" id="6ACE9569-C0AB-45F2-826A-4CDAA3B4E01D">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>A9E3EB4D-A716-4B0E-BE5A-FCAF4AEB5053</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>12</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,12,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="incluye_repuestos" id="0C816F8D-3927-47C3-ADDF-BFF23E38EE82">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>AE3E505E-E0EB-4623-B1D2-6E5057D04267</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<defaultValue>false</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="activo" id="5459D210-DAAE-45E4-9EEC-057DFDD97F0A">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>CAD51E52-36A3-4A71-A620-EFF9C0A2B55A</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<defaultValue>true</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="creado_en" id="28295E85-D111-4840-AD8F-D068B9D70AE9">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>64E1DC28-E075-411A-9BE6-6437D4EF9BA0</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT046</logicalDatatype>
+<defaultValue>now()</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="211F3101-B0F5-4CDB-9A12-01976DEBBD23" name="SERVICIO_PK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>809A178C-CE6B-4C23-8110-03E5EDB70BD9</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="87289A7B-B3E5-4994-9965-1C451FD56F0B"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="F72BBDFD-B0B2-42CD-842F-0B83E606FD04" name="SERVICIO_EMPRESA_FK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>A68750C2-658F-4A70-8565-55549E2E02D0</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="7EE2C893-FDEB-488E-B4CC-3A8AA97A85A1"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

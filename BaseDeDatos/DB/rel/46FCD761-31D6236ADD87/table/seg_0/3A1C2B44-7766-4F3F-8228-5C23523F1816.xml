@@ -1,0 +1,149 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="3A1C2B44-7766-4F3F-8228-5C23523F1816" name="GASTO">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_gasto" id="63887A84-3AE6-49DB-9465-C09AC7CB6B29">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>5ABCE97C-0F75-46D3-89DF-FA6122CDB400</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT027</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementOrder>false</autoIncrementOrder>
+</Column>
+<Column name="id_empresa" id="A76F09DA-2769-484D-AA57-0049576923A5">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>9DEEE1A7-DBC8-4C24-A864-FFF6119B53D0</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT027</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="EF41D900-EC9F-40EC-BE97-317116D140F5" referredColumn="37B74DA5-639B-BF67-EFA4-1DDDB34076DF"/>
+</associations>
+</Column>
+<Column name="id_categoria_gasto" id="E04BDC09-A429-4158-B7D3-0A4BFE9FAB20">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>938012C2-7E1D-4BDD-B95E-B83991294F29</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT027</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="A3BFB387-1FDC-4417-85CE-2B2D048253BF" referredColumn="23F2E6BF-F623-4D95-B290-982A973AD04F"/>
+</associations>
+</Column>
+<Column name="concepto" id="7F42C3BB-D12D-4CC0-93EC-61BAD1672536">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>C65F3626-7BB7-423D-BE75-A2CB7BB02729</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>150</dataTypeSize>
+<ownDataTypeParameters>150,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="monto" id="AE31E156-18A1-4CA3-8FB2-069EA834CFF2">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>C77FF75E-914E-4AAD-8C48-CB936F69EE68</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>12</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,12,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="fecha" id="3B396072-D2BF-47AE-BB20-E4A8ADBE0F23">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>C81D9CFC-D2DC-4069-8A9A-48EC005C727A</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="descripcion" id="60802328-D15F-427D-998E-3179348E4277">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>CB6DEAFC-05E6-4A01-BEA7-884C56F2690E</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT040</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="creado_en" id="9732BFB8-05FB-4BC7-AC01-251BD66529FF">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>614C10C1-A154-443B-9326-D4B700249985</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT046</logicalDatatype>
+<defaultValue>now()</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="A33DD399-3503-4714-B363-6E864A80AC4E" name="GASTO_PK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>7A530521-F57B-4D54-9D85-7958040A5583</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="63887A84-3AE6-49DB-9465-C09AC7CB6B29"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="E54AC26E-0E0A-4BC3-AF63-03423D2B1210" name="GASTO_EMPRESA_FK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>E4D26F16-7A80-4890-B785-C58083938551</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="A76F09DA-2769-484D-AA57-0049576923A5"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="25B3A8BD-F159-47D8-BD30-1CF16823E601" name="GASTO_CATEGORIA_FK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>4244AD4D-642B-4921-8A67-43E9FCCD3436</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="E04BDC09-A429-4158-B7D3-0A4BFE9FAB20"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

@@ -8,15 +8,19 @@
 <existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
 <parsed>true</parsed>
 <columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
-<Column name="id_detalle" id="A02E0671-4A7A-3351-36E9-6F933E075E98">
+<Column name="id_servicios_orden" id="A02E0671-4A7A-3351-36E9-6F933E075E98">
 <createdBy>moises</createdBy>
 <createdTime>2026-12-01 03:56:54 UTC</createdTime>
 <generatorID>577F190B-CD44-E9EA-F420-8CE98004E529</generatorID>
 <ownerDesignName>DB</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
+<logicalDatatype>LOGDT027</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementOrder>false</autoIncrementOrder>
 </Column>
 <Column name="nombre_servicio" id="FEF76AB3-4EF2-9E37-22C3-32AF7200C430">
 <createdBy>moises</createdBy>
@@ -59,12 +63,27 @@
 <ownerDesignName>DB</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
+<logicalDatatype>LOGDT027</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
 <colAssociation fkAssociation="0C408A28-6B1F-5A95-8B0B-8BFE80357D2B" referredColumn="C7F46156-457A-1664-A6FA-0A259D21A456"/>
+</associations>
+</Column>
+<Column name="id_servicio" id="63E9DE36-12FD-4D1E-936A-E1DE0FAB2C15">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:01 UTC</createdTime>
+<generatorID>FD31D515-DFFF-4ABD-B3A9-8DB6AE2E9218</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT027</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="32362135-1703-44E2-9E3D-E9252913B4B5" referredColumn="87289A7B-B3E5-4994-9965-1C451FD56F0B"/>
 </associations>
 </Column>
 </columns>
@@ -90,6 +109,17 @@
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
 <colUsage columnID="EDC81B0E-92F9-A84E-E625-3057A37F3D29"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="378A3D12-78AD-49F0-8E58-A9C61655B193" name="SERVICIOS_ORDEN_SERVICIO_FK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:23 UTC</createdTime>
+<generatorID>D79C0399-A310-4ABF-A9A9-9693D6D9B688</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="63E9DE36-12FD-4D1E-936A-E1DE0FAB2C15"/>
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>

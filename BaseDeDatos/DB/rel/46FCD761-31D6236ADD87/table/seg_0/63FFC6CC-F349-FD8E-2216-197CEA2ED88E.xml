@@ -15,9 +15,12 @@
 <ownerDesignName>DB</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
+<logicalDatatype>LOGDT027</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementOrder>false</autoIncrementOrder>
 </Column>
 <Column name="nombre" id="CC96E92A-4DFD-9451-3C46-925DF6511C77">
 <createdBy>moises</createdBy>
@@ -64,20 +67,6 @@
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
-<Column name="id_usuario" id="5FB05EED-7CFA-DA47-0906-5764BB0B714A">
-<createdBy>moises</createdBy>
-<createdTime>2026-12-01 03:56:54 UTC</createdTime>
-<generatorID>683A2073-D97F-EAA9-E797-7FA170659DD1</generatorID>
-<ownerDesignName>DB</ownerDesignName>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
-<previousColumn>false</previousColumn>
-<autoIncrementCycle>false</autoIncrementCycle>
-<associations>
-<colAssociation fkAssociation="0F8C48BC-EF25-DF4C-FA9D-2174137C5FC3" referredColumn="E321A422-1FBE-6E4C-F702-CDA10C1AC76A"/>
-</associations>
-</Column>
 <Column name="rut" id="A27BD525-C867-E9C7-AAFC-7C04685EA5C2">
 <createdBy>moises</createdBy>
 <createdTime>2026-12-01 03:56:54 UTC</createdTime>
@@ -87,6 +76,32 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="id_empresa" id="38FBEB26-2D2F-8BEB-7F7F-BE977D12D532">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 04:26:21 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT027</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="6AD98D52-4F70-EBE4-45E1-21FFB3CCC8F8" referredColumn="37B74DA5-639B-BF67-EFA4-1DDDB34076DF"/>
+</associations>
+</Column>
+<Column name="activo" id="A9722B48-2F3B-4F19-B696-22BD823E261C">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:01 UTC</createdTime>
+<generatorID>C0C1A4D6-6D8D-48A4-B21B-C438A371D272</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<defaultValue>true</defaultValue>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
@@ -104,15 +119,26 @@
 <colUsage columnID="FE381D97-A2BA-99D7-44E4-53B6C009B0E7"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="9F7206E8-2957-0E81-1F1F-5A530A3F046F" name="CLIENTE_USUARIO_FK">
+<ind_PK_UK id="785A603B-CA76-54DD-1779-8A5E84CB9CF4" name="CLIENTE_EMPRESA_FK">
 <createdBy>moises</createdBy>
-<createdTime>2026-12-01 03:56:54 UTC</createdTime>
-<generatorID>6DE64B03-EA67-BC30-FDDE-DBB08BD1E470</generatorID>
+<createdTime>2026-12-11 04:26:21 UTC</createdTime>
 <ownerDesignName>DB</ownerDesignName>
 <indexState>Foreign Key</indexState>
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
-<colUsage columnID="5FB05EED-7CFA-DA47-0906-5764BB0B714A"/>
+<colUsage columnID="38FBEB26-2D2F-8BEB-7F7F-BE977D12D532"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="385D8F4F-2A1A-4594-8DD6-59B58F6DB2ED" name="UQ_CLIENTE_EMPRESA_RUT">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:06 UTC</createdTime>
+<generatorID>25193401-C1AD-48F4-AD1E-369FE52EBB24</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="38FBEB26-2D2F-8BEB-7F7F-BE977D12D532"/>
+<colUsage columnID="A27BD525-C867-E9C7-AAFC-7C04685EA5C2"/>
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>

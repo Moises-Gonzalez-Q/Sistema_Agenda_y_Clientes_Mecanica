@@ -14,7 +14,7 @@ public class AuthMain extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         // Ajusta la ruta según la ubicación exacta dentro de src/main/resources
-        String rutaFxml = "/view/auth-stage.fxml";
+        String rutaFxml  = "/view/auth-stage.fxml";
         URL fxmlUrl = getClass().getResource(rutaFxml);
 
         if (fxmlUrl == null) {

@@ -1,0 +1,134 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="7B1D882B-9925-4023-A148-34ABEF7E862A" name="PLAN_SUSCRIPCION">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 13:33:30 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_plan" id="BBF9DD22-D124-48A2-BAB2-61F1F97F34B8">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 13:33:30 UTC</createdTime>
+<generatorID>1E23A952-A146-44BF-95D7-0FFA82F73834</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT027</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementOrder>false</autoIncrementOrder>
+</Column>
+<Column name="nombre_plan" id="1BF7AFD1-ABF9-4993-8F62-C8531E82CEBC">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 13:33:30 UTC</createdTime>
+<generatorID>2DC2C837-912D-4832-B9FA-4D6BB1379CE2</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>60</dataTypeSize>
+<ownDataTypeParameters>60,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="descripcion" id="DA9A9F45-2802-48C7-BDA2-D1CFD85BCED3">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 13:33:30 UTC</createdTime>
+<generatorID>C4233AC8-CAB6-43C6-A104-D252417B56D8</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT040</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="precio" id="A8E0F91D-11A6-4AEB-B02E-C0B58A9E3EC7">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 13:33:30 UTC</createdTime>
+<generatorID>36F0A7DA-479A-4968-9367-D86D7FAEA602</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>12</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,12,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="moneda" id="5472D8F9-DE3B-4271-BBFD-31EFDCEFABA8">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 13:33:30 UTC</createdTime>
+<generatorID>A587C9BB-24F5-4C70-A6CA-1DB5A989DA4E</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>3</dataTypeSize>
+<defaultValue>&apos;CLP&apos;</defaultValue>
+<ownDataTypeParameters>3,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="duracion_dias" id="8AC13BBF-FBA2-40B5-975E-19D25180F70D">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 13:33:30 UTC</createdTime>
+<generatorID>77144765-A975-4585-9388-E77B631AA327</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="activo" id="6B102979-9466-4B6D-BA21-2BDF8B6B8D79">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 13:33:30 UTC</createdTime>
+<generatorID>D5E73F33-361A-42E7-A63E-B620175742C3</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<defaultValue>true</defaultValue>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="creado_en" id="0B5B145E-C5BE-4163-AE05-F6F8E35D1009">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 13:33:30 UTC</createdTime>
+<generatorID>05E61782-2D14-48F9-A20F-2C4668FDF003</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT046</logicalDatatype>
+<defaultValue>now()</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="AC497BA4-648E-4D47-A0FA-75123D1D40B6" name="PLAN_SUSCRIPCION_PK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 13:33:30 UTC</createdTime>
+<generatorID>B6741CC7-3171-47CF-8331-BC24506FCDE6</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="BBF9DD22-D124-48A2-BAB2-61F1F97F34B8"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="7AB1488E-B104-41E6-85A2-E3C2272ED14E" name="UQ_PLAN_SUSCRIPCION_NOMBRE">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 13:33:30 UTC</createdTime>
+<generatorID>AD2C90FA-9FE2-43AF-8081-DDB1FFD408D9</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="1BF7AFD1-ABF9-4993-8F62-C8531E82CEBC"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

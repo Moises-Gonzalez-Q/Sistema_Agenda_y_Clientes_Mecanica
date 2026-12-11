@@ -14,9 +14,12 @@
 <ownerDesignName>DB</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
+<logicalDatatype>LOGDT027</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementOrder>false</autoIncrementOrder>
 </Column>
 <Column name="nombre_estado" id="0E8804B5-E5D4-DC72-85E5-7FAF8EE3378E">
 <createdBy>moises</createdBy>
@@ -51,6 +54,17 @@
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
 <colUsage columnID="E550ADB2-3AC2-C353-075A-02D984987D36"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="1820C24F-D61E-46ED-92AE-91563A8ED5DF" name="UQ_NOMBRE_ESTADO">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 12:47:30 UTC</createdTime>
+<generatorID>8A84FFFE-58CD-438C-A278-B08342C67D54</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="0E8804B5-E5D4-DC72-85E5-7FAF8EE3378E"/>
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>

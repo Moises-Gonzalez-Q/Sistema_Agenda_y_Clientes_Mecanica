@@ -1,16 +1,16 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="FDC075EE-10BE-6F1E-00D4-DA756792C105" containerWithKeyObject="36F3240A-4883-61F5-1A16-C6605DD61019" localFKIndex="9BD5FA5A-DFB7-5621-5920-0C1697E2B4C1" name="ORDEN_TRABAJO_MECANICO_FK">
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="FDC075EE-10BE-6F1E-00D4-DA756792C105" containerWithKeyObject="36F3240A-4883-61F5-1A16-C6605DD61019" localFKIndex="9BD5FA5A-DFB7-5621-5920-0C1697E2B4C1" name="ORDEN_TRABAJO_EMPLEADO_FK">
 <createdBy>moises</createdBy>
 <createdTime>2026-12-01 03:56:54 UTC</createdTime>
 <generatorID>5CD2D12D-FEEE-7CEE-A08A-A2FB7CD55D8E</generatorID>
 <ownerDesignName>DB</ownerDesignName>
-<referredTableLongName>MECANICO</referredTableLongName>
+<referredTableLongName>EMPLEADO</referredTableLongName>
 <deleteRule>NO ACTION</deleteRule>
 <referredTableID>E3DDC30A-5921-2C21-7A29-7433E3612B4B</referredTableID>
 <keyObject>D172AD0F-5430-FFC7-3C3E-6D62BDEBE73C</keyObject>
 <referredKeyID>D172AD0F-5430-FFC7-3C3E-6D62BDEBE73C</referredKeyID>
 <mandatory>true</mandatory>
-<refColNames>id_mecanico</refColNames>
+<refColNames>id_empleado</refColNames>
 <transferable>true</transferable>
 <rely>false</rely>
 <columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
