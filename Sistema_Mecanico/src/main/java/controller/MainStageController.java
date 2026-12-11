@@ -16,6 +16,7 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import model.login.EstadoEmpresaSesion;
 import model.login.GestorSesion;
 import model.login.SesionUsuario;
 import model.mainmodels.PlanSuscripcion;
@@ -87,9 +88,11 @@ public class MainStageController {
         }
 
         instancia = this;
+        sincronizarYRefrescarSesion();
         mostrarSesion(sesion);
         actualizarProgresoSuscripcion();
         iniciarControlSuscripcion();
+        configurarCierreVentana();
         btnClientes.setOnAction(event -> mostrarVista(VISTA_CLIENTES, "Clientes"));
         btnVehiculos.setOnAction(event -> mostrarVista(VISTA_VEHICULOS, "Vehículos"));
         btnSuscripcion.setOnAction(event -> mostrarVista(VISTA_SUSCRIPCION, "Suscripción"));
@@ -109,16 +112,59 @@ public class MainStageController {
     }
 
     private void iniciarControlSuscripcion() {
-        controlSuscripcion = new Timeline(new KeyFrame(Duration.seconds(10), event -> {
-            try {
-                suscripcionDAO.actualizarVencidas();
-                actualizarProgresoSuscripcion();
-            } catch (RuntimeException e) {
-                e.printStackTrace();
-            }
+        detenerTimeline();
+        controlSuscripcion = new Timeline(new KeyFrame(Duration.seconds(60), event -> {
+            sincronizarYRefrescarSesion();
+            actualizarProgresoSuscripcion();
         }));
         controlSuscripcion.setCycleCount(Animation.INDEFINITE);
         controlSuscripcion.play();
+    }
+
+    /**
+     * Sincroniza el estado de la suscripción de la empresa de la sesión y refresca
+     * el objeto SesionUsuario con los datos reales de la base de datos.
+     */
+    private void sincronizarYRefrescarSesion() {
+        SesionUsuario sesion = GestorSesion.obtenerSesion();
+        if (sesion == null) {
+            return;
+        }
+
+        try {
+            EstadoEmpresaSesion estado =
+                    suscripcionDAO.sincronizarEstadoEmpresa(sesion.getIdEmpresa());
+            GestorSesion.refrescarSesion(estado);
+        } catch (RuntimeException e) {
+            // Un fallo de sincronización no debe romper la interfaz.
+            e.printStackTrace();
+        }
+    }
+
+    private void detenerTimeline() {
+        if (controlSuscripcion != null) {
+            controlSuscripcion.stop();
+            controlSuscripcion = null;
+        }
+    }
+
+    /**
+     * Detiene el control periódico y libera la referencia estática del controller.
+     * Se llama al cerrar sesión y al cerrar la ventana.
+     */
+    private void detenerControlSuscripcion() {
+        detenerTimeline();
+        instancia = null;
+    }
+
+    private void configurarCierreVentana() {
+        Platform.runLater(() -> {
+            if (vbMenuLateral.getScene() != null
+                    && vbMenuLateral.getScene().getWindow() != null) {
+                vbMenuLateral.getScene().getWindow()
+                        .setOnCloseRequest(event -> detenerControlSuscripcion());
+            }
+        });
     }
 
     private void actualizarProgresoSuscripcion() {
@@ -178,6 +224,7 @@ public class MainStageController {
         Optional<ButtonType> resultado = confirmacion.showAndWait();
 
         if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
+            detenerControlSuscripcion();
             GestorSesion.cerrarSesion();
             Navegacion.irAlAuth((Stage) btnCerrarSesion.getScene().getWindow());
         }

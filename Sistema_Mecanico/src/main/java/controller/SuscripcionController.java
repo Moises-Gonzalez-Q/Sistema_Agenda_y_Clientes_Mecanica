@@ -12,6 +12,7 @@ import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import model.login.EstadoEmpresaSesion;
 import model.login.GestorSesion;
 import model.login.SesionUsuario;
 import model.mainmodels.EstadoSuscripcion;
@@ -138,7 +139,7 @@ public class SuscripcionController {
         }
 
         try {
-            suscripcionDAO.actualizarVencidas();
+            sincronizarSesionActual();
             suscripcionActual = suscripcionDAO.buscarUltimaPorEmpresa(sesion.getIdEmpresa());
 
             if (suscripcionActual == null) {
@@ -153,6 +154,21 @@ public class SuscripcionController {
             e.printStackTrace();
             mostrarSinSuscripcion();
         }
+    }
+
+    /**
+     * Sincroniza el estado de la suscripción de la empresa de la sesión y refresca
+     * el objeto SesionUsuario con los datos reales de la base de datos.
+     */
+    private void sincronizarSesionActual() {
+        SesionUsuario sesion = GestorSesion.obtenerSesion();
+        if (sesion == null) {
+            return;
+        }
+
+        EstadoEmpresaSesion estado =
+                suscripcionDAO.sincronizarEstadoEmpresa(sesion.getIdEmpresa());
+        GestorSesion.refrescarSesion(estado);
     }
 
     private void mostrarSuscripcion(Suscripcion suscripcion) {

@@ -15,8 +15,6 @@ import java.time.OffsetDateTime;
 public class LoginJdbcDAO {
 
     public SesionUsuario validarLogin(UsuarioLogin usuarioLogin) {
-        new SuscripcionJdbcDAO().actualizarVencidas();
-
         String sql = "SELECT u.id_usuario, u.nombre_usuario, u.passwd, u.activo, " +
                 "e.id_empresa, e.nombre_empresa, e.estado_empresa, " +
                 "e.fecha_ultimo_pago, e.hora_ultimo_pago " +

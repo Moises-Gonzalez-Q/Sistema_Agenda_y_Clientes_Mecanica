@@ -1,6 +1,7 @@
 package dao;
 
 import config.ConexionBD;
+import model.login.EstadoEmpresaSesion;
 import model.login.SesionUsuario;
 import model.mainmodels.EstadoSuscripcion;
 import model.mainmodels.MetodoPago;
@@ -66,23 +67,24 @@ public class SuscripcionJdbcDAO {
             SQL_SELECT_PAGOS + " WHERE s.id_empresa = ? " +
             "ORDER BY p.fecha_pago DESC, p.hora_pago DESC";
 
-    private static final String SQL_ACTUALIZAR_VENCIDAS =
-            "UPDATE empresa e SET estado_empresa = 3 " +
-            "WHERE e.estado_empresa <> 3 " +
-            "AND EXISTS ( " +
-            "  SELECT 1 FROM suscripcion s " +
-            "  INNER JOIN estado_suscripcion es ON es.id_estado = s.id_estado " +
-            "  WHERE s.id_empresa = e.id_empresa " +
-            "    AND LOWER(es.nombre_estado) IN ('activa','activo') " +
-            "    AND s.creado_en + (? * INTERVAL '1 minute') <= now() " +
-            ") " +
+    private static final String SQL_MARCAR_VENCIDAS_EMPRESA =
+            "UPDATE suscripcion SET id_estado = ? " +
+            "WHERE id_empresa = ? AND id_estado = ? " +
+            "AND creado_en + (? * INTERVAL '1 minute') <= now()";
+
+    private static final String SQL_MARCAR_EMPRESA_IMPAGA =
+            "UPDATE empresa e SET estado_empresa = ? " +
+            "WHERE e.id_empresa = ? AND e.estado_empresa = ? " +
             "AND NOT EXISTS ( " +
-            "  SELECT 1 FROM suscripcion s2 " +
-            "  INNER JOIN estado_suscripcion es2 ON es2.id_estado = s2.id_estado " +
-            "  WHERE s2.id_empresa = e.id_empresa " +
-            "    AND LOWER(es2.nombre_estado) IN ('activa','activo') " +
-            "    AND s2.creado_en + (? * INTERVAL '1 minute') > now() " +
+            "  SELECT 1 FROM suscripcion s " +
+            "  WHERE s.id_empresa = e.id_empresa " +
+            "    AND s.id_estado = ? " +
+            "    AND s.creado_en + (? * INTERVAL '1 minute') > now() " +
             ")";
+
+    private static final String SQL_SELECT_ESTADO_EMPRESA =
+            "SELECT id_empresa, estado_empresa, fecha_ultimo_pago, hora_ultimo_pago " +
+            "FROM empresa WHERE id_empresa = ?";
 
     private static final String PLAN_PRUEBA = "Plan Prueba 30 minutos";
     private static final BigDecimal PRECIO_PRUEBA = new BigDecimal("9990.00");
@@ -172,16 +174,95 @@ public class SuscripcionJdbcDAO {
         return pagos;
     }
 
-    public int actualizarVencidas() {
-        try (Connection conexion = ConexionBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(SQL_ACTUALIZAR_VENCIDAS)) {
+    /**
+     * Sincroniza el estado de la suscripción de UNA sola empresa con la base de datos:
+     * marca como vencidas las suscripciones activas cuyo período de prueba expiró y
+     * deja la empresa en estado impago si se quedó sin una suscripción vigente.
+     *
+     * @return estado real de la empresa después de la sincronización
+     */
+    public EstadoEmpresaSesion sincronizarEstadoEmpresa(long idEmpresa) {
+        if (idEmpresa <= 0) {
+            throw new IllegalArgumentException("El id_empresa debe ser mayor que cero.");
+        }
 
-            ps.setInt(1, Suscripcion.DURACION_PRUEBA_MINUTOS);
-            ps.setInt(2, Suscripcion.DURACION_PRUEBA_MINUTOS);
-            return ps.executeUpdate();
+        try (Connection conexion = ConexionBD.obtenerConexion()) {
+            boolean autoCommitOriginal = conexion.getAutoCommit();
+            conexion.setAutoCommit(false);
+
+            try {
+                marcarVencidasDeEmpresa(conexion, idEmpresa);
+                marcarEmpresaImpagaSiCorresponde(conexion, idEmpresa);
+                EstadoEmpresaSesion estado = leerEstadoEmpresa(conexion, idEmpresa);
+
+                conexion.commit();
+                return estado;
+
+            } catch (SQLException e) {
+                try {
+                    conexion.rollback();
+                } catch (SQLException rollbackEx) {
+                    e.addSuppressed(rollbackEx);
+                }
+                throw new RuntimeException("Error al sincronizar el estado de la empresa", e);
+
+            } finally {
+                try {
+                    conexion.setAutoCommit(autoCommitOriginal);
+                } catch (SQLException ignored) {
+                    // La conexión se cierra igualmente.
+                }
+            }
 
         } catch (SQLException e) {
-            throw new RuntimeException("Error al actualizar las suscripciones vencidas", e);
+            throw new RuntimeException("Error al sincronizar el estado de la empresa", e);
+        }
+    }
+
+    private void marcarVencidasDeEmpresa(Connection conexion, long idEmpresa)
+            throws SQLException {
+        try (PreparedStatement ps = conexion.prepareStatement(SQL_MARCAR_VENCIDAS_EMPRESA)) {
+            ps.setLong(1, ESTADO_SUSCRIPCION_VENCIDA_ID);
+            ps.setLong(2, idEmpresa);
+            ps.setLong(3, ESTADO_SUSCRIPCION_ACTIVA_ID);
+            ps.setInt(4, Suscripcion.DURACION_PRUEBA_MINUTOS);
+            ps.executeUpdate();
+        }
+    }
+
+    private void marcarEmpresaImpagaSiCorresponde(Connection conexion, long idEmpresa)
+            throws SQLException {
+        try (PreparedStatement ps = conexion.prepareStatement(SQL_MARCAR_EMPRESA_IMPAGA)) {
+            ps.setLong(1, SesionUsuario.ESTADO_IMPAGO);
+            ps.setLong(2, idEmpresa);
+            ps.setLong(3, SesionUsuario.ESTADO_ACTIVO);
+            ps.setLong(4, ESTADO_SUSCRIPCION_ACTIVA_ID);
+            ps.setInt(5, Suscripcion.DURACION_PRUEBA_MINUTOS);
+            ps.executeUpdate();
+        }
+    }
+
+    private EstadoEmpresaSesion leerEstadoEmpresa(Connection conexion, long idEmpresa)
+            throws SQLException {
+        try (PreparedStatement ps = conexion.prepareStatement(SQL_SELECT_ESTADO_EMPRESA)) {
+            ps.setLong(1, idEmpresa);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    throw new IllegalArgumentException(
+                            "No existe una empresa con el id: " + idEmpresa);
+                }
+
+                LocalDate fechaUltimoPago = rs.getDate("fecha_ultimo_pago").toLocalDate();
+                OffsetDateTime horaUltimoPago =
+                        rs.getObject("hora_ultimo_pago", OffsetDateTime.class);
+
+                return new EstadoEmpresaSesion(
+                        rs.getLong("id_empresa"),
+                        rs.getLong("estado_empresa"),
+                        fechaUltimoPago,
+                        horaUltimoPago);
+            }
         }
     }
 

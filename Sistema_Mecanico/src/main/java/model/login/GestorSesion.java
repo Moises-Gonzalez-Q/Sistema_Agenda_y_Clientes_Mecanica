@@ -28,4 +28,16 @@ public class GestorSesion {
     public static void cerrarSesion() {
         sesionActual = null;
     }
+
+    /**
+     * Refresca la sesión activa con el estado real que viene de la base de datos.
+     * Si no hay sesión o el estado es nulo, no hace nada.
+     */
+    public static void refrescarSesion(EstadoEmpresaSesion estado) {
+        if (sesionActual != null && estado != null) {
+            sesionActual.refrescar(estado.getEstadoEmpresa(),
+                    estado.getFechaUltimoPago(),
+                    estado.getHoraUltimoPago());
+        }
+    }
 }

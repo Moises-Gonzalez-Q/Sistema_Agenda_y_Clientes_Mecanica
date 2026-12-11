@@ -57,10 +57,19 @@ public class SesionUsuario {
         return esEmpresaNueva() || esEmpresaActiva() || esEmpresaImpaga();
     }
 
+    /**
+     * Refresca los datos de la empresa con la información real de la base de datos.
+     * Debe llamarse cada vez que cambie el estado de la empresa o su suscripción.
+     */
+    public void refrescar(long estadoEmpresa, LocalDate fechaUltimoPago,
+                          OffsetDateTime horaUltimoPago) {
+        this.estadoEmpresa = estadoEmpresa;
+        this.fechaUltimoPago = fechaUltimoPago;
+        this.horaUltimoPago = horaUltimoPago;
+    }
+
     // Actualiza el estado en memoria después de confirmar el pago en la BD.
     public void registrarPagoEnSesion(LocalDate fechaPago, OffsetDateTime horaPago) {
-        this.estadoEmpresa = ESTADO_ACTIVO;
-        this.fechaUltimoPago = fechaPago;
-        this.horaUltimoPago = horaPago;
+        refrescar(ESTADO_ACTIVO, fechaPago, horaPago);
     }
 }
