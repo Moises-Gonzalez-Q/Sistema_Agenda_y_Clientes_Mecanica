@@ -31,6 +31,8 @@ public class SuscripcionController {
             DateTimeFormatter.ofPattern("dd 'de' MMMM, yyyy", Locale.forLanguageTag("es-CL"));
     private static final DateTimeFormatter FORMATO_FECHA_TABLA =
             DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final DateTimeFormatter FORMATO_FECHA_HORA =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     private final SuscripcionJdbcDAO suscripcionDAO = new SuscripcionJdbcDAO();
     private Suscripcion suscripcionActual;
@@ -61,6 +63,9 @@ public class SuscripcionController {
 
     @FXML
     private ProgressBar pbSuscripcion;
+
+    @FXML
+    private Button btnPagarSuscripcion;
 
     @FXML
     private Button btnActualizarPlan;
@@ -106,7 +111,8 @@ public class SuscripcionController {
                         : FORMATO_FECHA_TABLA.format(dato.getValue().getFechaPago())));
 
         colFactura.setCellValueFactory(new PropertyValueFactory<>("idPagoSuscripcion"));
-        colPlan.setCellValueFactory(dato -> new ReadOnlyStringWrapper(nombrePlanActual()));
+        colPlan.setCellValueFactory(dato -> new ReadOnlyStringWrapper(
+                dato.getValue().getNombrePlan() == null ? "—" : dato.getValue().getNombrePlan()));
         colMonto.setCellValueFactory(new PropertyValueFactory<>("monto"));
         colEstado.setCellValueFactory(dato -> new ReadOnlyStringWrapper("Pagado"));
         colAcciones.setCellValueFactory(dato -> new ReadOnlyStringWrapper("Descargar PDF"));
@@ -115,6 +121,7 @@ public class SuscripcionController {
     }
 
     private void configurarAcciones() {
+        btnPagarSuscripcion.setOnAction(event -> pagarSuscripcion());
         btnActualizarPlan.setOnAction(event -> accionPendiente("Actualizar Plan"));
         btnCambiarMetodoPago.setOnAction(event -> accionPendiente("Cambiar Método de Pago"));
         btnDescargarFacturas.setOnAction(event -> accionPendiente("Descargar Facturas"));
@@ -131,7 +138,8 @@ public class SuscripcionController {
         }
 
         try {
-            suscripcionActual = suscripcionDAO.buscarPorEmpresa(sesion.getIdEmpresa());
+            suscripcionDAO.actualizarVencidas();
+            suscripcionActual = suscripcionDAO.buscarUltimaPorEmpresa(sesion.getIdEmpresa());
 
             if (suscripcionActual == null) {
                 mostrarSinSuscripcion();
@@ -153,14 +161,16 @@ public class SuscripcionController {
 
         String nombreEstado = estado == null ? "—" : estado.getNombreEstado();
         String nombrePlan = plan == null ? "—" : plan.getNombrePlan();
+        boolean vigente = suscripcion.estaVigente();
+        String estadoTexto = vigente ? nombreEstado.toUpperCase() : "VENCIDA";
 
-        lblEstadoSuscripcion.setText("Estado: " + nombreEstado.toUpperCase() + " - " + nombrePlan);
-        lblEstadoSuscripcion.setStyle(estiloEstado(suscripcion.estaActiva()));
+        lblEstadoSuscripcion.setText("Estado: " + estadoTexto + " - " + nombrePlan);
+        lblEstadoSuscripcion.setStyle(estiloEstado(vigente));
 
         lblPlanActual.setText("Plan Actual: " + nombrePlan);
-        lblProximoPago.setText("Próximo Pago: " + formatearFecha(suscripcion.getFechaFin())
-                + " (" + formatearMonto(plan) + " / "
-                + (plan == null ? "—" : plan.getDuracionDias() + " días") + ")");
+        lblProximoPago.setText(vigente
+                ? "Próximo Pago: " + formatearFechaHora(suscripcion.getFechaHoraFin())
+                : "Suscripción vencida el " + formatearFechaHora(suscripcion.getFechaHoraFin()));
 
         PagoSuscripcion ultimoPago = suscripcion.getUltimoPago();
         lblMetodoPago.setText("Método de Pago: " + (ultimoPago == null
@@ -168,11 +178,11 @@ public class SuscripcionController {
                 ? "Sin pagos registrados"
                 : ultimoPago.getMetodoPago().getNombreMetodo()));
 
-        lblDiasRestantes.setText("Días restantes: " + suscripcion.getDiasRestantes() + " días");
+        lblDiasRestantes.setText("Tiempo restante: " + suscripcion.getMinutosRestantes() + " min");
         lblMetricas.setText("Usuarios: —  |  Sucursales: —  |  Facturas este mes: "
-                + contarFacturasMes(suscripcion));
+                + contarFacturasMes());
 
-        double progreso = suscripcion.getProgresoPeriodo();
+        double progreso = vigente ? suscripcion.getProgresoPeriodo() : 1.0;
         piSuscripcion.setProgress(progreso);
         pbSuscripcion.setProgress(progreso);
 
@@ -180,7 +190,11 @@ public class SuscripcionController {
         lblBadgePlanActual.setVisible(planPremium);
         lblBadgePlanActual.setManaged(planPremium);
 
-        tvFacturas.setItems(FXCollections.observableArrayList(suscripcion.getPagos()));
+        btnPagarSuscripcion.setVisible(!vigente);
+        btnPagarSuscripcion.setManaged(!vigente);
+
+        tvFacturas.setItems(FXCollections.observableArrayList(
+                suscripcionDAO.listarPagosPorEmpresa(suscripcion.getIdEmpresa())));
     }
 
     private void mostrarSinSuscripcion() {
@@ -200,21 +214,44 @@ public class SuscripcionController {
         lblBadgePlanActual.setVisible(false);
         lblBadgePlanActual.setManaged(false);
 
+        btnPagarSuscripcion.setVisible(true);
+        btnPagarSuscripcion.setManaged(true);
+
         tvFacturas.setItems(FXCollections.observableArrayList());
     }
 
-    private long contarFacturasMes(Suscripcion suscripcion) {
+    private long contarFacturasMes() {
+        if (suscripcionActual == null) return 0;
         YearMonth mesActual = YearMonth.now();
-        return suscripcion.getPagos().stream()
+        return suscripcionDAO.listarPagosPorEmpresa(suscripcionActual.getIdEmpresa()).stream()
                 .filter(pago -> pago.getFechaPago() != null
                         && YearMonth.from(pago.getFechaPago()).equals(mesActual))
                 .count();
     }
 
-    private String nombrePlanActual() {
-        return suscripcionActual != null && suscripcionActual.getPlan() != null
-                ? suscripcionActual.getPlan().getNombrePlan()
-                : "—";
+    private void pagarSuscripcion() {
+        SesionUsuario sesion = GestorSesion.obtenerSesion();
+        if (sesion == null) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Sesión requerida",
+                    "No hay una sesión activa. Inicia sesión nuevamente.");
+            return;
+        }
+
+        try {
+            long id = suscripcionDAO.pagarSuscripcionPrueba(sesion.getIdEmpresa());
+            mostrarAlerta(Alert.AlertType.INFORMATION, "Pago registrado",
+                    "La suscripción de prueba quedó activa. ID: " + id);
+            cargarSuscripcion();
+            MainStageController.refrescarBarraSuscripcion();
+        } catch (RuntimeException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error al registrar el pago",
+                    "No se pudo registrar el pago de la suscripción.");
+            e.printStackTrace();
+        }
+    }
+
+    private String formatearFechaHora(java.time.OffsetDateTime fecha) {
+        return fecha == null ? "—" : FORMATO_FECHA_HORA.format(fecha);
     }
 
     private String formatearMonto(PlanSuscripcion plan) {
