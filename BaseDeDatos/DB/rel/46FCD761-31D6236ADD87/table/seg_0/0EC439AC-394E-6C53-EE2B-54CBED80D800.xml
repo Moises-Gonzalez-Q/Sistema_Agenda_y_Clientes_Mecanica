@@ -15,9 +15,12 @@
 <ownerDesignName>DB</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
+<logicalDatatype>LOGDT027</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementOrder>false</autoIncrementOrder>
 </Column>
 <Column name="nombre_modelo" id="508FA0EB-F82C-FC2D-099B-D8AD0C20AE1A">
 <createdBy>moises</createdBy>

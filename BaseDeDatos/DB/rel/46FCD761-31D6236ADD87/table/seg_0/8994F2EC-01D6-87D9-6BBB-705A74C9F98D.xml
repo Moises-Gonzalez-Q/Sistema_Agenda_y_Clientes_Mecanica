@@ -15,9 +15,12 @@
 <ownerDesignName>DB</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
+<logicalDatatype>LOGDT027</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementOrder>false</autoIncrementOrder>
 </Column>
 <Column name="monto_registrado" id="9985B41F-20AB-6CEC-FC16-DB063686615D">
 <createdBy>moises</createdBy>
@@ -30,7 +33,7 @@
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
-<Column name="estadi_pago" id="DBE66E21-ECB0-394F-71F6-0A1D26E5DCD2">
+<Column name="estado_pago" id="DBE66E21-ECB0-394F-71F6-0A1D26E5DCD2">
 <createdBy>moises</createdBy>
 <createdTime>2026-12-01 03:56:54 UTC</createdTime>
 <generatorID>39A9DF0A-DC59-9D16-27D5-3501945A51C5</generatorID>
@@ -72,7 +75,7 @@
 <ownerDesignName>DB</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
+<logicalDatatype>LOGDT027</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
@@ -87,7 +90,7 @@
 <ownerDesignName>DB</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
+<logicalDatatype>LOGDT027</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>

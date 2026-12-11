@@ -15,9 +15,12 @@
 <ownerDesignName>DB</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
+<logicalDatatype>LOGDT027</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementOrder>false</autoIncrementOrder>
 </Column>
 <Column name="nombre_usuario" id="86A910C6-CB3E-7E77-078F-711A714914BC">
 <createdBy>moises</createdBy>
@@ -52,20 +55,56 @@
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
-<Column name="EMPRESA_id_empresa" id="D0EFB35E-AF49-9A4B-9C74-470D0EE83BE9">
+<Column name="id_empresa" id="D0EFB35E-AF49-9A4B-9C74-470D0EE83BE9">
 <createdBy>moises</createdBy>
 <createdTime>2026-12-06 21:07:19 UTC</createdTime>
 <ownerDesignName>DB</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>999</dataTypePrecision>
+<logicalDatatype>LOGDT027</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
 <colAssociation fkAssociation="05FC50C6-6EEF-D9B1-86FD-68D63C71A08A" referredColumn="37B74DA5-639B-BF67-EFA4-1DDDB34076DF"/>
 </associations>
+</Column>
+<Column name="rol" id="963A367A-B49B-4E77-84CC-8E7D75642364">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:01 UTC</createdTime>
+<generatorID>CBC74F51-A790-48B8-82DE-B215B70F0F67</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<defaultValue>&apos;operador&apos;</defaultValue>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="activo" id="F8B4F8CC-973A-4127-A7F9-1BEB9447CC82">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:01 UTC</createdTime>
+<generatorID>E549E9C9-9262-4BEC-B7FC-722E5DD9877D</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<defaultValue>true</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="creado_en" id="DFC80A35-14F5-4E70-915E-F07ED22783AE">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:01 UTC</createdTime>
+<generatorID>B91964FC-33D9-4351-AC70-14C4781FB324</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT046</logicalDatatype>
+<defaultValue>now()</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
 </Column>
 </columns>
 <indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">

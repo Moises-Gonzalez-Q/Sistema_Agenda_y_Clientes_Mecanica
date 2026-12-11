@@ -15,9 +15,12 @@
 <ownerDesignName>DB</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
+<logicalDatatype>LOGDT027</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementOrder>false</autoIncrementOrder>
 </Column>
 <Column name="nombre" id="CC96E92A-4DFD-9451-3C46-925DF6511C77">
 <createdBy>moises</createdBy>
@@ -76,20 +79,31 @@
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
-<Column name="EMPRESA_id_empresa" id="38FBEB26-2D2F-8BEB-7F7F-BE977D12D532">
+<Column name="id_empresa" id="38FBEB26-2D2F-8BEB-7F7F-BE977D12D532">
 <createdBy>moises</createdBy>
 <createdTime>2026-12-11 04:26:21 UTC</createdTime>
 <ownerDesignName>DB</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>999</dataTypePrecision>
+<logicalDatatype>LOGDT027</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
 <colAssociation fkAssociation="6AD98D52-4F70-EBE4-45E1-21FFB3CCC8F8" referredColumn="37B74DA5-639B-BF67-EFA4-1DDDB34076DF"/>
 </associations>
+</Column>
+<Column name="activo" id="A9722B48-2F3B-4F19-B696-22BD823E261C">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:01 UTC</createdTime>
+<generatorID>C0C1A4D6-6D8D-48A4-B21B-C438A371D272</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<defaultValue>true</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
 </Column>
 </columns>
 <indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
@@ -113,6 +127,18 @@
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
 <colUsage columnID="38FBEB26-2D2F-8BEB-7F7F-BE977D12D532"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="385D8F4F-2A1A-4594-8DD6-59B58F6DB2ED" name="UQ_CLIENTE_EMPRESA_RUT">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-11 15:33:06 UTC</createdTime>
+<generatorID>25193401-C1AD-48F4-AD1E-369FE52EBB24</generatorID>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="38FBEB26-2D2F-8BEB-7F7F-BE977D12D532"/>
+<colUsage columnID="A27BD525-C867-E9C7-AAFC-7C04685EA5C2"/>
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>
