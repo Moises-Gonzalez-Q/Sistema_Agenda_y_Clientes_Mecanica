@@ -13,6 +13,8 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Types;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * DAO para el alta de clientes y vehículos.
@@ -35,6 +37,11 @@ public class ClienteJdbcDAO {
 
     private static final String SQL_BUSCAR_EMPRESA =
             "SELECT id_empresa FROM empresa WHERE nombre_empresa = ? ORDER BY id_empresa LIMIT 1";
+
+    private static final String SQL_LISTAR_CLIENTES =
+            "SELECT c.id_cliente, c.nombre, c.numero_telefono, c.correo, c.direccion, c.rut, " +
+            "(SELECT COUNT(*) FROM vehiculo v WHERE v.id_cliente = c.id_cliente) AS vehiculos " +
+            "FROM cliente c WHERE c.id_empresa = ? ORDER BY c.nombre";
 
     // ---------------------------------------------------------------------
     // Registro de cliente
@@ -90,6 +97,50 @@ public class ClienteJdbcDAO {
         } catch (SQLException e) {
             throw new RuntimeException("Error al registrar el vehículo", e);
         }
+    }
+
+    // ---------------------------------------------------------------------
+    // Consulta de clientes de la empresa activa
+    // ---------------------------------------------------------------------
+
+    public List<Cliente> listarClientes(long idEmpresa) {
+        validarIdEmpresa(idEmpresa);
+        List<Cliente> clientes = new ArrayList<>();
+
+        try (Connection conexion = ConexionBD.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(SQL_LISTAR_CLIENTES)) {
+
+            ps.setLong(1, idEmpresa);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Cliente cliente = new Cliente();
+                    cliente.setIdCliente(rs.getLong("id_cliente"));
+                    cliente.setNombre(rs.getString("nombre"));
+
+                    int telefono = rs.getInt("numero_telefono");
+                    cliente.setNumeroTelefono(rs.wasNull() ? null : telefono);
+
+                    cliente.setCorreo(rs.getString("correo"));
+                    cliente.setDireccion(rs.getString("direccion"));
+                    cliente.setRut(rs.getString("rut"));
+                    cliente.setVehiculosAsociados(rs.getInt("vehiculos"));
+                    clientes.add(cliente);
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al listar los clientes", e);
+        }
+
+        return clientes;
+    }
+
+    public List<Cliente> listarClientes(SesionUsuario sesion) {
+        if (sesion == null) {
+            throw new IllegalStateException("No hay una sesión activa para obtener la empresa.");
+        }
+        return listarClientes(sesion.getIdEmpresa());
     }
 
     // ---------------------------------------------------------------------
@@ -330,6 +381,8 @@ public class ClienteJdbcDAO {
     // ---------------------------------------------------------------------
 
     public static class Cliente {
+        private long idCliente;
+        private int vehiculosAsociados;
         private String nombre;
         private Integer numeroTelefono;
         private String correo;
@@ -348,12 +401,16 @@ public class ClienteJdbcDAO {
             this.rut = rut;
         }
 
+        public long getIdCliente() { return idCliente; }
+        public int getVehiculosAsociados() { return vehiculosAsociados; }
         public String getNombre() { return nombre; }
         public Integer getNumeroTelefono() { return numeroTelefono; }
         public String getCorreo() { return correo; }
         public String getDireccion() { return direccion; }
         public String getRut() { return rut; }
 
+        public void setIdCliente(long idCliente) { this.idCliente = idCliente; }
+        public void setVehiculosAsociados(int vehiculosAsociados) { this.vehiculosAsociados = vehiculosAsociados; }
         public void setNombre(String nombre) { this.nombre = nombre; }
         public void setNumeroTelefono(Integer numeroTelefono) { this.numeroTelefono = numeroTelefono; }
         public void setCorreo(String correo) { this.correo = correo; }

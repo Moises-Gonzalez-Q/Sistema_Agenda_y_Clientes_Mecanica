@@ -20,7 +20,11 @@ import java.util.Optional;
 
 public class MainStageController {
 
+    private static final String VISTA_CLIENTES = "/view/cliente-view.fxml";
     private static final String VISTA_SUSCRIPCION = "/view/Suscripcion.fxml";
+
+    @FXML
+    private Button btnClientes;
 
     @FXML
     private Button btnSuscripcion;
@@ -57,7 +61,8 @@ public class MainStageController {
         }
 
         mostrarSesion(sesion);
-        btnSuscripcion.setOnAction(event -> mostrarSuscripcion());
+        btnClientes.setOnAction(event -> mostrarVista(VISTA_CLIENTES, "Clientes"));
+        btnSuscripcion.setOnAction(event -> mostrarVista(VISTA_SUSCRIPCION, "Suscripción"));
         btnCerrarSesion.setOnAction(event -> cerrarSesion());
     }
 
@@ -94,19 +99,20 @@ public class MainStageController {
         }
     }
 
-    private void mostrarSuscripcion() {
-        URL vistaUrl = getClass().getResource(VISTA_SUSCRIPCION);
+    private void mostrarVista(String ruta, String nombre) {
+        URL vistaUrl = getClass().getResource(ruta);
 
         if (vistaUrl == null) {
-            mostrarError("No se encontró la vista de Suscripción.");
+            mostrarError("No se encontró la vista de " + nombre + ".");
             return;
         }
 
         try {
             Parent vista = FXMLLoader.load(vistaUrl);
+            // setAll deja una sola vista visible en el contenido central.
             spContenido.getChildren().setAll(vista);
         } catch (IOException e) {
-            mostrarError("No se pudo cargar la vista de Suscripción.");
+            mostrarError("No se pudo cargar la vista de " + nombre + ".");
             e.printStackTrace();
         }
     }
@@ -114,7 +120,7 @@ public class MainStageController {
     private void mostrarError(String mensaje) {
         Alert alerta = new Alert(Alert.AlertType.ERROR);
         alerta.setTitle("Error");
-        alerta.setHeaderText("No se pudo abrir Suscripción");
+        alerta.setHeaderText("No se pudo abrir la vista");
         alerta.setContentText(mensaje);
         alerta.showAndWait();
     }
