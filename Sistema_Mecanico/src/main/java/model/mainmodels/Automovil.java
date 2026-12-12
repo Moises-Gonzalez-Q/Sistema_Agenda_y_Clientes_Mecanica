@@ -17,7 +17,6 @@ public class Automovil {
     private String patente;
     private LocalDate anioFabricacion;
     private boolean esAutomovil;
-    private String color;
     private String estadoTaller;
     private boolean activo = true;
 
@@ -50,7 +49,6 @@ public class Automovil {
     public String getPatente() { return patente; }
     public LocalDate getAnioFabricacion() { return anioFabricacion; }
     public boolean isEsAutomovil() { return esAutomovil; }
-    public String getColor() { return color; }
     public String getEstadoTaller() { return estadoTaller; }
     public boolean isActivo() { return activo; }
 
@@ -67,12 +65,18 @@ public class Automovil {
     public void setPatente(String patente) { this.patente = patente; }
     public void setAnioFabricacion(LocalDate anioFabricacion) { this.anioFabricacion = anioFabricacion; }
     public void setEsAutomovil(boolean esAutomovil) { this.esAutomovil = esAutomovil; }
-    public void setColor(String color) { this.color = color; }
     public void setEstadoTaller(String estadoTaller) { this.estadoTaller = estadoTaller; }
     public void setActivo(boolean activo) { this.activo = activo; }
 
     public String getTipoVehiculo() {
-        return esAutomovil ? "Automóvil" : "Otro";
+        return esAutomovil ? "Automóvil" : "Moto";
+    }
+
+    public String patenteNormalizada() {
+        if (patente == null) {
+            return null;
+        }
+        return patente.trim().toUpperCase().replaceAll("\\s+", "");
     }
 
     /**
@@ -98,13 +102,9 @@ public class Automovil {
         if (anioFabricacion != null && anioFabricacion.isAfter(LocalDate.now())) {
             throw new IllegalArgumentException("La fecha de fabricación no puede ser futura.");
         }
-        if (color != null && color.length() > 30) {
-            throw new IllegalArgumentException("El color del vehículo supera los 30 caracteres.");
-        }
         if (estadoTaller != null && !estadoTaller.isBlank()) {
             String estado = estadoTaller.trim().toLowerCase();
-            if (!estado.equals("en_espera") && !estado.equals("en_taller")
-                    && !estado.equals("listo") && !estado.equals("entregado")) {
+            if (!EstadoTaller.esValido(estado)) {
                 throw new IllegalArgumentException(
                         "El estado del taller no es válido: " + estadoTaller);
             }

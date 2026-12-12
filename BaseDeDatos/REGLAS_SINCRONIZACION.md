@@ -1,4 +1,4 @@
-# Reglas de trabajo — Sincronización de suscripción (etapa Java)
+# Reglas de trabajo — Sincronización de datos y esquema
 
 Vigentes desde 2026-12-11. Persistidas aquí como memoria de trabajo.
 
@@ -14,3 +14,9 @@ Vigentes desde 2026-12-11. Persistidas aquí como memoria de trabajo.
    sin lógica duplicada y con responsabilidades separadas (DAO ↔ modelo ↔ controller).
 5. Antes de dar por terminada la tarea, **revisar que los requerimientos y estas reglas se
    cumplen** (compilación, pruebas y verificación de los problemas corregidos).
+6. **Sincronización de esquema:** todo cambio de esquema debe quedar reflejado en el
+   modelado (`BaseDeDatos/DB`), en los scripts/migraciones del repositorio y en la
+   documentación (`DB_FISICA_MIGRADA.md`, `MODELO_RELACIONAL.md`,
+   `CONTEXTO_TABLAS_PARA_JAVA.md`). La BD y los fuentes del repositorio deben ser
+   reproducibles y consistentes; el script de migración es la fuente ejecutable de
+   referencia y la aplicación no ejecuta DDL.

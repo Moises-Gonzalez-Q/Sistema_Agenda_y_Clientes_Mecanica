@@ -5,12 +5,13 @@
 - Conexión: usuario `dsh_agent`
 - Origen: migración desde el modelo relacional (`BaseDeDatos/DB.dmd`)
 - Extraído: 2026-12-11 16:53 UTC
+- Actualizado: 2026-12-12 (catálogos de vehículos, coherencia marca/modelo/tipo y restricciones)
 
 ## Resumen
 
-- Tablas: **29**
-- Relaciones (FK): **37**
-- Filas totales: **21**
+- Tablas: **30**
+- Relaciones (FK): **40**
+- Filas totales: **159**
 
 > Nota: `usuario.passwd` se muestra enmascarado; los hashes reales no se exponen.
 
@@ -319,17 +320,43 @@
 
 ### marca
 
-- Dueño: `equipo_dev` · Filas: **0**
+- Dueño: `equipo_dev` · Filas: **32**
 
 | # | Columna | Tipo | Nulo | Default | Identity |
 |---|---|---|---|---|---|
 | 1 | `id_marca` | BIGINT | NO | — | SÍ (BY DEFAULT) |
 | 2 | `nombre_marca` | VARCHAR(20) | NO | — | NO |
 | 3 | `descripcion` | TEXT | SÍ | — | NO |
+| 4 | `id_tipo_marca` | BIGINT | NO | — | NO |
 
 **PK:** `marca_pk` (id_marca)
 
+**FK (hacia):**
+- `marca_tipo_marca_fk`: `id_tipo_marca` → `tipo_marca.id_tipo_marca` (ON DELETE NO ACTION)
+
 **Índices:** `marca_pk`
+
+### modelo
+
+- Dueño: `equipo_dev` · Filas: **103**
+
+| # | Columna | Tipo | Nulo | Default | Identity |
+|---|---|---|---|---|---|
+| 1 | `id_modelo` | BIGINT | NO | — | SÍ (BY DEFAULT) |
+| 2 | `nombre_modelo` | VARCHAR(20) | NO | — | NO |
+| 3 | `descripcion` | TEXT | SÍ | — | NO |
+| 4 | `id_marca` | BIGINT | NO | — | NO |
+| 5 | `es_automovil` | BOOLEAN | NO | — | NO |
+
+**PK:** `modelo_pk` (id_modelo)
+**UNIQUE:** `uq_modelo_marca_tipo` (id_modelo, id_marca, es_automovil)
+
+**FK (hacia):**
+- `modelo_marca_fk`: `id_marca` → `marca.id_marca` (ON DELETE NO ACTION)
+
+**Índices:** `modelo_marca_idx`, `modelo_marca_tipo_idx`, `modelo_pk`, `uq_modelo_marca_tipo`
+
+**Triggers:** `modelo_tipo_marca_ck` (BEFORE INSERT/UPDATE) → `validar_tipo_marca_modelo()`
 
 ### metodo_de_pago
 
@@ -344,20 +371,6 @@
 **PK:** `metodo_de_pago_pk` (id_metodo_pago)
 
 **Índices:** `metodo_de_pago_pk`
-
-### modelo
-
-- Dueño: `equipo_dev` · Filas: **0**
-
-| # | Columna | Tipo | Nulo | Default | Identity |
-|---|---|---|---|---|---|
-| 1 | `id_modelo` | BIGINT | NO | — | SÍ (BY DEFAULT) |
-| 2 | `nombre_modelo` | VARCHAR(20) | NO | — | NO |
-| 3 | `descripcion` | TEXT | SÍ | — | NO |
-
-**PK:** `modelo_pk` (id_modelo)
-
-**Índices:** `modelo_pk`
 
 ### motivo
 
@@ -560,6 +573,30 @@
 
 **Índices:** `suscripcion_empresa_idx`, `suscripcion_estado_idx`, `suscripcion_pk`, `suscripcion_plan_idx`, `uq_suscripcion_activa`
 
+### tipo_marca
+
+- Dueño: `dsh_agent` · Filas: **3**
+
+| # | Columna | Tipo | Nulo | Default | Identity |
+|---|---|---|---|---|---|
+| 1 | `id_tipo_marca` | BIGINT | NO | — | SÍ (BY DEFAULT) |
+| 2 | `nombre_tipo` | VARCHAR(30) | NO | — | NO |
+| 3 | `descripcion` | TEXT | SÍ | — | NO |
+| 4 | `codigo` | VARCHAR(20) | NO | — | NO |
+
+**PK:** `tipo_marca_pk` (id_tipo_marca)
+**UNIQUE:** `uq_tipo_marca_nombre` (nombre_tipo), `uq_tipo_marca_codigo` (codigo)
+
+**Índices:** `tipo_marca_pk`, `uq_tipo_marca_codigo`, `uq_tipo_marca_nombre`
+
+**Datos:**
+
+| id_tipo_marca | codigo | nombre_tipo |
+|---|---|---|
+| 1 | AUTOMOVIL | automovil |
+| 2 | MOTO | moto |
+| 3 | AMBOS | automovil/moto |
+
 ### turno
 
 - Dueño: `dsh_agent` · Filas: **0**
@@ -631,10 +668,15 @@
 | 13 | `activo` | BOOLEAN | NO | true | NO |
 
 **PK:** `vehiculo_pk` (id_vehiculo)
+**CHECK:** `vehiculo_estado_taller_ck` (`estado_taller IS NULL OR estado_taller IN ('en_espera','en_taller','listo','entregado')`)
+**UNIQUE parcial:** `vehiculo_patente_activa_uq` (`lower(patente)` WHERE `activo = true`)
 
 **FK (hacia):**
 - `vehiculo_cliente_fk`: `id_cliente` → `cliente.id_cliente` (ON DELETE NO ACTION)
 - `vehiculo_marca_fk`: `id_marca` → `marca.id_marca` (ON DELETE NO ACTION)
 - `vehiculo_modelo_fk`: `id_modelo` → `modelo.id_modelo` (ON DELETE NO ACTION)
+- `vehiculo_modelo_marca_tipo_fk`: (`id_modelo`, `id_marca`, `es_automovil`) → `modelo` (`id_modelo`, `id_marca`, `es_automovil`) (ON DELETE NO ACTION)
 
-**Índices:** `vehiculo_pk`
+**Índices:** `vehiculo_patente_activa_uq`, `vehiculo_pk`
+
+**Triggers:** `vehiculo_tipo_marca_ck` (BEFORE INSERT/UPDATE) → `validar_tipo_marca_vehiculo()`

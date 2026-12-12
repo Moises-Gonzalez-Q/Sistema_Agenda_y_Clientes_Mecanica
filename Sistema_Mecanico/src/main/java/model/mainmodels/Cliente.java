@@ -85,6 +85,23 @@ public class Cliente {
     }
 
     @Override
+    public boolean equals(Object objeto) {
+        if (this == objeto) {
+            return true;
+        }
+        if (!(objeto instanceof Cliente)) {
+            return false;
+        }
+        Cliente otro = (Cliente) objeto;
+        return idCliente != 0 && idCliente == otro.idCliente;
+    }
+
+    @Override
+    public int hashCode() {
+        return idCliente == 0 ? System.identityHashCode(this) : Long.hashCode(idCliente);
+    }
+
+    @Override
     public String toString() {
         return nombre + " - " + rut;
     }

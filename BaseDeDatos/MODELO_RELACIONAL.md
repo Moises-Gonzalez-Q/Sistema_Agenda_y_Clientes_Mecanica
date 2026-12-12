@@ -1,8 +1,10 @@
 # Modelo relacional — estructura completa
 
 - Archivo: `BaseDeDatos/DB.dmd`
-- Tablas: **{len(tabs)}** · Relaciones (FK): **{len(mfks)}**
-- Extraído: 2026-12-11 16:52 UTC
+- Tablas: **30** · Relaciones (FK): **40**
+- Extraído: 2026-12-11 16:52 UTC · Actualizado: 2026-12-12 (catálogos de vehículos y coherencia marca/modelo/tipo)
+
+> **Sincronización:** esta estructura y `BaseDeDatos/migraciones/20261211_vehiculos_tipo_marca_modelo_estado.sql` son la fuente vigente. El diseño de Oracle Data Modeler (`BaseDeDatos/DB`) debe regenerarse/importarse desde ellos cuando se abra la herramienta.
 
 ## Equivalencia de tipos lógicos → PostgreSQL
 
@@ -22,15 +24,33 @@
 
 ## Tablas
 
+### TIPO_MARCA
+
+| # | Columna | Tipo lógico | PostgreSQL | Nulo | Default | Identity |
+|---|---|---|---|---|---|---|
+| 1 | `id_tipo_marca` | BIGINT | BIGINT | NO | — | SÍ |
+| 2 | `nombre_tipo` | VARCHAR | VARCHAR(30) | NO | — | NO |
+| 3 | `descripcion` | TEXT | TEXT | SÍ | — | NO |
+| 4 | `codigo` | VARCHAR | VARCHAR(20) | NO | — | NO |
+
+**PK:** `TIPO_MARCA_PK` (id_tipo_marca)
+**UNIQUE:** `UQ_TIPO_MARCA_NOMBRE` (nombre_tipo), `UQ_TIPO_MARCA_CODIGO` (codigo)
+
 ### MODELO
 
 | # | Columna | Tipo lógico | PostgreSQL | Nulo | Default | Identity |
 |---|---|---|---|---|---|---|
 | 1 | `id_modelo` | BIGINT | BIGINT | NO | — | SÍ |
-| 2 | `nombre_modelo` | VARCHAR | VARCHAR(n) | NO | — | NO |
+| 2 | `nombre_modelo` | VARCHAR | VARCHAR(20) | NO | — | NO |
 | 3 | `descripcion` | TEXT | TEXT | SÍ | — | NO |
+| 4 | `id_marca` | BIGINT | BIGINT | NO | — | NO |
+| 5 | `es_automovil` | BOOLEAN | BOOLEAN | NO | — | NO |
 
 **PK:** `MODELO_PK` (id_modelo)
+**UNIQUE:** `UQ_MODELO_MARCA_TIPO` (id_modelo, id_marca, es_automovil)
+
+**FK (hacia):**
+- `MODELO_MARCA_FK`: `id_marca` → `MARCA.id_marca` (obligatoria)
 
 ### MOTIVO
 
@@ -58,10 +78,14 @@
 | # | Columna | Tipo lógico | PostgreSQL | Nulo | Default | Identity |
 |---|---|---|---|---|---|---|
 | 1 | `id_marca` | BIGINT | BIGINT | NO | — | SÍ |
-| 2 | `nombre_marca` | VARCHAR | VARCHAR(n) | NO | — | NO |
+| 2 | `nombre_marca` | VARCHAR | VARCHAR(20) | NO | — | NO |
 | 3 | `descripcion` | TEXT | TEXT | SÍ | — | NO |
+| 4 | `id_tipo_marca` | BIGINT | BIGINT | NO | — | NO |
 
 **PK:** `MARCA_PK` (id_marca)
+
+**FK (hacia):**
+- `MARCA_TIPO_MARCA_FK`: `id_tipo_marca` → `TIPO_MARCA.id_tipo_marca` (obligatoria)
 
 ### ORDEN_TRABAJO
 
@@ -336,7 +360,7 @@
 | 1 | `id_vehiculo` | BIGINT | BIGINT | NO | — | SÍ |
 | 2 | `id_marca` | BIGINT | BIGINT | NO | — | NO |
 | 3 | `id_cliente` | BIGINT | BIGINT | NO | — | NO |
-| 4 | `kilometraje` | NUMERIC | NUMERIC(p,s) | SÍ | — | NO |
+| 4 | `kilometraje` | INTEGER | INTEGER | SÍ | — | NO |
 | 5 | `es_a_combustion` | BOOLEAN | BOOLEAN | NO | — | NO |
 | 6 | `es_manual` | BOOLEAN | BOOLEAN | NO | — | NO |
 | 7 | `patente` | VARCHAR | VARCHAR(n) | NO | — | NO |
@@ -348,11 +372,14 @@
 | 13 | `activo` | BOOLEAN | BOOLEAN | NO | true | NO |
 
 **PK:** `VEHICULO_PK` (id_vehiculo)
+**CHECK:** `VEHICULO_ESTADO_TALLER_CK` (`estado_taller IS NULL OR estado_taller IN ('en_espera','en_taller','listo','entregado')`)
+**UNIQUE parcial:** `VEHICULO_PATENTE_ACTIVA_UQ` (`lower(patente)` WHERE `activo = true`)
 
 **FK (hacia):**
 - `VEHICULO_MARCA_FK`: `id_marca` → `MARCA.id_marca` (obligatoria)
 - `VEHICULO_CLIENTE_FK`: `id_cliente` → `CLIENTE.id_cliente` (obligatoria)
 - `VEHICULO_MODELO_FK`: `id_modelo` → `MODELO.id_modelo` (obligatoria)
+- `VEHICULO_MODELO_MARCA_TIPO_FK`: (`id_modelo`, `id_marca`, `es_automovil`) → `MODELO` (`id_modelo`, `id_marca`, `es_automovil`) (obligatoria)
 
 ### EVENTO_HISTORIAL
 

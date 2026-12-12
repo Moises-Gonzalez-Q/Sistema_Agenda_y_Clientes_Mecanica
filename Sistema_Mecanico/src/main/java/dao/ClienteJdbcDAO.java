@@ -38,6 +38,12 @@ public class ClienteJdbcDAO {
             "c.direccion, c.rut, c.activo " +
             "FROM cliente c WHERE c.id_empresa = ? AND c.activo = true ORDER BY c.nombre";
 
+    private static final String SQL_BUSCAR_CLIENTE_ACTIVO =
+            "SELECT c.id_cliente, c.id_empresa, c.nombre, c.numero_telefono, c.correo, " +
+            "c.direccion, c.rut, c.activo " +
+            "FROM cliente c " +
+            "WHERE c.id_cliente = ? AND c.id_empresa = ? AND c.activo = true";
+
     private final VehiculoJdbcDAO vehiculoJdbcDAO = new VehiculoJdbcDAO();
 
     // ---------------------------------------------------------------------
@@ -80,19 +86,7 @@ public class ClienteJdbcDAO {
 
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    Cliente cliente = new Cliente();
-                    cliente.setIdCliente(rs.getLong("id_cliente"));
-                    cliente.setIdEmpresa(rs.getLong("id_empresa"));
-                    cliente.setNombre(rs.getString("nombre"));
-
-                    int telefono = rs.getInt("numero_telefono");
-                    cliente.setNumeroTelefono(rs.wasNull() ? null : telefono);
-
-                    cliente.setCorreo(rs.getString("correo"));
-                    cliente.setDireccion(rs.getString("direccion"));
-                    cliente.setRut(rs.getString("rut"));
-                    cliente.setActivo(rs.getBoolean("activo"));
-                    clientes.add(cliente);
+                    clientes.add(mapearCliente(rs));
                 }
             }
 
@@ -120,6 +114,65 @@ public class ClienteJdbcDAO {
             throw new IllegalStateException("No hay una sesión activa para obtener la empresa.");
         }
         return listarClientes(sesion.getIdEmpresa());
+    }
+
+    public List<Cliente> listarClientesActivos(long idEmpresa) {
+        validarIdEmpresa(idEmpresa);
+        List<Cliente> clientes = new ArrayList<>();
+
+        try (Connection conexion = ConexionBD.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(SQL_LISTAR_CLIENTES)) {
+
+            ps.setLong(1, idEmpresa);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    clientes.add(mapearCliente(rs));
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al listar los clientes activos", e);
+        }
+
+        return clientes;
+    }
+
+    public Cliente buscarClienteActivo(long idCliente, long idEmpresa) {
+        if (idCliente <= 0) {
+            throw new IllegalArgumentException("El id_cliente debe ser mayor que cero.");
+        }
+        validarIdEmpresa(idEmpresa);
+
+        try (Connection conexion = ConexionBD.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(SQL_BUSCAR_CLIENTE_ACTIVO)) {
+
+            ps.setLong(1, idCliente);
+            ps.setLong(2, idEmpresa);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? mapearCliente(rs) : null;
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al consultar el cliente activo", e);
+        }
+    }
+
+    private Cliente mapearCliente(ResultSet rs) throws SQLException {
+        Cliente cliente = new Cliente();
+        cliente.setIdCliente(rs.getLong("id_cliente"));
+        cliente.setIdEmpresa(rs.getLong("id_empresa"));
+        cliente.setNombre(rs.getString("nombre"));
+
+        int telefono = rs.getInt("numero_telefono");
+        cliente.setNumeroTelefono(rs.wasNull() ? null : telefono);
+
+        cliente.setCorreo(rs.getString("correo"));
+        cliente.setDireccion(rs.getString("direccion"));
+        cliente.setRut(rs.getString("rut"));
+        cliente.setActivo(rs.getBoolean("activo"));
+        return cliente;
     }
 
     // ---------------------------------------------------------------------
@@ -206,6 +259,12 @@ public class ClienteJdbcDAO {
             cliente.setIdCliente(idCliente);
             cliente.setIdEmpresa(idEmpresa);
             return idCliente;
+        } catch (SQLException e) {
+            if ("23505".equals(e.getSQLState())) {
+                throw new IllegalArgumentException(
+                        "Ya existe un cliente con ese RUT en la empresa.", e);
+            }
+            throw e;
         }
     }
 

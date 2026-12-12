@@ -2,6 +2,7 @@ package dao;
 
 import config.ConexionBD;
 import model.mainmodels.Automovil;
+import model.mainmodels.EstadoTaller;
 
 import java.sql.Connection;
 import java.sql.Date;
@@ -25,20 +26,20 @@ public class VehiculoJdbcDAO {
     private static final String SQL_INSERTAR =
             "INSERT INTO vehiculo(id_marca, id_cliente, kilometraje, es_a_combustion, " +
             "es_manual, patente, anio_fabricacion, id_modelo, es_automovil, " +
-            "color, estado_taller, activo) " +
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            "estado_taller, activo) " +
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
     private static final String SQL_ACTUALIZAR =
             "UPDATE vehiculo SET id_marca = ?, id_cliente = ?, kilometraje = ?, " +
             "es_a_combustion = ?, es_manual = ?, patente = ?, anio_fabricacion = ?, " +
-            "id_modelo = ?, es_automovil = ?, color = ?, estado_taller = ?, activo = ? " +
+            "id_modelo = ?, es_automovil = ?, estado_taller = ?, activo = ? " +
             "WHERE id_vehiculo = ?";
 
     private static final String SQL_SELECT =
             "SELECT v.id_vehiculo, v.id_marca, m.nombre_marca, v.id_modelo, " +
             "mo.nombre_modelo, v.id_cliente, c.nombre AS nombre_cliente, " +
             "v.kilometraje, v.es_a_combustion, v.es_manual, v.patente, " +
-            "v.anio_fabricacion, v.es_automovil, v.color, v.estado_taller, v.activo " +
+            "v.anio_fabricacion, v.es_automovil, v.estado_taller, v.activo " +
             "FROM vehiculo v " +
             "INNER JOIN marca m ON m.id_marca = v.id_marca " +
             "INNER JOIN modelo mo ON mo.id_modelo = v.id_modelo " +
@@ -56,6 +57,12 @@ public class VehiculoJdbcDAO {
 
     private static final String SQL_ELIMINAR =
             "UPDATE vehiculo SET activo = false WHERE id_vehiculo = ? AND activo = true";
+
+    private static final String SQL_VALIDAR_MARCA_MODELO =
+            "SELECT 1 FROM marca m " +
+            "INNER JOIN modelo mo ON mo.id_marca = m.id_marca " +
+            "WHERE m.id_marca = ? AND mo.id_modelo = ? AND mo.es_automovil = ? " +
+            "AND m.id_tipo_marca IN (?, ?)";
 
     // ---------------------------------------------------------------------
     // CRUD
@@ -93,6 +100,35 @@ public class VehiculoJdbcDAO {
         return automoviles.isEmpty() ? null : automoviles.get(0);
     }
 
+    public void validarMarcaModelo(long idMarca, long idModelo, boolean esAutomovil,
+                                   long idTipoVehiculo, long idTipoAmbos) {
+
+        if (idMarca <= 0 || idModelo <= 0 || idTipoVehiculo <= 0 || idTipoAmbos <= 0) {
+            throw new IllegalArgumentException(
+                    "La marca, el modelo y el tipo de vehículo son obligatorios.");
+        }
+
+        try (Connection conexion = ConexionBD.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(SQL_VALIDAR_MARCA_MODELO)) {
+
+            ps.setLong(1, idMarca);
+            ps.setLong(2, idModelo);
+            ps.setBoolean(3, esAutomovil);
+            ps.setLong(4, idTipoVehiculo);
+            ps.setLong(5, idTipoAmbos);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    throw new IllegalArgumentException(
+                            "La marca y el modelo seleccionados no corresponden al tipo de vehículo.");
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al validar la marca y el modelo", e);
+        }
+    }
+
     public boolean actualizar(Automovil automovil) {
         validarAutomovil(automovil);
 
@@ -106,7 +142,7 @@ public class VehiculoJdbcDAO {
 
             try (PreparedStatement ps = conexion.prepareStatement(SQL_ACTUALIZAR)) {
                 setDatos(ps, automovil, automovil.getIdCliente(), 1);
-                ps.setLong(13, automovil.getIdVehiculo());
+                ps.setLong(12, automovil.getIdVehiculo());
                 return ps.executeUpdate() > 0;
             }
 
@@ -146,13 +182,40 @@ public class VehiculoJdbcDAO {
                 SQL_INSERTAR, Statement.RETURN_GENERATED_KEYS)) {
 
             setDatos(ps, automovil, idCliente, 1);
-            ps.executeUpdate();
+
+            try {
+                ps.executeUpdate();
+            } catch (SQLException e) {
+                throw traducirErrorInsercion(e, automovil);
+            }
 
             long idVehiculo = obtenerIdGenerado(ps);
             automovil.setIdVehiculo(idVehiculo);
             automovil.setIdCliente(idCliente);
             return idVehiculo;
         }
+    }
+
+    private RuntimeException traducirErrorInsercion(SQLException e, Automovil automovil) {
+        String estado = e.getSQLState();
+
+        if ("23505".equals(estado)) {
+            return new IllegalArgumentException(
+                    "Ya existe un vehículo activo con la patente "
+                            + automovil.patenteNormalizada() + ".", e);
+        }
+        if ("23503".equals(estado)) {
+            return new IllegalArgumentException(
+                    "La marca, el modelo o el cliente no son válidos para el tipo de vehículo.", e);
+        }
+        if ("P0001".equals(estado)) {
+            return new IllegalArgumentException(e.getMessage(), e);
+        }
+        if ("23514".equals(estado)) {
+            return new IllegalArgumentException(
+                    "El estado del taller no es válido para el vehículo.", e);
+        }
+        return new RuntimeException("Error al registrar el automóvil", e);
     }
 
     // ---------------------------------------------------------------------
@@ -174,7 +237,7 @@ public class VehiculoJdbcDAO {
 
         ps.setBoolean(i++, automovil.isEsACombustion());
         ps.setBoolean(i++, automovil.isEsManual());
-        ps.setString(i++, automovil.getPatente());
+        ps.setString(i++, automovil.patenteNormalizada());
 
         if (automovil.getAnioFabricacion() != null) {
             ps.setDate(i++, Date.valueOf(automovil.getAnioFabricacion()));
@@ -184,8 +247,12 @@ public class VehiculoJdbcDAO {
 
         ps.setLong(i++, automovil.getIdModelo());
         ps.setBoolean(i++, automovil.isEsAutomovil());
-        ps.setString(i++, automovil.getColor());
-        ps.setString(i++, automovil.getEstadoTaller());
+
+        String estadoTaller = automovil.getEstadoTaller();
+        if (estadoTaller == null || estadoTaller.isBlank()) {
+            estadoTaller = EstadoTaller.EN_ESPERA;
+        }
+        ps.setString(i++, estadoTaller);
         ps.setBoolean(i++, automovil.isActivo());
 
         return i;
@@ -233,7 +300,6 @@ public class VehiculoJdbcDAO {
         Date fecha = rs.getDate("anio_fabricacion");
         automovil.setAnioFabricacion(fecha == null ? null : fecha.toLocalDate());
         automovil.setEsAutomovil(rs.getBoolean("es_automovil"));
-        automovil.setColor(rs.getString("color"));
         automovil.setEstadoTaller(rs.getString("estado_taller"));
         automovil.setActivo(rs.getBoolean("activo"));
 
@@ -273,8 +339,10 @@ public class VehiculoJdbcDAO {
                 (idExcluir > 0 ? " AND id_vehiculo <> ?" : "") +
                 " LIMIT 1";
 
+        String patente = automovil.patenteNormalizada();
+
         try (PreparedStatement ps = conexion.prepareStatement(sql)) {
-            ps.setString(1, automovil.getPatente());
+            ps.setString(1, patente);
             if (idExcluir > 0) {
                 ps.setLong(2, idExcluir);
             }
@@ -282,7 +350,7 @@ public class VehiculoJdbcDAO {
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     throw new IllegalArgumentException(
-                            "Ya existe un vehículo activo con la patente " + automovil.getPatente() + ".");
+                            "Ya existe un vehículo activo con la patente " + patente + ".");
                 }
             }
         }

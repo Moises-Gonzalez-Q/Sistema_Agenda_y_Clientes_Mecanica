@@ -208,19 +208,29 @@ Este documento explica **qué hace cada tabla y cómo se usará** en las vistas 
 
 ## 6. Catálogos maestros
 
+### 6.0 `tipo_marca`
+**Propósito:** clasifica cada marca como automóvil, moto o ambas.
+- **PK:** `id_tipo_marca`
+- **UNIQUE:** `codigo` (`AUTOMOVIL`, `MOTO`, `AMBOS`), `nombre_tipo`.
+- Columnas: `nombre_tipo VARCHAR(30) NOT NULL`, `descripcion TEXT`, `codigo VARCHAR(20) NOT NULL`.
+- **Uso:** resolución de tipos por `codigo` en `TipoMarcaJdbcDAO`; filtros de marcas/modelos.
+- **Estado:** 3 filas (`AUTOMOVIL`, `MOTO`, `AMBOS`).
+
 ### 6.1 `marca`
 **Propósito:** marcas de vehículos (catálogo global, no por empresa).
 - **PK:** `id_marca`
-- Columnas: `nombre_marca VARCHAR(20) NOT NULL`, `descripcion TEXT`.
-- **Uso:** alta/edición de vehículo (`VehiculoController`), filtros.
-- **Estado:** **vacía** → requiere seeds antes de crear vehículos.
+- **FK:** `id_tipo_marca` → `tipo_marca.id_tipo_marca` (NOT NULL).
+- Columnas: `nombre_marca VARCHAR(20) NOT NULL`, `descripcion TEXT`, `id_tipo_marca BIGINT NOT NULL`.
+- **Uso:** alta/edición de vehículo (`VehiculoController`), filtros por tipo.
+- **Estado:** 32 marcas (13 auto, 12 moto, 7 ambos).
 
 ### 6.2 `modelo`
 **Propósito:** modelos de vehículos (catálogo global).
 - **PK:** `id_modelo`
-- Columnas: `nombre_modelo VARCHAR(20) NOT NULL`, `descripcion TEXT`.
-- **Uso:** alta de vehículo. **No tiene FK a marca**; la relación marca-modelo no está impuesta por la DB.
-- **Estado:** **vacía** → requiere seeds.
+- **FK:** `id_marca` → `marca.id_marca` (NOT NULL).
+- Columnas: `nombre_modelo VARCHAR(20) NOT NULL`, `descripcion TEXT`, `id_marca BIGINT NOT NULL`, `es_automovil BOOLEAN NOT NULL`.
+- **Uso:** alta de vehículo; filtro por marca **y** tipo (`es_automovil`).
+- **Estado:** 103 modelos mapeados a sus marcas y clasificados como auto/moto.
 
 ### 6.3 `estado`
 **Propósito:** catálogo de estados de citas de agenda.
@@ -317,7 +327,9 @@ Este documento explica **qué hace cada tabla y cómo se usará** en las vistas 
 **Propósito:** vehículos de los clientes.
 
 - **PK:** `id_vehiculo`
-- **FK:** `id_cliente` → `cliente`, `id_marca` → `marca`, `id_modelo` → `modelo`
+- **FK:** `id_cliente` → `cliente`, `id_marca` → `marca`, `id_modelo` → `modelo`, y compuesta (`id_modelo`, `id_marca`, `es_automovil`) → `modelo`.
+- **CHECK:** `estado_taller` en `en_espera`, `en_taller`, `listo`, `entregado`.
+- **UNIQUE parcial:** patente activa (`lower(patente) WHERE activo = true`).
 
 | Columna | Tipo | Nulo | Default | Notas |
 |---|---|---|---|---|
@@ -327,7 +339,7 @@ Este documento explica **qué hace cada tabla y cómo se usará** en las vistas 
 | `kilometraje` | INTEGER | SÍ | — | |
 | `es_a_combustion` | BOOLEAN | NO | — | |
 | `es_manual` | BOOLEAN | NO | — | |
-| `patente` | VARCHAR(15) | NO | — | Sin UNIQUE en DB: validar en app |
+| `patente` | VARCHAR(15) | NO | — | UNIQUE parcial por `lower(patente)` cuando `activo = true` |
 | `anio_fabricacion` | DATE | SÍ | — | Se guarda como fecha (se usa el año) |
 | `id_modelo` | BIGINT | NO | — | |
 | `es_automovil` | BOOLEAN | NO | — | |
@@ -658,7 +670,7 @@ WHERE s.id_empresa = ? AND s.id_estado = ?
 3. **Auditoría:** cada operación de escritura debe insertar en `evento_historial` dentro de la misma transacción (usuario de la sesión, acción del catálogo, entidad, id, detalle).
 4. **Snapshots:** `servicios_orden.nombre_servicio`/`valor_servicio` y `suscripcion.monto_pactado` guardan el valor del momento; no leerlos del catálogo al mostrar historial.
 5. **Suscripción:** cada pago crea/cierra períodos en `suscripcion`, registra en `pago_suscripcion` y actualiza `empresa.estado_empresa`, `fecha_ultimo_pago`, `hora_ultimo_pago`.
-6. **Validaciones en app** (la DB no las impone): patente única, RUT válido/único por empresa (la DB sí tiene UNIQUE), teléfono numérico, año de fabricación no futuro, porcentaje 0–100, estado/prioridad dentro de los valores permitidos.
+6. **Validaciones en app** (la DB ya impone parte): patente activa única (índice parcial en DB, además de la validación en app), RUT único por empresa (UNIQUE en DB), teléfono numérico, año de fabricación no futuro, porcentaje 0–100, estado/prioridad dentro de los valores permitidos.
 7. **Transacciones:** registrar empresa+usuario, cliente+vehículo, orden+líneas+repuestos, pago+historial, pago suscripción+empresa+historial.
 8. **Código de pago:** `pago.codigo_pago` se genera en la app (no es identity).
 9. **`estado_orden`:** no usar (legacy). El estado de la orden está en `orden_trabajo.estado`.
@@ -713,10 +725,19 @@ INSERT INTO categoria_gasto (nombre, descripcion) VALUES
  ('otros','Otros gastos');
 
 -- Vehículos (sin esto no se puede crear un vehículo)
-INSERT INTO marca (nombre_marca, descripcion) VALUES
- ('Toyota',''),('Nissan',''),('Chevrolet',''),('Hyundai',''),('Kia','');
-INSERT INTO modelo (nombre_modelo, descripcion) VALUES
- ('Corolla',''),('Yaris',''),('Versa',''),('Sail',''),('Accent',''),('Rio','');
+-- Los catálogos reales (32 marcas / 103 modelos) están en
+-- BaseDeDatos/migraciones/20261211_vehiculos_tipo_marca_modelo_estado.sql.
+INSERT INTO marca (nombre_marca, descripcion, id_tipo_marca) VALUES
+ ('Toyota','', (SELECT id_tipo_marca FROM tipo_marca WHERE codigo = 'AUTOMOVIL')),
+ ('Nissan','', (SELECT id_tipo_marca FROM tipo_marca WHERE codigo = 'AUTOMOVIL')),
+ ('Yamaha','', (SELECT id_tipo_marca FROM tipo_marca WHERE codigo = 'MOTO')),
+ ('Honda','',  (SELECT id_tipo_marca FROM tipo_marca WHERE codigo = 'AMBOS'));
+INSERT INTO modelo (nombre_modelo, descripcion, id_marca, es_automovil) VALUES
+ ('Corolla','', (SELECT id_marca FROM marca WHERE nombre_marca = 'Toyota'), true),
+ ('Versa','',   (SELECT id_marca FROM marca WHERE nombre_marca = 'Nissan'), true),
+ ('MT-03','',   (SELECT id_marca FROM marca WHERE nombre_marca = 'Yamaha'), false),
+ ('Civic','',   (SELECT id_marca FROM marca WHERE nombre_marca = 'Honda'), true),
+ ('CB190R','',  (SELECT id_marca FROM marca WHERE nombre_marca = 'Honda'), false);
 
 -- Suscripción
 INSERT INTO estado_suscripcion (nombre_estado, descripcion) VALUES
@@ -745,7 +766,10 @@ VALUES (1, 'Cambio de aceite', 'preventivo', 60, 15000.00, true);
 | `usuario` | 8 (todos con rol `operador`) |
 | `cliente` | 2 |
 | `estado_empresa` | 3 |
-| Catálogos (`marca`, `modelo`, `estado`, `motivo`, `metodo_de_pago`, `accion`, `turno`, `categoria_gasto`, `servicio`, `plan_suscripcion`, `estado_suscripcion`) | 0 |
+| `tipo_marca` | 3 (`AUTOMOVIL`, `MOTO`, `AMBOS`) |
+| `marca` | 32 |
+| `modelo` | 103 |
+| Otros catálogos (`estado`, `motivo`, `metodo_de_pago`, `accion`, `turno`, `categoria_gasto`, `servicio`, `plan_suscripcion`, `estado_suscripcion`) | 0 |
 | Resto (vehículo, agenda, órdenes, personal, finanzas, historial) | 0 |
 
 > Para el panel de administración: promover un usuario a `admin` (`UPDATE usuario SET rol='admin' WHERE id_usuario = ?`) y hacer que el registro cree al primer usuario con `rol='admin'`.
@@ -760,7 +784,7 @@ VALUES (1, 'Cambio de aceite', 'preventivo', 60, 15000.00, true);
 - [ ] Insertar `evento_historial` en la misma transacción de cada escritura.
 - [ ] `getGeneratedKeys()` para recuperar los `BIGINT IDENTITY` generados.
 - [ ] Manejar `SQLException` → `RuntimeException` con mensaje de negocio.
-- [ ] Validar en la capa Java lo que la DB no impone (patente, estado, prioridad, porcentaje).
+- [ ] Validar en Java lo que la DB no impone por sí sola (normalización de patente, estado/prioridad dentro del dominio, porcentaje 0–100); la patente activa ya tiene índice único parcial en la DB.
 - [ ] No borrar físicamente registros con historial: usar `activo` o estados.
 - [ ] No usar `estado_orden` (legacy).
 - [ ] Sembrar los catálogos antes de probar las vistas.

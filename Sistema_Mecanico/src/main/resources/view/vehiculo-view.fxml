@@ -58,8 +58,6 @@
 
                                     <Label text="Kilometraje" style="-fx-font-size: 12px; -fx-text-fill: #4a5768;" GridPane.columnIndex="0" GridPane.rowIndex="2" />
                                     <TextField fx:id="tfKilometraje" promptText="Ej. 45000" maxWidth="1.7976931348623157E308" style="-fx-background-radius: 7; -fx-border-radius: 7;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                                    <Label text="Color" style="-fx-font-size: 12px; -fx-text-fill: #4a5768;" GridPane.columnIndex="2" GridPane.rowIndex="2" />
-                                    <TextField fx:id="tfColor" promptText="Ej. Blanco" maxWidth="1.7976931348623157E308" style="-fx-background-radius: 7; -fx-border-radius: 7;" GridPane.columnIndex="3" GridPane.rowIndex="2" />
                                  </children>
                               </GridPane>
                               <HBox spacing="24.0">
@@ -239,7 +237,6 @@
                               <TableColumn fx:id="colMarca" prefWidth="60.0" text="Marca" />
                               <TableColumn fx:id="colModelo" prefWidth="60.0" text="Modelo" />
                               <TableColumn fx:id="colAnio" prefWidth="45.0" text="Año" />
-                              <TableColumn fx:id="colColor" prefWidth="55.0" text="Color" />
                               <TableColumn fx:id="colPropietario" prefWidth="100.0" text="Propietario" />
                               <TableColumn fx:id="colKilometraje" prefWidth="70.0" text="Kilometraje" />
                               <TableColumn fx:id="colEstado" prefWidth="100.0" text="Estado en Taller" />

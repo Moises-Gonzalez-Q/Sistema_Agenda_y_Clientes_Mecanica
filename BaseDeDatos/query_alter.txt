@@ -1,3 +1,8 @@
+-- NOTA (2026-12-12): este DDL corresponde al esquema previo a la migración de
+-- catálogos de vehículos. La fuente ejecutable actual es:
+-- BaseDeDatos/migraciones/20261211_vehiculos_tipo_marca_modelo_estado.sql
+-- y la estructura física vigente está en DB_FISICA_MIGRADA.md.
+--
 --===================
 -- AUTO INCREMENTALES
 --===================
