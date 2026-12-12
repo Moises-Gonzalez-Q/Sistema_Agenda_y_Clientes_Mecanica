@@ -1,0 +1,730 @@
+/* ==========================================================================
+   finanzas-view.css
+   Hoja de estilos de la vista "Finanzas y Facturación".
+   Se enlaza desde view/finanzas-view.fxml.
+
+   Paleta base:
+     azul principal .... #4a9fe0
+     fondo general ..... #f3f6fa
+     tarjetas .......... #ffffff
+     bordes ............ #e3e9f1
+     texto principal ... #1f2a37
+     texto secundario .. #637286
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Base de la vista
+   -------------------------------------------------------------------------- */
+
+.finance-root {
+    -fx-background-color: #f3f6fa;
+    -fx-font-family: "System";
+    -fx-font-size: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Cabecera
+   -------------------------------------------------------------------------- */
+
+.finance-header-wrap {
+    -fx-background-color: #ffffff;
+}
+
+.finance-header {
+    -fx-background-color: #ffffff;
+}
+
+.finance-title {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a37;
+}
+
+.finance-subtitle {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #7c8a9c;
+}
+
+.finance-header-separator {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.finance-header-separator .line {
+    -fx-border-color: #e6ebf2 transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* Botones y selector de periodo de la cabecera */
+
+.finance-primary-button {
+    -fx-background-color: #4a9fe0;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 13;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.finance-primary-button:hover {
+    -fx-background-color: #3f92d2;
+}
+
+.finance-primary-button:pressed {
+    -fx-background-color: #3484c2;
+}
+
+.finance-primary-button:focused {
+    -fx-background-color: #3f92d2;
+}
+
+.finance-primary-button:disabled {
+    -fx-opacity: 0.55;
+}
+
+.finance-secondary-button {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-color: #d7dee8;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-text-fill: #455468;
+    -fx-font-size: 12px;
+    -fx-padding: 8 13;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.finance-secondary-button:hover {
+    -fx-background-color: #f6f9fc;
+    -fx-border-color: #c8d3e0;
+}
+
+.finance-secondary-button:pressed {
+    -fx-background-color: #eef3f8;
+}
+
+.finance-secondary-button:focused {
+    -fx-border-color: #4a9fe0;
+}
+
+.finance-secondary-button:disabled {
+    -fx-opacity: 0.55;
+}
+
+/* ComboBox del periodo */
+
+.finance-period-combo {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-color: #d7dee8;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.finance-period-combo:hover {
+    -fx-border-color: #c8d3e0;
+}
+
+.finance-period-combo:focused {
+    -fx-border-color: #b9c9db;
+}
+
+.finance-period-combo > .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #3d4c5f;
+    -fx-font-size: 12px;
+    -fx-padding: 8 4 8 10;
+}
+
+.finance-period-combo > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 9 0 6;
+}
+
+.finance-period-combo > .arrow-button > .arrow {
+    -fx-background-color: #7b8798;
+    -fx-padding: 0.2em 0.3em 0.2em 0.3em;
+}
+
+.finance-period-combo > .arrow-button:hover > .arrow {
+    -fx-background-color: #4a9fe0;
+}
+
+/* Desplegable del periodo (se comparte con el resto de combos de la vista) */
+
+.combo-box-popup .list-view {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 6;
+    -fx-border-color: #dfe6ef;
+    -fx-border-radius: 6;
+    -fx-effect: dropshadow(gaussian, rgba(31, 42, 55, 0.16), 14, 0, 0, 5);
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #445468;
+    -fx-font-size: 12px;
+    -fx-padding: 7 10;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #f2f7fc;
+}
+
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: #eaf4fd;
+    -fx-text-fill: #2b6fa8;
+}
+
+/* --------------------------------------------------------------------------
+   Contenedor con scroll y contenido
+   -------------------------------------------------------------------------- */
+
+.finance-scroll {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.finance-scroll > .viewport {
+    -fx-background-color: #f3f6fa;
+}
+
+.finance-scroll > .corner {
+    -fx-background-color: transparent;
+}
+
+.finance-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-padding: 0 1;
+}
+
+.finance-scroll .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+
+.finance-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #cfd8e3;
+    -fx-background-radius: 4;
+}
+
+.finance-scroll .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #b8c5d4;
+}
+
+.finance-scroll .scroll-bar .increment-button,
+.finance-scroll .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.finance-scroll .scroll-bar .increment-arrow,
+.finance-scroll .scroll-bar .decrement-arrow {
+    -fx-padding: 0;
+}
+
+.finance-content {
+    -fx-background-color: transparent;
+}
+
+.finance-section-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a37;
+}
+
+/* --------------------------------------------------------------------------
+   Tarjetas KPI
+   -------------------------------------------------------------------------- */
+
+.finance-kpi-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 9;
+    -fx-border-color: #e3e9f1;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-effect: dropshadow(gaussian, rgba(31, 42, 55, 0.05), 10, 0, 0, 2);
+}
+
+.finance-kpi-title {
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #55657a;
+}
+
+.finance-kpi-value {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a37;
+}
+
+.finance-badge-positive,
+.finance-badge-negative,
+.finance-badge-neutral,
+.finance-badge-warning {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 2 5;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+}
+
+.finance-badge-positive {
+    -fx-background-color: #e6f7ee;
+    -fx-text-fill: #1ca465;
+}
+
+.finance-badge-neutral {
+    -fx-background-color: #e6f7ee;
+    -fx-text-fill: #1ca465;
+}
+
+.finance-badge-negative {
+    -fx-background-color: #fdecec;
+    -fx-text-fill: #d95656;
+}
+
+.finance-badge-warning {
+    -fx-background-color: #fff3e2;
+    -fx-text-fill: #d98a16;
+}
+
+/* Minigráficos decorativos de las tarjetas KPI.
+   La forma se define aquí para no ensuciar el FXML. */
+
+.finance-sparkline-bars-blue,
+.finance-sparkline-line-red,
+.finance-sparkline-bars-green,
+.finance-sparkline-bars-amber {
+    -fx-background-insets: 0;
+    -fx-opacity: 0.95;
+}
+
+.finance-sparkline-bars-blue {
+    -fx-shape: "M0 24 L0 19 L5 19 L5 24 Z M7 24 L7 15 L12 15 L12 24 Z M14 24 L14 17 L19 17 L19 24 Z M21 24 L21 12 L26 12 L26 24 Z M28 24 L28 14 L33 14 L33 24 Z M35 24 L35 9 L40 9 L40 24 Z M42 24 L42 11 L47 11 L47 24 Z M49 24 L49 7 L54 7 L54 24 Z M56 24 L56 10 L61 10 L61 24 Z M63 24 L63 5 L68 5 L68 24 Z M70 24 L70 3 L75 3 L75 24 Z";
+    -fx-background-color: linear-gradient(to top, rgba(74, 159, 224, 0.60), rgba(74, 159, 224, 0.18));
+}
+
+.finance-sparkline-line-red {
+    -fx-shape: "M0 6 C8 9, 14 7, 20 12 C27 17, 33 13, 40 15 C48 18, 54 14, 61 19 C68 23, 74 20, 80 22 L80 24 L0 24 Z";
+    -fx-background-color: linear-gradient(to top, rgba(226, 93, 93, 0.55), rgba(226, 93, 93, 0.12));
+}
+
+.finance-sparkline-bars-green {
+    -fx-shape: "M0 24 L0 17 L5 17 L5 24 Z M7 24 L7 14 L12 14 L12 24 Z M14 24 L14 16 L19 16 L19 24 Z M21 24 L21 11 L26 11 L26 24 Z M28 24 L28 13 L33 13 L33 24 Z M35 24 L35 8 L40 8 L40 24 Z M42 24 L42 10 L47 10 L47 24 Z M49 24 L49 7 L54 7 L54 24 Z M56 24 L56 9 L61 9 L61 24 Z M63 24 L63 4 L68 4 L68 24 Z M70 24 L70 6 L75 6 L75 24 Z";
+    -fx-background-color: linear-gradient(to top, rgba(86, 193, 123, 0.58), rgba(86, 193, 123, 0.15));
+}
+
+.finance-sparkline-bars-amber {
+    -fx-shape: "M0 24 L0 15 L5 15 L5 24 Z M7 24 L7 17 L12 17 L12 24 Z M14 24 L14 13 L19 13 L19 24 Z M21 24 L21 18 L26 18 L26 24 Z M28 24 L28 11 L33 11 L33 24 Z M35 24 L35 16 L40 16 L40 24 Z M42 24 L42 9 L47 9 L47 24 Z M49 24 L49 14 L54 14 L54 24 Z M56 24 L56 8 L61 8 L61 24 Z M63 24 L63 12 L68 12 L68 24 Z M70 24 L70 6 L75 6 L75 24 Z";
+    -fx-background-color: linear-gradient(to top, rgba(242, 201, 76, 0.65), rgba(242, 201, 76, 0.16));
+}
+
+/* --------------------------------------------------------------------------
+   Tarjetas de contenido
+   -------------------------------------------------------------------------- */
+
+.finance-card,
+.finance-actions-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 9;
+    -fx-border-color: #e3e9f1;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-effect: dropshadow(gaussian, rgba(31, 42, 55, 0.045), 10, 0, 0, 2);
+}
+
+.finance-card-title {
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #26374a;
+}
+
+/* --------------------------------------------------------------------------
+   Gráfico de área: Ingresos vs Gastos
+   -------------------------------------------------------------------------- */
+
+.finance-line-chart {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.finance-line-chart .chart-content {
+    -fx-padding: 4 2 0 0;
+}
+
+.finance-line-chart .chart-plot-background {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+.finance-line-chart .chart-vertical-grid-lines {
+    -fx-stroke: transparent;
+}
+
+.finance-line-chart .chart-horizontal-grid-lines {
+    -fx-stroke: #eef2f7;
+    -fx-stroke-dash-array: 3 4;
+}
+
+.finance-line-chart .chart-alternative-row-fill,
+.finance-line-chart .chart-alternative-column-fill {
+    -fx-fill: transparent;
+    -fx-stroke: transparent;
+}
+
+.finance-line-chart .chart-vertical-zero-line {
+    -fx-stroke: transparent;
+}
+
+.finance-line-chart .axis {
+    -fx-tick-label-fill: #8b98a9;
+    -fx-tick-label-font-size: 10px;
+    -fx-border-color: transparent;
+    -fx-tick-length: 0;
+    -fx-minor-tick-length: 0;
+}
+
+.finance-line-chart .axis-tick-mark,
+.finance-line-chart .axis-minor-tick-mark {
+    -fx-stroke: transparent;
+}
+
+.finance-line-chart .chart-series-area-fill {
+    -fx-opacity: 1;
+}
+
+.finance-line-chart .default-color0.chart-series-area-fill {
+    -fx-fill: rgba(74, 159, 224, 0.16);
+}
+
+.finance-line-chart .default-color1.chart-series-area-fill {
+    -fx-fill: rgba(240, 163, 107, 0.16);
+}
+
+.finance-line-chart .default-color0.chart-series-area-line {
+    -fx-stroke: #4a9fe0;
+    -fx-stroke-width: 2.2px;
+}
+
+.finance-line-chart .default-color1.chart-series-area-line {
+    -fx-stroke: #f0a36b;
+    -fx-stroke-width: 2.2px;
+}
+
+/* --------------------------------------------------------------------------
+   Gráfico circular: Ingresos por categoría
+   -------------------------------------------------------------------------- */
+
+.finance-pie-chart {
+    -fx-background-color: transparent;
+    -fx-padding: 4 46 4 0;
+}
+
+.finance-pie-chart .chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.finance-pie-chart .chart-pie {
+    -fx-background-color: -fx-pie-color;
+    -fx-background-insets: 0;
+    -fx-border-color: #ffffff;
+    -fx-border-width: 1;
+}
+
+.finance-pie-chart .default-color0.chart-pie {
+    -fx-pie-color: #4a9fe0;
+}
+
+.finance-pie-chart .default-color1.chart-pie {
+    -fx-pie-color: #f0a35e;
+}
+
+.finance-pie-chart .default-color2.chart-pie {
+    -fx-pie-color: #56c17b;
+}
+
+.finance-pie-chart .default-color3.chart-pie {
+    -fx-pie-color: #e15c5c;
+}
+
+.finance-pie-chart .default-color4.chart-pie {
+    -fx-pie-color: #f2c94c;
+}
+
+.finance-pie-chart .chart-legend {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.finance-pie-chart .chart-legend-item {
+    -fx-text-fill: #55657a;
+    -fx-font-size: 11.5px;
+}
+
+.finance-pie-chart .chart-legend-item-symbol {
+    -fx-background-radius: 3;
+}
+
+.finance-pie-chart .chart-pie-label {
+    -fx-fill: #5b6b80;
+}
+
+.finance-pie-chart .chart-pie-label-line {
+    -fx-stroke: transparent;
+}
+
+.finance-pie-arrow {
+    -fx-background-color: #4b5563;
+    -fx-background-insets: 0;
+    -fx-background-radius: 50;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-padding: 0;
+    -fx-alignment: center;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.finance-pie-arrow:hover {
+    -fx-background-color: #3b4452;
+}
+
+.finance-pie-arrow:pressed {
+    -fx-background-color: #2f3742;
+}
+
+/* --------------------------------------------------------------------------
+   Tabla de últimas transacciones
+   -------------------------------------------------------------------------- */
+
+.finance-table {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-fixed-cell-size: 30px;
+    -fx-table-cell-border-color: transparent;
+}
+
+.finance-table .column-header-background {
+    -fx-background-color: #f6f8fb;
+    -fx-background-radius: 6 6 0 0;
+    -fx-border-color: #e8edf4 transparent #e8edf4 transparent;
+    -fx-border-width: 1 0 1 0;
+}
+
+.finance-table .column-header,
+.finance-table .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent #e8edf4 transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-size: 31px;
+    -fx-padding: 0 5;
+}
+
+.finance-table .column-header .label {
+    -fx-alignment: center-left;
+    -fx-text-fill: #5a6b7f;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 0;
+}
+
+.finance-table .table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #eef2f7 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-table-cell-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.finance-table .table-row-cell:odd {
+    -fx-background-color: #ffffff;
+}
+
+.finance-table .table-row-cell:hover {
+    -fx-background-color: #f7faff;
+}
+
+.finance-table .table-row-cell:selected {
+    -fx-background-color: #eaf4fd;
+}
+
+.finance-table .table-row-cell:selected .table-cell {
+    -fx-text-fill: #2b6fa8;
+}
+
+.finance-table .table-row-cell:empty {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.finance-table .table-row-cell:empty .table-cell {
+    -fx-border-color: transparent;
+}
+
+.finance-table .table-cell {
+    -fx-alignment: center-left;
+    -fx-text-fill: #465568;
+    -fx-font-size: 11.5px;
+    -fx-padding: 0 5;
+    -fx-border-color: transparent;
+}
+
+.finance-table .table-cell:selected {
+    -fx-text-fill: #2b6fa8;
+}
+
+.finance-table .placeholder .label,
+.finance-table-placeholder {
+    -fx-text-fill: #97a4b4;
+    -fx-font-size: 12px;
+}
+
+.finance-table .corner {
+    -fx-background-color: transparent;
+}
+
+.finance-table .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-padding: 0 1;
+}
+
+.finance-table .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+
+.finance-table .scroll-bar:vertical .thumb {
+    -fx-background-color: #d3dce6;
+    -fx-background-radius: 4;
+}
+
+.finance-table .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #bdc9d7;
+}
+
+.finance-table .scroll-bar .increment-button,
+.finance-table .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.finance-table .scroll-bar .increment-arrow,
+.finance-table .scroll-bar .decrement-arrow {
+    -fx-padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Tarjeta de acciones y filtros
+   -------------------------------------------------------------------------- */
+
+.finance-text-field {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-color: #d7dee8;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-text-fill: #344052;
+    -fx-prompt-text-fill: #9aa6b5;
+    -fx-font-size: 12px;
+    -fx-padding: 8 10;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.finance-text-field:hover {
+    -fx-border-color: #c8d3e0;
+}
+
+.finance-text-field:focused {
+    -fx-border-color: #4a9fe0;
+}
+
+.finance-date-picker {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-color: #d7dee8;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-padding: 0;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.finance-date-picker:hover {
+    -fx-border-color: #c8d3e0;
+}
+
+.finance-date-picker:focused {
+    -fx-border-color: #4a9fe0;
+}
+
+.finance-date-picker .text-field {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-text-fill: #344052;
+    -fx-prompt-text-fill: #9aa6b5;
+    -fx-font-size: 12px;
+    -fx-padding: 8 4 8 10;
+}
+
+.finance-date-picker .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 9 0 4;
+}
+
+.finance-date-picker .arrow-button .arrow {
+    -fx-background-color: #7b8798;
+}
+
+/* Desplegable del calendario */
+
+.date-picker-popup {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 6;
+    -fx-border-color: #dfe6ef;
+    -fx-border-radius: 6;
+    -fx-effect: dropshadow(gaussian, rgba(31, 42, 55, 0.16), 14, 0, 0, 5);
+}
+
+.date-picker-popup .month-year-pane {
+    -fx-background-color: #f6f8fb;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: #eaf4fd;
+}
+
+.date-picker-popup .selected {
+    -fx-background-color: #4a9fe0;
+    -fx-text-fill: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Ajustes finos de foco y selección
+   -------------------------------------------------------------------------- */
+
+.finance-root .button:focused,
+.finance-root .combo-box:focused,
+.finance-root .text-field:focused,
+.finance-root .date-picker:focused,
+.finance-root .table-view:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}

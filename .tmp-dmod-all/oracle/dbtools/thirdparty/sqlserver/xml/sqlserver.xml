@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="windows-1252" ?>
+<navigator RESOURCE_FILE="oracle.dbtools.thirdparty.sqlserver.DMSQLServerNavigatorResource"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="navigator.xsd">
+ <connection id="Microsoft SQL Server" 
+     supportsOtherSchemas="true" 
+     showAllSchemas="true" 
+     supportsCatalog="true"
+     connectionTabName="SQLServer" 
+     connectionPanelClass="oracle.dbtools.thirdparty.sqlserver.DMSQLServerConnectionPanel">
+ </connection>
+</navigator>

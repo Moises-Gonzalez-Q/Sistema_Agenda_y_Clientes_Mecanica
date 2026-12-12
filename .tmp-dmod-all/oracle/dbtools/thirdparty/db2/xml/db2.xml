@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="windows-1252" ?>
+<navigator RESOURCE_FILE="oracle.dbtools.thirdparty.db2.DMDB2NavigatorArb"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="navigator.xsd">
+    <connection id="DB2" 
+        supportsOtherSchemas="true"
+        showAllSchemas="true" 
+        supportsCatalog="false" 
+        connectionTabName="DB2" 
+        connectionPanelClass="oracle.dbtools.thirdparty.db2.DMDB2ConnectionPanel">
+    </connection>
+</navigator>

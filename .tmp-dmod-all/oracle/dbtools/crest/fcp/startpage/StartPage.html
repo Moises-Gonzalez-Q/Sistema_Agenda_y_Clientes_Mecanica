@@ -1,0 +1,249 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+<meta name="description" content=""/>
+<meta name="author" content=""/>
+<!--
+    <link rel="icon" href="../../../../favicon.ico">
+    -->
+
+<title>Data Modeler Start (Welcome) Page</title>
+
+<!-- Bootstrap core CSS -->
+<link rel="stylesheet" href="css/bootstrap.min.css" />
+<!-- For DEBUG:
+<link rel="stylesheet" href="css/bootstrap.css" />
+-->  
+
+<!-- Custom styles for this template -->
+<link href="product.css" rel="stylesheet"/>
+</head>
+
+<body>
+
+
+  <!-- Banner & Version -->
+  <div class="card w-100 sql-dev-banner" role="banner">
+    <img class="card-img" src="img/datamodeler-banner-2x.png" alt="Data Modeler banner"/>
+    <div class="card-img-overlay">
+      <span class="float-right card-text" id="versionString"></span>
+<!--    
+      <br /><span class="float-right card-text" id="showOnStartup"></span> 
+-->    
+    </div>
+  </div>
+
+
+  <!-- Cards -->
+  <div class="container-fluid">
+
+    <!-- Optional new version alert. SQLdev can set the #newVersion text and add the "show" class to #newVersionAlert to turn it on -->
+    <!-- TODO add close X to allow user to close - remember as preference? -->
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="collapse" id="newVersionAlert">
+          <div class="card h-100" role="alert">
+            <div class="card-body">
+              <a class="btn btn-info btn-block"
+                href="http://www.oracle.com/technetwork/developer-tools/datamodeler/downloads/index.html" id="newVersionAlertLabel"><span class="badge badge-light ml-3" id="newVersion"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info cards -->
+    <!--
+      TODO: Look at tightening up t,b margins on card-header
+            increase top margin on list group in tab (.5rem?)
+            Double check brand usage on social media icons. 32px looks pretty big - maybe ditch footer & place in body  
+    -->
+    <div class="row">
+      <div class="col-sm-6 card-container">
+
+        <div class="card h-100" id="designs">
+          <div class="card-header">
+            <h5>Designs</h5>
+          </div>
+          <div class="card-body">
+            <ul class="nav nav-tabs" id="designs-tabs-nav" role="tablist">
+              <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#recent" id="recentTab" role="tab">Recent</a></li>
+              <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#designDir" id="designsDirTab" role="tab">Default Designs Directory</a></li>
+            </ul>
+
+            <!-- Tab panes -->
+            <div class="tab-content" id="designs-tabs">
+              <div class="tab-pane container" id="recent" role="tabpanel">
+                <div id="recentList" class="list-group list-group-action-item">
+                </div>
+              </div>
+              <div class="tab-pane container" id="designDir" role="tabpanel">
+                <input type="text" class="designs-dir-field" id="designsDirField" readonly="readonly"></input>
+                <a class="btn btn-primary m-2 no-vertical-aligh" id="selectDir" href="#" role="button">Select Directory</a>
+                <div id="designList" class="list-group list-group-action-item">
+                </div>
+              </div>
+          	</div>
+           </div>
+      	</div>
+      </div>
+      
+      <div class="col-sm-6 card-container">
+
+        <div class="card h-100">
+          <div class="card-header">
+            <h5>Getting Started</h5>
+          </div>
+          <div class="card-body">
+
+            <ul class="nav nav-tabs" role="tablist">
+              <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#getdb" role="tab">Get a Database</a></li>
+              <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#information" role="tab">Information</a></li>
+              <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#tutorials" role="tab">Tutorials</a></li>
+              <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#demos" role="tab">Demos</a></li>
+              <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#oracleu" role="tab">Training</a></li>
+            </ul>
+
+            <!-- Tab panes -->
+            <div class="tab-content">
+              <div class="tab-pane active container" id="getdb" role="tabpanel">
+                <div class="list-group list-group-action-item">
+                  <a href="http://www.oracle.com/technetwork/database/enterprise-edition/databaseappdev-vm-161299.html">Oracle VirtualBox Appliance</a>
+                  <a href="https://github.com/oracle/docker-images">Docker Images</a>
+                  <a href="http://www.oracle.com/technetwork/database/database-technologies/express-edition/overview/index.html">Oracle Database XE</a>
+                </div>
+              </div>
+              <div class="tab-pane container" id="information" role="tabpanel">
+                <div class="list-group list-group-action-item">
+                  <a href="https://www.youtube.com/watch?v=jlcFAASXG7Y&amp;list=PL_qNe_aTKkIWR3lVB_06z4BF4QzG_mxxf&amp;index=3">Overview Video</a>
+                  <a href="https://www.oracle.com/tools/datamodeler/datamodeler-relnotes-24.3.1.html">Release Notes</a>
+                  <a href="https://docs.oracle.com/en/database/oracle/sql-developer-data-modeler/">Documentation</a> 
+                  <a href="http://www.oracle.com/technetwork/developer-tools/datamodeler/index.html">Data Modeler on OTN</a>
+                </div>
+              </div>
+              <div class="tab-pane container" id="tutorials" role="tabpanel">
+                <div class="list-group list-group-action-item">
+                  <a href="https://apex.oracle.com/pls/apex/f?p=44785:24:0::NO:24:P24_CONTENT_ID,P24_PREV_PAGE:5228,2">Adding a Table to An Existing Database</a>
+                  <a href="https://apex.oracle.com/pls/apex/f?p=44785:24:107552873950213::NO:24:P24_CONTENT_ID,P24_PREV_PAGE:8160,2">Re-engineering Your Database</a>
+                  <a href="https://apex.oracle.com/pls/apex/f?p=44785:24:0::NO:24:P24_CONTENT_ID,P24_PREV_PAGE:5696,2">Design Rules and Transformation Scripts</a>
+                  <a href="https://apexapps.oracle.com/pls/apex/f?p=44785:OLL_SEARCH:1273123128071:::2:P2_SEARCH_TEXT:modeler">All Online Tutorials</a>
+                </div>
+              </div>
+              <div class="tab-pane container" id="demos" role="tabpanel">
+                <div class="list-group list-group-action-item">
+                  <a href="https://apex.oracle.com/pls/apex/f?p=44785:24:107552873950213:::24:P24_CONTENT_ID,P24_PROD_SECTION_GRP_ID,P24_PREV_PAGE:5945,,24">Design Rules and Transformations</a>
+                  <a href="https://apex.oracle.com/pls/apex/f?p=44785:24:107552873950213::NO:24:P24_CONTENT_ID,P24_PREV_PAGE:5952,2">Collaborative Development</a>
+                  <a href="https://apex.oracle.com/pls/apex/f?p=44785:24:107552873950213::NO:24:P24_CONTENT_ID,P24_PREV_PAGE:5966,2">Data Modeler Self Study Series</a>
+                </div>
+              </div>
+              <div class="tab-pane container" id="oracleu" role="tabpanel">
+                <div class="list-group list-group-action-item">
+                  <a href="http://education.oracle.com/pls/web_prod-plq-dad/db_pages.getpage?page_id=609&amp;p_org_id=1001&amp;lang=US&amp;get_params=dc:D56497GC20,p_preview:N">Oracle Data Modeling</a>
+                  <a href="http://education.oracle.com/pls/web_prod-plq-dad/db_pages.getlppage?page_id=212&amp;path=DB12">New to SQL Learning Path</a>
+                  <a href="http://education.oracle.com/pls/web_prod-plq-dad/db_pages.getlppage?page_id=212&amp;path=DBPS">Application Development Learning Path</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-sm-6 card-container">
+
+        <div class="card h-100">
+          <div class="card-header">
+            <h5>Resources</h5>
+          </div>
+          <div class="card-body">
+
+
+            <ul class="nav nav-tabs" role="tablist">
+              <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#community" role="tab">Community</a></li>
+              <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#extensions" role="tab">Extensions</a></li>
+            </ul>
+
+            <!-- Tab panes -->
+            <div class="tab-content" id="resource-tabs">
+              <div class="tab-pane active container" id="community" role="tabpanel">
+                <div class="list-group list-group-action-item">
+                  <a href="https://apex.oracle.com/pls/apex/f?p=43135:1:108244520017938:::::">SQL Developer Exchange</a> 
+                  <a href="https://community.oracle.com/community/database/developer-tools/sql_developer_data_modeler">Data Modeler Forum</a> 
+                  <a href="http://www.oracle.com/technetwork/developer-tools/sql-developer/community-089178.html">Team Blogs and Magazine Articles</a> 
+                </div>
+              </div>
+              <div class="tab-pane container" id="extensions" role="tabpanel">
+                <div class="list-group list-group-action-item">
+                  <a href="https://github.com/oracle/oracle-db-examples/tree/master/sqldeveloper/extension">Open Source Examples - Build your own!</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="card-footer">
+          <!--  N.B. Twitter guidelines specify minimum 32px when used in social icon line up 
+                Twitter Brand Guidelines v2.0 pg 6 -->
+              Follow Us!
+              <a class="ml-3" href="https://www.facebook.com/pages/Oracle-SQL-Developer/222195214487186">
+                <img height="18px" src="img/FB-f-Logo__blue_100.png" alt="Facebook" />
+              </a> 
+              <a href="https://twitter.com/OracleSQLDev">
+                <img height="32px" src="img/Twitter_Logo_Blue.png" alt="Twitter" />
+              </a> 
+              <a href="https://www.youtube.com/watch?v=ujPgim9JZmo&list=PL_qNe_aTKkIWR3lVB_06z4BF4QzG_mxxf">
+                <img height="18px" src="img/youtube_social_icon_red.png" alt="You Tube" />
+              </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-sm-6 card-container">
+        <div class="card h-100">
+          <div class="card-header">
+            <h5>Related Tools</h5>
+          </div>
+          
+          <div class="card-body">
+            <ul>
+              <li><h5><a href="http://www.oracle.com/technetwork/developer-tools/sql-developer/overview/index.html"><img height="32px" src="img/SQLDev-32.png" alt="SQL Developer icon" /> SQL Developer</a> - The Oracle Database IDE</h5></li>
+              <li><h5><a href="http://www.oracle.com/technetwork/developer-tools/sqlcl/overview/index.html"><img height="32px" src="img/SQLcl-32.png" alt="SQL cl icon" /> SQLcl</a> - The power of SQL Developer in a CLI</h5></li>
+              <li><h5><a href="https://livesql.oracle.com/apex/livesql/file/index.html"><img height="32px" src="img/live-sql-logo-32.png" alt="Oracle Live SQL icon" /> Oracle Live SQL</a> - Learn and share SQL, for free.</h5></li>
+<!--          <li><h5><a href=""> Web</a> - SQL Developer in the Oracle Cloud</h5></li>  -->
+              <li><h5><a href="http://www.oracle.com/technetwork/developer-tools/rest-data-services/overview/index.html"><img height="32px" src="img/ORDS-32.png" alt="ORDS icon" /> ORDS</a> - REST Enable the Oracle Database</h5></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    </div>
+
+  <!-- Show on startup checkbox -->
+  <div id="showOnStartup"></div>
+
+  <!-- Bootstrap core JavaScript
+    ***** N.B.: These will be replaced with local references for production *****
+    ============================================================================= -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script src="js/jquery.slim.min.js"></script>
+  <script src="js//bootstrap.bundle.min.js"></script>
+  <!-- For DEBUG:
+  <script src="js/jquery.slim.js"></script>
+  <script src="js//bootstrap.bundle.js"></script>
+  -->
+  <!--  initialize tool tips -->
+  <script>
+    $(document).ready(function(){
+      $('[data-toggle="tooltip"]').tooltip(); 
+    });
+  </script>
+
+</body>
+</html>

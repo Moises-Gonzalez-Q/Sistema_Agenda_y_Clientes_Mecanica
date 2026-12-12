@@ -1,0 +1,303 @@
+<context scope="global">
+ <preset name="Default">
+     <map action="DM_MENU_OPEN_CMD_ID">
+       <accel>control O</accel>
+    </map>
+    <map action="DM_MENU_CLOSE_CMD_ID">
+       <accel>control W</accel>
+    </map>
+    <map action="DM_MENU_PAGE_SETUP_CMD_ID">
+       <accel>control G</accel>
+    </map>
+    <map action="DM_MENU_PRINT_CMD_ID">
+       <accel>control P</accel>
+    </map>
+    <map action="DM_MENU_SHOW_BROWSER_CMD_ID">
+       <accel>alt B</accel>
+    </map>
+    <map action="DM_MENU_SHOW_NAVIGATOR_CMD_ID">
+       <accel>alt N</accel>
+    </map>
+    <map action="DM_MENU_SHOW_LOG_CMD_ID">
+       <accel>alt L</accel>
+    </map>
+    <map action="DM_MENU_EXTERNAL_LOG_CMD_ID">
+       <accel>control E</accel>
+    </map>
+    <map action="DM_MENU_ALIGN_LEFT_CMD_ID">
+       <accel>control L</accel>
+    </map>
+    <map action="DM_MENU_ALIGN_TOP_CMD_ID">
+       <accel>control T</accel>
+    </map>
+    <map action="DM_MENU_ENGINEER_TO_RELATIONAL_MODEL_CMD_ID">
+       <accel>control shift F</accel>
+    </map>
+    <map action="DM_MENU_ENGINEER_TO_LOGICAL_MODEL_CMD_ID">
+       <accel>control shift L</accel>
+    </map>
+    <map action="DM_MENU_OPEN_PHYSICAL_MODEL_CMD_ID">
+       <accel>alt shift O</accel>
+    </map>
+    <map action="DM_MENU_CLOSE_PHYSICAL_MODEL_CMD_ID">
+       <accel>alt shift C</accel>
+    </map>
+    <map action="DM_MENU_SAVE_PHYSICAL_MODEL_CMD_ID">
+       <accel>alt shift S</accel>
+    </map>
+    <map action="DM_MENU_DDL_FILE_EDITOR_CMD_ID">
+       <accel>alt shift L</accel>
+    </map>
+    <map action="DM_MENU_DDL_PREVIEW_CMD_ID">
+       <accel>alt shift I</accel>
+    </map>
+    <map action="DM_MENU_ZOOM_IN_CMD_ID">
+       <accel>F8</accel>
+    </map>
+    <map action="DM_MENU_ZOOM_OUT_CMD_ID">
+       <accel>F7</accel>
+    </map>
+    <map action="DM_MENU_FIT_SCREEN_CMD_ID">
+       <accel>F9</accel>
+    </map>
+    <map action="DM_MENU_ACTUAL_SIZE_CMD_ID">
+       <accel>F5</accel>
+    </map>
+    <map action="DM_MENU_SEARCH_CMD_ID">
+       <accel>control F</accel>
+    </map>
+    <map action="DM_MENU_DOMAINS_CMD_ID">
+       <accel>alt shift D</accel>
+    </map>
+    <map action="DM_MENU_TYPES_CMD_ID">
+       <accel>alt shift T</accel>
+    </map>
+    <map action="DM_MENU_RDBMS_CMD_ID">
+       <accel>alt shift B</accel>
+    </map>
+    <map action="DM_MENU_MASK_TEMPLATES_CMD_ID">
+       <accel>alt shift S</accel>
+    </map>
+    <map action="DM_MENU_TV_CMD_ID">
+       <accel>alt shift A</accel>
+    </map>
+    <map action="DM_MENU_VT_CMD_ID">
+       <accel>alt shift V</accel>
+    </map>
+    <map action="DM_MENU_TYPES_TO_DOMAINS_WIZARD_CMD_ID">
+       <accel>alt shift P</accel>
+    </map>
+    <map action="DM_MENU_NS_CMD_ID">
+       <accel>alt shift N</accel>
+    </map>
+    <map action="DM_MENU_GLOSSARY_EDITOR_CMD_ID">
+       <accel>alt shift Y</accel>
+    </map>
+    <map action="DM_MENU_FIXED_NAMES_OBJECTS_EDITOR_CMD_ID">
+       <accel>alt shift O</accel>
+    </map>
+    <map action="DM_MENU_RULES_CMD_ID">
+       <accel>alt shift R</accel>
+    </map>
+    <map action="DM_MENU_CUSTOM_RULES_CMD_ID">
+       <accel>alt shift U</accel>
+    </map>
+    <map action="DM_MENU_LIBRARIES_CMD_ID">
+       <accel>alt shift W</accel>
+    </map>
+    <map action="DM_MENU_TRANSFORMATIONS_CMD_ID">
+       <accel>alt shift F</accel>
+    </map>
+    <map action="DM_MENU_TABLE_DDL_TRANSFORMATIONS_CMD_ID">
+       <accel>alt shift Z</accel>
+    </map>
+    <map action="DM_MENU_CHANGE_REQ_ADMIN_CMD_ID">
+       <accel>alt shift Q</accel>
+    </map>
+    <map action="DM_MENU_COMPARE_CMD_ID">
+       <accel>alt shift M</accel>
+    </map>
+    <map action="DM_MENU_OPTIONS_CMD_ID">
+       <accel>alt shift G</accel>
+    </map>
+    <map action="DM_MENU_EXPORT_DDL_CMD_ID">
+       <accel>control shift E</accel>
+    </map>
+    <map action="DM_MENU_IMPORT_DDL_CMD_ID">
+       <accel>control shift D</accel>
+    </map>
+    <map action="DM_MENU_EXPORT_TO_REPORTS_CMD_ID">
+       <accel>control shift R</accel>
+    </map>
+    <map action="DM_MENU_IMPORT_CUBE_VIEW_CMD_ID">
+       <accel>control shift C</accel>
+    </map>
+    <map action="DM_MENU_IMPORT_VAR_CMD_ID">
+       <accel>control shift V</accel>
+    </map>
+        <map action="DM_MENU_IMPORT_XMLA_CMD_ID">
+       <accel>control shift A</accel>
+    </map>
+    <map action="DM_MENU_IMPORT_ERWIN_ID">
+       <accel>control shift R</accel>
+    </map>
+    <map action="DM_MENU_IMPORT_MD_CMD_ID">
+       <accel>control shift B</accel>
+    </map>
+    <map action="DM_MENU_IMPORT_DM_ID">
+       <accel>control shift W</accel>
+    </map>
+    <map action="DM_MENU_IMPORT_DOMAINS_ID">
+       <accel>control shift M</accel>
+    </map>
+    <map action="DM_MENU_SAVE_CMD_ID">
+        <accel>control S</accel>
+    </map>
+    <map action="DM_MENU_SAVE_AS_CMD_ID">
+        <accel>control alt shift S</accel>
+    </map>
+ </preset>
+ <preset name="Default MacOS X">
+     <map action="DM_MENU_OPEN_CMD_ID">
+       <accel>control O</accel>
+    </map>
+    <map action="DM_MENU_CLOSE_CMD_ID">
+       <accel>control W</accel>
+    </map>
+    <map action="DM_MENU_PAGE_SETUP_CMD_ID">
+       <accel>control G</accel>
+    </map>
+    <map action="DM_MENU_PRINT_CMD_ID">
+       <accel>control P</accel>
+    </map>
+    <map action="DM_MENU_SHOW_BROWSER_CMD_ID">
+       <accel>alt B</accel>
+    </map>
+    <map action="DM_MENU_SHOW_NAVIGATOR_CMD_ID">
+       <accel>alt N</accel>
+    </map>
+    <map action="DM_MENU_SHOW_LOG_CMD_ID">
+       <accel>alt L</accel>
+    </map>
+    <map action="DM_MENU_EXTERNAL_LOG_CMD_ID">
+       <accel>control E</accel>
+    </map>
+    <map action="DM_MENU_ALIGN_LEFT_CMD_ID">
+       <accel>control L</accel>
+    </map>
+    <map action="DM_MENU_ALIGN_TOP_CMD_ID">
+       <accel>control T</accel>
+    </map>
+    <map action="DM_MENU_ENGINEER_TO_RELATIONAL_MODEL_CMD_ID">
+       <accel>control shift F</accel>
+    </map>
+    <map action="DM_MENU_ENGINEER_TO_LOGICAL_MODEL_CMD_ID">
+       <accel>control shift L</accel>
+    </map>
+    <map action="DM_MENU_OPEN_PHYSICAL_MODEL_CMD_ID">
+       <accel>alt shift O</accel>
+    </map>
+    <map action="DM_MENU_CLOSE_PHYSICAL_MODEL_CMD_ID">
+       <accel>alt shift C</accel>
+    </map>
+    <map action="DM_MENU_SAVE_PHYSICAL_MODEL_CMD_ID">
+       <accel>alt shift S</accel>
+    </map>
+    <map action="DM_MENU_DDL_FILE_EDITOR_CMD_ID">
+       <accel>alt shift L</accel>
+    </map>
+    <map action="DM_MENU_DDL_PREVIEW_CMD_ID">
+       <accel>alt shift I</accel>
+    </map>
+    <map action="DM_MENU_ZOOM_IN_CMD_ID">
+       <accel>F8</accel>
+    </map>
+    <map action="DM_MENU_ZOOM_OUT_CMD_ID">
+       <accel>F7</accel>
+    </map>
+    <map action="DM_MENU_FIT_SCREEN_CMD_ID">
+       <accel>F9</accel>
+    </map>
+    <map action="DM_MENU_ACTUAL_SIZE_CMD_ID">
+       <accel>F5</accel>
+    </map>
+    <map action="DM_MENU_SEARCH_CMD_ID">
+       <accel>control F</accel>
+    </map>
+    <map action="DM_MENU_DOMAINS_CMD_ID">
+       <accel>alt shift D</accel>
+    </map>
+    <map action="DM_MENU_TYPES_CMD_ID">
+       <accel>alt shift T</accel>
+    </map>
+    <map action="DM_MENU_RDBMS_CMD_ID">
+       <accel>alt shift B</accel>
+    </map>
+    <map action="DM_MENU_MASK_TEMPLATES_CMD_ID">
+       <accel>alt shift S</accel>
+    </map>
+    <map action="DM_MENU_TV_CMD_ID">
+       <accel>alt shift A</accel>
+    </map>
+    <map action="DM_MENU_VT_CMD_ID">
+       <accel>alt shift V</accel>
+    </map>
+    <map action="DM_MENU_TYPES_TO_DOMAINS_WIZARD_CMD_ID">
+       <accel>alt shift P</accel>
+    </map>
+    <map action="DM_MENU_NS_CMD_ID">
+       <accel>alt shift N</accel>
+    </map>
+    <map action="DM_MENU_GLOSSARY_EDITOR_CMD_ID">
+       <accel>alt shift Y</accel>
+    </map>
+    <map action="DM_MENU_FIXED_NAMES_OBJECTS_EDITOR_CMD_ID">
+       <accel>alt shift O</accel>
+    </map>
+    <map action="DM_MENU_RULES_CMD_ID">
+       <accel>alt shift R</accel>
+    </map>
+    <map action="DM_MENU_COMPARE_CMD_ID">
+       <accel>alt shift M</accel>
+    </map>
+    <map action="DM_MENU_OPTIONS_CMD_ID">
+       <accel>alt shift G</accel>
+    </map>
+    <map action="DM_MENU_EXPORT_DDL_CMD_ID">
+       <accel>control shift E</accel>
+    </map>
+    <map action="DM_MENU_IMPORT_DDL_CMD_ID">
+       <accel>control shift D</accel>
+    </map>
+    <map action="DM_MENU_EXPORT_TO_REPORTS_CMD_ID">
+       <accel>control shift R</accel>
+    </map>
+    <map action="DM_MENU_IMPORT_CUBE_VIEW_CMD_ID">
+       <accel>control shift C</accel>
+    </map>
+    <map action="DM_MENU_IMPORT_VAR_CMD_ID">
+       <accel>control shift V</accel>
+    </map>
+        <map action="DM_MENU_IMPORT_XMLA_CMD_ID">
+       <accel>control shift A</accel>
+    </map>
+    <map action="DM_MENU_IMPORT_ERWIN_ID">
+       <accel>control shift R</accel>
+    </map>
+    <map action="DM_MENU_IMPORT_MD_CMD_ID">
+       <accel>control shift B</accel>
+    </map>
+    <map action="DM_MENU_IMPORT_DM_ID">
+       <accel>control shift W</accel>
+    </map>
+    <map action="DM_MENU_IMPORT_DOMAINS_ID">
+       <accel>control shift M</accel>
+    </map>
+    <map action="DM_MENU_SAVE_CMD_ID">
+        <accel>control S</accel>
+    </map>
+    <map action="DM_MENU_SAVE_AS_CMD_ID">
+        <accel>control alt shift S</accel>
+    </map>
+ </preset>
+</context>

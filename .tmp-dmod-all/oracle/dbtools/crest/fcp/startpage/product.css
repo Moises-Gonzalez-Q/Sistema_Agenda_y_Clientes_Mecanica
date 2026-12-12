@@ -1,0 +1,186 @@
+:root {
+    --background-color: #F8F8F8;
+    --d-blue: hsla(209, 36%, 60%, 1); 
+    --m-blue: hsla(209, 36%, 65%, 1); 
+    --l-blue: hsla(209, 36%, 75%, 1);
+    --h-blue: hsla(209, 36%, 85%, 1);
+}
+html {
+  font-size: 80%;
+}
+
+body {
+  background-color: var( --background-color );
+}
+
+ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+/* SQL Dev Banner
+   ========================================================================== */
+.sql-dev-banner {
+  border-radius: 0;
+  border-width: 0 0 1px 0;
+  margin-bottom: 24px;
+}
+
+#showOnStartup {
+  margin-left: 1.5rem;
+  margin-bottom: 6px; /* 24 - the 18 show on startup uses*/
+}
+#showOnStartup label {
+}
+#showOnStartupCheckbox {
+  margin-right: .25rem;
+  margin-top: 2px;
+  vertical-align: bottom;
+  position: relative;
+  top: 1px;
+}
+
+/* Container Spacing
+   ========================================================================== */
+.card-container {
+   height:     280px;
+   max-height: 280px;
+   margin-bottom: 15px;
+}
+.container-fluid {
+  margin-bottom: 0px;
+}
+
+/* card shadow
+   ========================================================================== */
+.card {
+  box-shadow: 0 2px 1px rgba(0,0,0,.05);
+}
+.card-header {
+  background-color: #f3f7fc;
+}
+.card-header h5 {
+  margin-bottom: 0;
+  line-height: 24px;
+}
+
+/* Button Colors
+   ========================================================================== */
+.btn-primary {
+  color:  #2B66AD;
+  background-color: #FFF; /*var( --background-color );*/
+  border-color: #2B66AD;
+}
+a {
+  color: #2B66AD;
+}
+
+
+/* Tab Panel
+   ========================================================================== */
+.tab-pane {
+  padding: 8px;
+}
+.nav-tabs .nav-link.active {
+  font-weight: bold;
+  color: rgba(0,0,0,.75);
+}
+.tab-content {
+    background-color: #FFF;
+    max-height: 185px;
+    overflow: auto;
+}
+div#resource-tabs.tab-content,
+div#connection-tabs.tab-content {
+    max-height: 110px;
+} 
+.list-group-action-item a {
+/*	
+    background: transparent url(img/play-18.png) left top 2px no-repeat;
+    padding-left: 24px;
+*/    
+    padding-bottom: 6px;
+}
+
+
+
+/* Container
+   ========================================================================== */
+.carousel-control {
+    top: 0px;
+    width: 50px;
+    height: 50px;
+    margin-top: -1.5rem;
+    font-size: 35px;
+    background-color: rgba(255, 255, 255, 1);
+    border: 2px solid #e7edf6;
+    border-radius: 50%;
+    transition: all .3s;
+}
+.carousel-control-next, .carousel-control-prev {
+    align-items: flex-start;
+    top: 3.0rem;;
+    opacity: 1;
+}
+/*
+.carousel-control-next-icon,
+.carousel-control-prev-icon {
+	background-color: #F00; var(--m-blue);
+    opacity: 1;
+    border: 2px solid #000;
+	border-radius: 50%;
+	color: aliceblue;
+    padding: 14px;
+    background-size: 50%;
+}
+*/
+.carousel-control-next-icon,
+.carousel-control-prev-icon {
+    height: 32px;
+    width: 32px; 
+}
+.carousel-control-next-icon {
+    background-image: url(img/next-32.png);
+}
+.carousel-control-prev-icon {
+    background-image: url(img/prev-32.png);
+}
+.carousel-indicators {
+    top: 3.5rem;;
+}
+.carousel-indicators li {
+    max-width: 12px;
+    height: 12px;
+    max-height: 12px;
+    margin: 6px;
+    background-color: var( --l-blue );
+    border: 2px solid var( --m-blue );
+    border-radius: 50%;
+    opacity: .5;
+    transition: all .3s;
+}
+
+.carousel-indicators .active {
+    background-color: var( --m-blue );
+    border: 2px solid var( --d-blue );
+    opacity: .8;
+}
+
+.carousel-caption {
+    top: 0px;
+    color: rgba(0,0,0,1);
+    padding: 8px 8px 16px 8px;
+}
+
+.carousel-item {
+  padding-top: 6rem;
+  text-align: center;
+}
+
+.designs-dir-field {
+    width: 60%;
+}
+
+.no-vertical-aligh {
+	vertical-align: baseline;
+ }
