@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="540.0" minWidth="760.0" prefHeight="620.0" prefWidth="1030.0" styleClass="history-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <fx:define>
+      <ToggleGroup fx:id="tgNiveles" />
+      <ToggleGroup fx:id="tgCategorias" />
+   </fx:define>
+   <top>
+      <VBox styleClass="history-header-wrap">
+         <children>
+            <GridPane hgap="14.0" styleClass="history-header">
+               <columnConstraints>
+                  <ColumnConstraints minWidth="220.0" prefWidth="220.0" />
+                  <ColumnConstraints hgrow="ALWAYS" />
+               </columnConstraints>
+               <children>
+                  <VBox spacing="2.0" GridPane.columnIndex="0">
+                     <children>
+                        <Label styleClass="history-title" text="Historial de Sucesos y Auditoría" />
+                        <Label styleClass="history-subtitle" text="Sistema  &gt;  Registro de Actividad" />
+                     </children>
+                  </VBox>
+                  <FlowPane alignment="CENTER_RIGHT" hgap="10.0" styleClass="history-header-actions" vgap="8.0" GridPane.columnIndex="1">
+                     <children>
+                        <TextField fx:id="tfFiltroSucesos" prefWidth="180.0" promptText="Filtrar sucesos..." styleClass="history-search-field" />
+                        <TextField fx:id="tfRangoFechas" prefWidth="275.0" promptText="Desde: DD/MM/AAAA - Hasta: DD/MM/AAAA" styleClass="history-date-range-field" />
+                        <Button fx:id="btnExportarLog" mnemonicParsing="false" prefWidth="145.0" styleClass="history-secondary-button" text="Exportar Log (CSV)" />
+                        <Button fx:id="btnLimpiarFiltros" mnemonicParsing="false" prefWidth="125.0" styleClass="history-secondary-button" text="Limpiar Filtros" />
+                     </children>
+                  </FlowPane>
+               </children>
+               <padding>
+                  <Insets bottom="14.0" left="20.0" right="20.0" top="16.0" />
+               </padding>
+            </GridPane>
+            <Separator styleClass="history-header-separator" />
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <VBox styleClass="history-content">
+         <children>
+            <VBox spacing="10.0" styleClass="history-card" VBox.vgrow="ALWAYS">
+               <children>
+                  <Label styleClass="history-section-title" text="Vista Historial de Sucesos" />
+                  <FlowPane hgap="18.0" styleClass="history-filters" vgap="8.0">
+                     <children>
+                        <VBox spacing="6.0" styleClass="history-filter-group">
+                           <children>
+                              <Label styleClass="history-filter-label" text="Niveles" />
+                              <HBox spacing="8.0">
+                                 <children>
+                                    <ToggleButton fx:id="tbTodos" mnemonicParsing="false" selected="true" styleClass="history-filter-todos" text="Todos" toggleGroup="$tgNiveles" />
+                                    <ToggleButton fx:id="tbInfo" mnemonicParsing="false" styleClass="history-filter-info" text="INFO" toggleGroup="$tgNiveles" />
+                                    <ToggleButton fx:id="tbAdvertencia" mnemonicParsing="false" styleClass="history-filter-warning" text="ADVERTENCIA" toggleGroup="$tgNiveles" />
+                                    <ToggleButton fx:id="tbError" mnemonicParsing="false" styleClass="history-filter-error" text="ERROR" toggleGroup="$tgNiveles" />
+                                    <ToggleButton fx:id="tbExito" mnemonicParsing="false" styleClass="history-filter-success" text="EXITO" toggleGroup="$tgNiveles" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <VBox spacing="6.0" styleClass="history-filter-group">
+                           <children>
+                              <Label styleClass="history-filter-label" text="Categoría" />
+                              <HBox spacing="8.0">
+                                 <children>
+                                    <ToggleButton fx:id="tbClientes" mnemonicParsing="false" styleClass="history-filter-category" text="Clientes" toggleGroup="$tgCategorias" />
+                                    <ToggleButton fx:id="tbVehiculos" mnemonicParsing="false" styleClass="history-filter-category" text="Vehículos" toggleGroup="$tgCategorias" />
+                                    <ToggleButton fx:id="tbFacturacion" mnemonicParsing="false" styleClass="history-filter-category" text="Facturación" toggleGroup="$tgCategorias" />
+                                    <ToggleButton fx:id="tbAutenticacion" mnemonicParsing="false" styleClass="history-filter-category" text="Autenticación" toggleGroup="$tgCategorias" />
+                                    <ToggleButton fx:id="tbServicios" mnemonicParsing="false" styleClass="history-filter-category" text="Servicios" toggleGroup="$tgCategorias" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </FlowPane>
+
+                  <HBox spacing="12.0" styleClass="history-data-row" VBox.vgrow="ALWAYS">
+                     <children>
+                        <VBox maxWidth="1.7976931348623157E308" spacing="0.0" styleClass="history-table-card" HBox.hgrow="ALWAYS">
+                           <children>
+                              <TableView fx:id="tvHistorial" styleClass="history-table" VBox.vgrow="ALWAYS">
+                                 <columns>
+                                    <TableColumn prefWidth="135.0" text="Timestamp / Fecha y Hora" />
+                                    <TableColumn prefWidth="70.0" text="Nivel" />
+                                    <TableColumn prefWidth="100.0" text="Usuario / Operador" />
+                                    <TableColumn prefWidth="100.0" text="Módulo / Suceso" />
+                                    <TableColumn prefWidth="210.0" text="Descripción detallada del evento" />
+                                    <TableColumn prefWidth="85.0" text="Dirección IP / Terminal" />
+                                 </columns>
+                                 <placeholder>
+                                    <Label styleClass="history-table-placeholder" text="No hay sucesos registrados" />
+                                 </placeholder>
+                              </TableView>
+                           </children>
+                        </VBox>
+
+                        <VBox maxWidth="240.0" minWidth="210.0" prefWidth="240.0" spacing="8.0" styleClass="history-detail-card" HBox.hgrow="NEVER">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                 <children>
+                                    <Label maxWidth="1.7976931348623157E308" minWidth="0.0" styleClass="history-detail-title" text="Detalle del Evento Seleccionado" wrapText="true" HBox.hgrow="ALWAYS" />
+                                    <Button mnemonicParsing="false" styleClass="history-detail-arrow" text="›" />
+                                 </children>
+                              </HBox>
+                              <GridPane hgap="6.0" vgap="5.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints minWidth="100.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" />
+                                 </columnConstraints>
+                                 <children>
+                                    <Label styleClass="history-detail-label" text="Fecha:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <Label fx:id="lblDetalleFecha" maxWidth="1.7976931348623157E308" styleClass="history-detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    <Label styleClass="history-detail-label" text="Nivel:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                    <Label fx:id="lblDetalleNivel" maxWidth="1.7976931348623157E308" styleClass="history-detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <Label styleClass="history-detail-label" text="Mensaje:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                    <Label fx:id="lblDetalleMensaje" maxWidth="1.7976931348623157E308" styleClass="history-detail-value" text="Selecciona un suceso para ver el detalle." wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    <Label styleClass="history-detail-label" text="Metadatos:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                    <Label fx:id="lblDetalleMetadatos" maxWidth="1.7976931348623157E308" styleClass="history-detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <Label styleClass="history-detail-label" text="Dato afectado:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                    <Label fx:id="lblDetalleDatoAfectado" maxWidth="1.7976931348623157E308" styleClass="history-detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                    <Label styleClass="history-detail-label" text="ID afectado:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                                    <Label fx:id="lblDetalleIdAfectado" maxWidth="1.7976931348623157E308" styleClass="history-detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                    <Label styleClass="history-detail-label" text="User Agent:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                                    <Label fx:id="lblDetalleUserAgent" maxWidth="1.7976931348623157E308" styleClass="history-detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                 </children>
+                              </GridPane>
+                              <Region VBox.vgrow="ALWAYS" />
+                              <Hyperlink fx:id="hlVerRegistroCompleto" styleClass="history-detail-link" text="Ver registro completo" />
+                           </children>
+                           <padding>
+                              <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+                           </padding>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+               <padding>
+                  <Insets bottom="14.0" left="16.0" right="16.0" top="14.0" />
+               </padding>
+            </VBox>
+         </children>
+         <padding>
+            <Insets bottom="16.0" left="18.0" right="18.0" top="16.0" />
+         </padding>
+      </VBox>
+   </center>
+</BorderPane>
