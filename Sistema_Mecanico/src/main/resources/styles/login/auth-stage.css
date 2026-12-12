@@ -1,0 +1,151 @@
+/* ==========================================================================
+   auth-stage.css
+   Fondo estático de autenticación + capa de legibilidad.
+   La imagen vive en anchorCentral y no participa de la animación del carrusel.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Lienzo estático
+   -------------------------------------------------------------------------- */
+.auth-canvas {
+    -fx-background-color: #0b1220;
+    -fx-background-image: url("../../img/auth_background.png");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+
+/* Scrim oscuro suave: asegura contraste sin tapar la imagen. */
+.auth-scrim {
+    -fx-background-color: linear-gradient(
+        to bottom,
+        rgba(4, 10, 20, 0.08),
+        rgba(4, 10, 20, 0.32)
+    );
+}
+
+/* --------------------------------------------------------------------------
+   2. Panel lateral (translúcido, sin fondo sólido)
+   -------------------------------------------------------------------------- */
+.auth-lateral {
+    -fx-background-color: transparent;
+}
+
+#lblMensaje {
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.65), 8, 0.0, 0, 1);
+}
+
+.auth-logo {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 14, 0.0, 0, 4);
+}
+
+#btnCambiarVista {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+    -fx-border-radius: 8;
+    -fx-border-width: 0;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+}
+
+#btnCambiarVista:hover {
+    -fx-background-color: #c0902e;
+    -fx-effect: dropshadow(three-pass-box, rgba(192, 144, 46, 0.65), 12, 0, 0, 0);
+}
+
+#btnCambiarVista:pressed {
+    -fx-background-color: #a87a24;
+}
+
+#btnCambiarVista:focused {
+    -fx-border-color: #c0902e;
+    -fx-border-width: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   3. Tarjeta de login
+   -------------------------------------------------------------------------- */
+.auth-login-root {
+    /* La tarjeta queda a 100 px del borde derecho y a 40 px del inferior. */
+    -fx-padding: 0 100 40 0;
+}
+
+/* auth_login_card_blur.png: recorte 440x337 de auth_background.png,
+   gaussian blur sigma 6 y alpha 92%. Regenerar si cambia el fondo o el tamaño
+   de la tarjeta. */
+.auth-card {
+    /* Base azul-gris + recorte desenfocado del fondo: efecto vidrio esmerilado. */
+    -fx-background-color: linear-gradient(to bottom right, #203848, #142a3a);
+    -fx-background-image: url("../../img/auth_login_card_blur.png");
+    -fx-background-size: 100% 100%;
+    -fx-background-repeat: no-repeat;
+    -fx-background-radius: 18;
+    -fx-border-color: rgba(255, 255, 255, 0.35);
+    -fx-border-radius: 18;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 32, 0.0, 0, 12);
+    -fx-padding: 26 30 24 30;
+}
+
+.auth-card .label {
+    -fx-text-fill: #f1f5f9;
+}
+
+.auth-card .auth-card-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+.auth-card .auth-card-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #cbd5e1;
+}
+
+.auth-card .text-field,
+.auth-card .password-field {
+    -fx-background-color: rgba(8, 18, 30, 0.55);
+    -fx-background-insets: 0;
+    -fx-background-radius: 7;
+    -fx-border-color: rgba(255, 255, 255, 0.25);
+    -fx-border-width: 1;
+    -fx-border-radius: 7;
+    -fx-padding: 0 12 0 12;
+    -fx-min-height: 38;
+    -fx-pref-height: 38;
+    -fx-text-fill: #f8fafc;
+    -fx-prompt-text-fill: #94a3b8;
+    -fx-highlight-fill: #2f7fbe;
+    -fx-highlight-text-fill: #ffffff;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.auth-card .text-field:hover,
+.auth-card .password-field:hover {
+    -fx-border-color: rgba(255, 255, 255, 0.35);
+}
+
+.auth-card .text-field:focused,
+.auth-card .password-field:focused {
+    -fx-border-color: #7dd3fc;
+    -fx-border-width: 1.5;
+    -fx-effect: dropshadow(gaussian, rgba(125, 211, 252, 0.30), 9, 0.0, 0, 0);
+}
+
+#btnIngresar {
+    -fx-padding: 9 16 9 16;
+    -fx-font-size: 13px;
+}
+
+#lblMsgLogin {
+    -fx-font-size: 11px;
+    -fx-text-fill: #cbd5e1;
+}

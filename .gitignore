@@ -1,0 +1,5 @@
+# Reglas locales del agente: no se versionan.
+# `agent.md` es la fuente de verdad; `AGENTS.md` es el enlace que lee el cargador
+# de instrucciones de proyecto de DSH (candidato por defecto).
+/agent.md
+/AGENTS.md

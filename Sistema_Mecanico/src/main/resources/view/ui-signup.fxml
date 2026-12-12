@@ -77,9 +77,9 @@
                         </TitledPane>
                      </children>
                   </VBox>
-                  <ImageView fitHeight="116.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true" styleClass="logo-marca" AnchorPane.rightAnchor="8.0" AnchorPane.topAnchor="4.0">
+                  <ImageView fitHeight="73.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" styleClass="logo-marca" AnchorPane.rightAnchor="8.0" AnchorPane.topAnchor="4.0">
                      <image>
-                        <Image url="@../img/Logo1.png" />
+                        <Image url="@../img/logo.png" />
                      </image>
                   </ImageView>
                </children>
