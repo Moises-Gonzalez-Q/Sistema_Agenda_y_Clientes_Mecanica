@@ -31,6 +31,7 @@ public class MainStageController {
 
     private static final String VISTA_CLIENTES = "/view/cliente-view.fxml";
     private static final String VISTA_VEHICULOS = "/view/vehiculo-view.fxml";
+    private static final String VISTA_FINANZAS = "/view/finanzas-view.fxml";
     private static final String VISTA_SUSCRIPCION = "/view/Suscripcion.fxml";
 
     private static MainStageController instancia;
@@ -43,6 +44,9 @@ public class MainStageController {
 
     @FXML
     private Button btnVehiculos;
+
+    @FXML
+    private Button btnFinanzas;
 
     @FXML
     private Button btnSuscripcion;
@@ -95,6 +99,7 @@ public class MainStageController {
         configurarCierreVentana();
         btnClientes.setOnAction(event -> mostrarVista(VISTA_CLIENTES, "Clientes"));
         btnVehiculos.setOnAction(event -> mostrarVista(VISTA_VEHICULOS, "Vehículos"));
+        btnFinanzas.setOnAction(event -> mostrarVista(VISTA_FINANZAS, "Finanzas"));
         btnSuscripcion.setOnAction(event -> mostrarVista(VISTA_SUSCRIPCION, "Suscripción"));
         btnCerrarSesion.setOnAction(event -> cerrarSesion());
     }
