@@ -45,13 +45,3 @@
 .menu-button:focused {
     -fx-border-color: #4a90d9;
 }
-
-/* Logo de la empresa en el bloque de 120x120 del menú lateral. */
-.menu-logo-block {
-    -fx-background-color: #1f2a37;
-    -fx-background-radius: 10;
-    -fx-border-color: #2f3e52;
-    -fx-border-width: 1;
-    -fx-border-radius: 10;
-    -fx-effect: dropshadow(gaussian, rgba(31, 42, 55, 0.14), 8, 0, 0, 2);
-}

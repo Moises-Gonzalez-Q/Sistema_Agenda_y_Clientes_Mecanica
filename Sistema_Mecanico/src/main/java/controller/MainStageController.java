@@ -32,6 +32,9 @@ public class MainStageController {
     private static final String VISTA_GENERAL = "/view/vista_general-view.fxml";
     private static final String VISTA_CLIENTES = "/view/cliente-view.fxml";
     private static final String VISTA_VEHICULOS = "/view/vehiculo-view.fxml";
+    private static final String VISTA_SERVICIOS = "/view/servicios-view.fxml";
+    private static final String VISTA_PERSONAL_INTERNO = "/view/personal_interno-view.fxml";
+    private static final String VISTA_AGENDA = "/view/agenda-view.fxml";
     private static final String VISTA_FINANZAS = "/view/finanzas-view.fxml";
     private static final String VISTA_HISTORIAL = "/view/historial_sucesos_view.fxml";
     private static final String VISTA_ADMIN = "/view/admin-view.fxml";
@@ -50,6 +53,15 @@ public class MainStageController {
 
     @FXML
     private Button btnVehiculos;
+
+    @FXML
+    private Button btnServicios;
+
+    @FXML
+    private Button btnPersonalInterno;
+
+    @FXML
+    private Button btnAgenda;
 
     @FXML
     private Button btnFinanzas;
@@ -112,6 +124,10 @@ public class MainStageController {
         btnGeneral.setOnAction(event -> mostrarVista(VISTA_GENERAL, "General"));
         btnClientes.setOnAction(event -> mostrarVista(VISTA_CLIENTES, "Clientes"));
         btnVehiculos.setOnAction(event -> mostrarVista(VISTA_VEHICULOS, "Vehículos"));
+        btnServicios.setOnAction(event -> mostrarVista(VISTA_SERVICIOS, "Servicios"));
+        btnPersonalInterno.setOnAction(event ->
+                mostrarVista(VISTA_PERSONAL_INTERNO, "Personal interno"));
+        btnAgenda.setOnAction(event -> mostrarVista(VISTA_AGENDA, "Agenda"));
         btnFinanzas.setOnAction(event -> mostrarVista(VISTA_FINANZAS, "Finanzas"));
         btnHistorial.setOnAction(event -> mostrarVista(VISTA_HISTORIAL, "Historial"));
         btnAdmin.setOnAction(event -> mostrarVista(VISTA_ADMIN, "Administración"));
