@@ -131,4 +131,18 @@
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="CK_PLAN_SUSCRIPCION_DURACION" directorySegmentName="seg_0" id="95BA3FB8-40E0-4B6C-B8EE-14671C560500">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-12 04:15:00 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<rule><![CDATA[duracion_dias > 0]]></rule>
+</tableCheckConstraint>
+<tableCheckConstraint name="CK_PLAN_SUSCRIPCION_PRECIO" directorySegmentName="seg_0" id="01A36F79-3A6E-40A1-9D0A-6D75D54894A0">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-12 04:15:00 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<rule><![CDATA[precio >= 0]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
 </Table>

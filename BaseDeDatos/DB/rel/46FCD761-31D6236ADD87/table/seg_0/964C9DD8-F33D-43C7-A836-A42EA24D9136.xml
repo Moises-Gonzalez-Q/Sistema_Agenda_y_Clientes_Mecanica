@@ -169,4 +169,18 @@
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="CK_SUSCRIPCION_FECHAS" directorySegmentName="seg_0" id="A64348CF-C728-4FD4-AD17-4ED4ED1E2111">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-12 04:15:00 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<rule><![CDATA[fecha_fin > fecha_inicio]]></rule>
+</tableCheckConstraint>
+<tableCheckConstraint name="CK_SUSCRIPCION_MONTO" directorySegmentName="seg_0" id="34470298-CC9F-4D2F-8BB3-302A8477E4A8">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-12 04:15:00 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<rule><![CDATA[monto_pactado >= 0]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
 </Table>

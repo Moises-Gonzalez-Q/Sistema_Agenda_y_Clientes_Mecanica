@@ -131,7 +131,7 @@
 <colUsage columnID="FC8B284F-438A-41BB-E410-27FBCAA1EACD"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="9F2E3A97-82C5-2D5E-AAE1-1F15BE670750" name="AGENDA__IDX">
+<ind_PK_UK id="9F2E3A97-82C5-2D5E-AAE1-1F15BE670750" name="AGENDA_IDX">
 <createdBy>moises</createdBy>
 <createdTime>2026-12-01 03:56:54 UTC</createdTime>
 <ownerDesignName>DB</ownerDesignName>

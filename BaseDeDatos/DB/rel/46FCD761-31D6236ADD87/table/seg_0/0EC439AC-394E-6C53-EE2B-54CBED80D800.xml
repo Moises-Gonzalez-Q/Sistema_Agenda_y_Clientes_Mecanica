@@ -30,7 +30,8 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
 <Column name="descripcion" id="AA33AA55-957D-CA0A-BC51-F6966C36E07D">
@@ -42,6 +43,29 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT040</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="id_marca" id="3B7BE4F7-1742-438F-ACD3-6071D0A4CBD6">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-12 04:15:00 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT027</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="1DFF00DD-8A98-4BFC-841D-0370554FB5A7" referredColumn="42063183-8D23-FB0D-D334-18FBD90C22E9"/>
+</associations>
+</Column>
+<Column name="es_automovil" id="8C439D01-DF37-4373-854D-43D37408BF54">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-12 04:15:00 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
@@ -57,6 +81,39 @@
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
 <colUsage columnID="0F5C1AB9-6901-23DC-3952-2EE80B8D08A2"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="2B3638C0-C6C5-4901-A1DE-6688575408F1" name="UQ_MODELO_MARCA_TIPO">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-12 04:15:00 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="0F5C1AB9-6901-23DC-3952-2EE80B8D08A2"/>
+<colUsage columnID="3B7BE4F7-1742-438F-ACD3-6071D0A4CBD6"/>
+<colUsage columnID="8C439D01-DF37-4373-854D-43D37408BF54"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="CBBC28A4-BEBD-4D5D-A52E-90472877B19E" name="MODELO_MARCA_IDX">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-12 04:15:00 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="3B7BE4F7-1742-438F-ACD3-6071D0A4CBD6"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="762BEEC5-FBC8-4D27-9353-355E8AF670C6" name="MODELO_MARCA_TIPO_IDX">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-12 04:15:00 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="3B7BE4F7-1742-438F-ACD3-6071D0A4CBD6"/>
+<colUsage columnID="8C439D01-DF37-4373-854D-43D37408BF54"/>
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>

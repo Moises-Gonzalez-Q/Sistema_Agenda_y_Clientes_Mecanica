@@ -1,0 +1,90 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="4F2CE75F-F4AE-4D9A-8756-C82C9D9242EB" name="TIPO_MARCA">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-12 04:15:00 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_tipo_marca" id="4D8BDB42-DBF3-424C-872C-946940CEA986">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-12 04:15:00 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT027</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementOrder>false</autoIncrementOrder>
+</Column>
+<Column name="nombre_tipo" id="054CB798-0AB0-49AE-B748-0671F14D27B9">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-12 04:15:00 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="descripcion" id="E71183FC-C54F-4D45-A602-FEFD8043B5CD">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-12 04:15:00 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT040</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="codigo" id="B091C551-F27E-4D2E-93FE-37720167F315">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-12 04:15:00 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="BBF97068-5327-49C4-864E-C8D9BE0ECDA2" name="TIPO_MARCA_PK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-12 04:15:00 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="4D8BDB42-DBF3-424C-872C-946940CEA986"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="16EB5C03-B1D4-4BA7-8898-2CED407EDB18" name="UQ_TIPO_MARCA_NOMBRE">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-12 04:15:00 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="054CB798-0AB0-49AE-B748-0671F14D27B9"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="E44590BC-E071-40B9-B7B2-6F2D05401BCF" name="UQ_TIPO_MARCA_CODIGO">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-12 04:15:00 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="B091C551-F27E-4D2E-93FE-37720167F315"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

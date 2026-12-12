@@ -35,6 +35,7 @@
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
 <colAssociation fkAssociation="0B83A07C-2736-1076-6E47-35B23D57EEFD" referredColumn="42063183-8D23-FB0D-D334-18FBD90C22E9"/>
+<colAssociation fkAssociation="A8580644-D059-4B89-9EB3-BA4378BD089A" referredColumn="3B7BE4F7-1742-438F-ACD3-6071D0A4CBD6"/>
 </associations>
 </Column>
 <Column name="id_cliente" id="80A19D12-8B6A-7518-0DFF-349BCD69C2AF">
@@ -60,7 +61,7 @@
 <nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
+<logicalDatatype>LOGDT011</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
@@ -96,7 +97,8 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<dataTypeSize>15</dataTypeSize>
+<ownDataTypeParameters>15,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
 <Column name="anio_fabricacion" id="7C067FB9-F039-FBA2-073A-BCF150D51BCF">
@@ -124,6 +126,7 @@
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
 <colAssociation fkAssociation="E81718F3-4BF9-5B37-8139-D80E6AF4D50A" referredColumn="0F5C1AB9-6901-23DC-3952-2EE80B8D08A2"/>
+<colAssociation fkAssociation="A8580644-D059-4B89-9EB3-BA4378BD089A" referredColumn="0F5C1AB9-6901-23DC-3952-2EE80B8D08A2"/>
 </associations>
 </Column>
 <Column name="es_automovil" id="3A7F0459-AB95-03BC-32CE-C1EE95A5E4A3">
@@ -136,6 +139,9 @@
 <dataTypeSize>1</dataTypeSize>
 <ownDataTypeParameters>1,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="A8580644-D059-4B89-9EB3-BA4378BD089A" referredColumn="8C439D01-DF37-4373-854D-43D37408BF54"/>
+</associations>
 </Column>
 <Column name="color" id="302189B5-0FAA-4588-9019-9C0E8DFBF3B8">
 <createdBy>moises</createdBy>
@@ -222,5 +228,25 @@
 <colUsage columnID="80A19D12-8B6A-7518-0DFF-349BCD69C2AF"/>
 </indexColumnUsage>
 </ind_PK_UK>
+<ind_PK_UK id="21F28795-3CCD-478A-89DC-178DF39B5AEB" name="VEHICULO_MODELO_MARCA_TIPO_FK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-12 04:15:00 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="33F3A10C-FD0C-3EBC-958A-0DDE76456289"/>
+<colUsage columnID="AD589980-1B97-8E0D-B766-21BA9EED69D7"/>
+<colUsage columnID="3A7F0459-AB95-03BC-32CE-C1EE95A5E4A3"/>
+</indexColumnUsage>
+</ind_PK_UK>
 </indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="VEHICULO_ESTADO_TALLER_CK" directorySegmentName="seg_0" id="A6258A18-CFA8-42A0-B97F-E4CD3C8C3D4E">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-12 04:15:00 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<rule><![CDATA[estado_taller IS NULL OR estado_taller IN ('en_espera','en_taller','listo','entregado')]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
 </Table>

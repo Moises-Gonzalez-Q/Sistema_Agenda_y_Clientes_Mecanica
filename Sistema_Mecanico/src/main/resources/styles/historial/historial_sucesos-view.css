@@ -1,0 +1,480 @@
+/* ==========================================================================
+   historial_sucesos-view.css
+   Hoja de estilos de la vista "Historial de Sucesos y Auditoría".
+   Se enlaza desde view/historial_sucesos_view.fxml.
+
+   Paleta base:
+     fondo general ..... #f3f6fa
+     tarjetas .......... #ffffff
+     bordes ............ #e3e9f1
+     texto principal ... #1f2a37
+     texto secundario .. #637286
+     azul de acento .... #4a9fe0
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Base de la vista
+   -------------------------------------------------------------------------- */
+
+.history-root {
+    -fx-background-color: #f3f6fa;
+    -fx-font-family: "System";
+    -fx-font-size: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Cabecera
+   -------------------------------------------------------------------------- */
+
+.history-header-wrap,
+.history-header {
+    -fx-background-color: #ffffff;
+}
+
+.history-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a37;
+}
+
+.history-subtitle {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #7c8a9c;
+}
+
+.history-header-separator {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.history-header-separator .line {
+    -fx-border-color: #e6ebf2 transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* Campos de búsqueda y rango de fechas */
+
+.history-search-field,
+.history-date-range-field {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-color: #d7dee8;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-text-fill: #344052;
+    -fx-prompt-text-fill: #9aa6b5;
+    -fx-font-size: 10.5px;
+    -fx-padding: 7 10;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.history-search-field:hover,
+.history-date-range-field:hover {
+    -fx-border-color: #c8d3e0;
+}
+
+.history-search-field:focused,
+.history-date-range-field:focused {
+    -fx-border-color: #b9c9db;
+}
+
+/* Botones secundarios de la cabecera */
+
+.history-secondary-button {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-color: #d7dee8;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-text-fill: #455468;
+    -fx-font-size: 10.5px;
+    -fx-padding: 7 8;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.history-secondary-button:hover {
+    -fx-background-color: #f6f9fc;
+    -fx-border-color: #c8d3e0;
+}
+
+.history-secondary-button:pressed {
+    -fx-background-color: #eef3f8;
+}
+
+.history-secondary-button:focused {
+    -fx-border-color: #4a9fe0;
+}
+
+.history-secondary-button:disabled {
+    -fx-opacity: 0.55;
+}
+
+/* --------------------------------------------------------------------------
+   Contenedor de contenido
+   -------------------------------------------------------------------------- */
+
+.history-content {
+    -fx-background-color: transparent;
+}
+
+.history-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 9;
+    -fx-border-color: #e3e9f1;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-effect: dropshadow(gaussian, rgba(31, 42, 55, 0.045), 10, 0, 0, 2);
+}
+
+.history-section-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a37;
+}
+
+/* --------------------------------------------------------------------------
+   Filtros
+   -------------------------------------------------------------------------- */
+
+.history-filter-label {
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #55657a;
+}
+
+.history-filter-todos,
+.history-filter-info,
+.history-filter-warning,
+.history-filter-error,
+.history-filter-success,
+.history-filter-category {
+    -fx-background-insets: 0;
+    -fx-background-radius: 20;
+    -fx-border-width: 1;
+    -fx-border-radius: 20;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 11;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.history-filter-todos {
+    -fx-background-color: #eaf4fd;
+    -fx-border-color: #cfe4f8;
+    -fx-text-fill: #2b6fa8;
+}
+
+.history-filter-info {
+    -fx-background-color: #2f9fe0;
+    -fx-border-color: #2f9fe0;
+    -fx-text-fill: #ffffff;
+}
+
+.history-filter-warning {
+    -fx-background-color: #f0b429;
+    -fx-border-color: #f0b429;
+    -fx-text-fill: #ffffff;
+}
+
+.history-filter-error {
+    -fx-background-color: #e15c5c;
+    -fx-border-color: #e15c5c;
+    -fx-text-fill: #ffffff;
+}
+
+.history-filter-success {
+    -fx-background-color: #3cba7a;
+    -fx-border-color: #3cba7a;
+    -fx-text-fill: #ffffff;
+}
+
+.history-filter-category {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d7dee8;
+    -fx-text-fill: #55657a;
+}
+
+.history-filter-todos:hover {
+    -fx-background-color: #dfeefa;
+}
+
+.history-filter-info:hover,
+.history-filter-info:selected {
+    -fx-background-color: #238fce;
+    -fx-border-color: #238fce;
+}
+
+.history-filter-warning:hover,
+.history-filter-warning:selected {
+    -fx-background-color: #d99f16;
+    -fx-border-color: #d99f16;
+}
+
+.history-filter-error:hover,
+.history-filter-error:selected {
+    -fx-background-color: #cf4d4d;
+    -fx-border-color: #cf4d4d;
+}
+
+.history-filter-success:hover,
+.history-filter-success:selected {
+    -fx-background-color: #2ea76b;
+    -fx-border-color: #2ea76b;
+}
+
+.history-filter-todos:selected {
+    -fx-background-color: #dcecfb;
+    -fx-border-color: #a9ccee;
+}
+
+.history-filter-category:hover {
+    -fx-background-color: #f7faff;
+}
+
+.history-filter-category:selected {
+    -fx-background-color: #eaf4fd;
+    -fx-border-color: #4a9fe0;
+    -fx-text-fill: #2b6fa8;
+}
+
+.history-filter-todos:pressed,
+.history-filter-info:pressed,
+.history-filter-warning:pressed,
+.history-filter-error:pressed,
+.history-filter-success:pressed,
+.history-filter-category:pressed {
+    -fx-opacity: 0.85;
+}
+
+/* --------------------------------------------------------------------------
+   Tabla de sucesos
+   -------------------------------------------------------------------------- */
+
+.history-table-card {
+    -fx-background-color: transparent;
+}
+
+.history-table {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-fixed-cell-size: 23px;
+    -fx-table-cell-border-color: transparent;
+}
+
+.history-table .column-header-background {
+    -fx-background-color: #f6f8fb;
+    -fx-border-color: #e8edf4 transparent #e8edf4 transparent;
+    -fx-border-width: 1 0 1 0;
+}
+
+.history-table .column-header,
+.history-table .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent #e8edf4 transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-size: 28px;
+    -fx-padding: 0 4;
+}
+
+.history-table .column-header .label {
+    -fx-alignment: center-left;
+    -fx-text-fill: #5a6b7f;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-padding: 0;
+}
+
+.history-table .table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #eef2f7 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-table-cell-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.history-table .table-row-cell:hover {
+    -fx-background-color: #f7faff;
+}
+
+.history-table .table-row-cell:selected {
+    -fx-background-color: #eaf4fd;
+}
+
+.history-table .table-row-cell:selected .table-cell {
+    -fx-text-fill: #2b6fa8;
+}
+
+.history-table .table-row-cell:empty {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.history-table .table-row-cell:empty .table-cell {
+    -fx-border-color: transparent;
+}
+
+.history-table .table-cell {
+    -fx-alignment: center-left;
+    -fx-text-fill: #465568;
+    -fx-font-size: 9.5px;
+    -fx-padding: 0 4;
+    -fx-border-color: transparent;
+}
+
+.history-table .table-cell:selected {
+    -fx-text-fill: #2b6fa8;
+}
+
+.history-table .placeholder .label,
+.history-table-placeholder {
+    -fx-text-fill: #97a4b4;
+    -fx-font-size: 12px;
+}
+
+.history-table .corner {
+    -fx-background-color: transparent;
+}
+
+/* Insignias de nivel. El controller puede aplicarlas a un Label dentro de
+   la celda "Nivel"; quedan listas para cuando la tabla tenga datos. */
+
+.history-level-badge {
+    -fx-background-radius: 10;
+    -fx-padding: 2 3;
+    -fx-font-size: 8.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+.history-level-info {
+    -fx-background-color: #2f9fe0;
+}
+
+.history-level-warning {
+    -fx-background-color: #f0b429;
+}
+
+.history-level-error {
+    -fx-background-color: #e15c5c;
+}
+
+.history-level-success {
+    -fx-background-color: #3cba7a;
+}
+
+/* Scrollbars de la tabla */
+
+.history-table .scroll-bar:vertical,
+.history-table .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-padding: 0 1;
+}
+
+.history-table .scroll-bar:vertical .track,
+.history-table .scroll-bar:horizontal .track {
+    -fx-background-color: transparent;
+}
+
+.history-table .scroll-bar:vertical .thumb,
+.history-table .scroll-bar:horizontal .thumb {
+    -fx-background-color: #d3dce6;
+    -fx-background-radius: 4;
+}
+
+.history-table .scroll-bar:vertical .thumb:hover,
+.history-table .scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: #bdc9d7;
+}
+
+.history-table .scroll-bar .increment-button,
+.history-table .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 2 3;
+}
+
+.history-table .scroll-bar .increment-arrow,
+.history-table .scroll-bar .decrement-arrow {
+    -fx-background-color: #9aa6b5;
+    -fx-padding: 2 2;
+}
+
+/* --------------------------------------------------------------------------
+   Panel de detalle del evento
+   -------------------------------------------------------------------------- */
+
+.history-detail-card {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent transparent #e8edf4;
+    -fx-border-width: 0 0 0 1;
+}
+
+.history-detail-title {
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #26374a;
+}
+
+.history-detail-arrow {
+    -fx-background-color: #6b7280;
+    -fx-background-insets: 0;
+    -fx-background-radius: 50;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 1 7;
+    -fx-alignment: center;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.history-detail-arrow:hover {
+    -fx-background-color: #4b5563;
+}
+
+.history-detail-arrow:pressed {
+    -fx-background-color: #3b4452;
+}
+
+.history-detail-label {
+    -fx-font-size: 8.5px;
+    -fx-text-fill: #8b98a9;
+}
+
+.history-detail-value {
+    -fx-font-size: 9px;
+    -fx-text-fill: #344052;
+}
+
+.history-detail-link {
+    -fx-text-fill: #2f7fbe;
+    -fx-font-size: 10px;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+    -fx-underline: true;
+}
+
+.history-detail-link:hover {
+    -fx-text-fill: #1f5f8f;
+}
+
+/* --------------------------------------------------------------------------
+   Ajustes finos de foco
+   -------------------------------------------------------------------------- */
+
+.history-root .button:focused,
+.history-root .text-field:focused,
+.history-root .table-view:focused,
+.history-root .toggle-button:focused,
+.history-root .hyperlink:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}

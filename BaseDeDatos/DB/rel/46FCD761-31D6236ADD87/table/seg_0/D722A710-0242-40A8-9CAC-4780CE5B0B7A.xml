@@ -135,4 +135,12 @@
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="CK_PAGO_SUSCRIPCION_MONTO" directorySegmentName="seg_0" id="D868133B-7F44-434D-8C14-3EDFB57E8162">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-12 04:15:00 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<rule><![CDATA[monto > 0]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
 </Table>

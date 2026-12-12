@@ -63,7 +63,7 @@
 <ownerDesignName>DB</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
+<logicalDatatype>LOGDT011</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
@@ -206,7 +206,7 @@
 <colUsage columnID="C7F46156-457A-1664-A6FA-0A259D21A456"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="456FF974-ECA1-4CCA-3A21-7E7FF94A418B" name="ORDEN_TRABAJO__IDX">
+<ind_PK_UK id="456FF974-ECA1-4CCA-3A21-7E7FF94A418B" name="ORDEN_TRABAJO_IDX">
 <createdBy>moises</createdBy>
 <createdTime>2026-12-01 03:56:54 UTC</createdTime>
 <ownerDesignName>DB</ownerDesignName>

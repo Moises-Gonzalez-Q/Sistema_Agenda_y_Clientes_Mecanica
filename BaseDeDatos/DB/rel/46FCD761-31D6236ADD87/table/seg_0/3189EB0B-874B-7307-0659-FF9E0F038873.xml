@@ -30,7 +30,8 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
 <Column name="descripcion" id="4681AB45-97A7-D74E-E8B8-3D382F2020EB">
@@ -45,6 +46,19 @@
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
+<Column name="id_tipo_marca" id="A05C691E-1968-45AE-810B-0350EA7538C4">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-12 04:15:00 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT027</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="A27E326C-A25D-4CD9-BDB5-D7037467BA2B" referredColumn="4D8BDB42-DBF3-424C-872C-946940CEA986"/>
+</associations>
+</Column>
 </columns>
 <indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
 <ind_PK_UK id="DD5AD6DF-320A-0B69-157D-8863B8F4666A" name="MARCA_PK">
@@ -57,6 +71,16 @@
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
 <colUsage columnID="42063183-8D23-FB0D-D334-18FBD90C22E9"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="928D632C-51AE-4F1F-8481-C98535C9D127" name="MARCA_TIPO_MARCA_FK">
+<createdBy>moises</createdBy>
+<createdTime>2026-12-12 04:15:00 UTC</createdTime>
+<ownerDesignName>DB</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="A05C691E-1968-45AE-810B-0350EA7538C4"/>
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>
