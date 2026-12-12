@@ -1,0 +1,460 @@
+/* ==========================================================================
+   vista_general-view.css
+   Hoja de estilos de la vista "Vista General".
+   Se enlaza desde view/vista_general-view.fxml.
+
+   Paleta base:
+     fondo general ..... #f3f6fa
+     tarjetas .......... #ffffff
+     bordes ............ #e3e9f1
+     texto principal ... #1f2a37
+     texto secundario .. #64748b
+     azul de acento .... #4a9fe0
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+.general-root {
+    -fx-background-color: #f3f6fa;
+    -fx-font-family: "System";
+    -fx-font-size: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Barra superior
+   -------------------------------------------------------------------------- */
+
+.general-topbar-wrap,
+.general-topbar {
+    -fx-background-color: #ffffff;
+}
+
+.general-breadcrumb {
+    -fx-font-size: 10.5px;
+    -fx-text-fill: #7c8a9c;
+}
+
+.general-breadcrumb-separator {
+    -fx-font-size: 11px;
+    -fx-text-fill: #b3bfcc;
+}
+
+.general-breadcrumb-current {
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a37;
+}
+
+.general-notification-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-text-fill: #5b6b80;
+    -fx-font-size: 16px;
+    -fx-padding: 2 6;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.general-notification-button:hover {
+    -fx-background-color: #f2f6fa;
+}
+
+.general-notification-button:pressed {
+    -fx-background-color: #e8eef5;
+}
+
+.general-user-label {
+    -fx-background-color: #f6f8fb;
+    -fx-background-radius: 14;
+    -fx-border-color: #e6ebf2;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-text-fill: #455468;
+    -fx-font-size: 10.5px;
+    -fx-padding: 3 9;
+}
+
+.general-topbar-separator {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.general-topbar-separator .line {
+    -fx-border-color: #e6ebf2 transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll y contenido
+   -------------------------------------------------------------------------- */
+
+.general-scroll {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.general-scroll > .viewport {
+    -fx-background-color: #f3f6fa;
+}
+
+.general-scroll > .corner {
+    -fx-background-color: transparent;
+}
+
+.general-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-padding: 0 1;
+}
+
+.general-scroll .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+
+.general-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #cfd8e3;
+    -fx-background-radius: 4;
+}
+
+.general-scroll .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #b8c5d4;
+}
+
+.general-scroll .scroll-bar .increment-button,
+.general-scroll .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 2 3;
+}
+
+.general-scroll .scroll-bar .increment-arrow,
+.general-scroll .scroll-bar .decrement-arrow {
+    -fx-background-color: #9aa6b5;
+    -fx-padding: 2 2;
+}
+
+.general-content {
+    -fx-background-color: transparent;
+}
+
+.general-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a37;
+}
+
+/* --------------------------------------------------------------------------
+   Tarjetas KPI
+   -------------------------------------------------------------------------- */
+
+.general-kpi-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 9;
+    -fx-border-color: #e3e9f1;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-effect: dropshadow(gaussian, rgba(31, 42, 55, 0.05), 10, 0, 0, 2);
+}
+
+.general-kpi-title {
+    -fx-font-size: 10.5px;
+    -fx-text-fill: #64748b;
+}
+
+.general-kpi-value {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a37;
+}
+
+/* Iconos de las tarjetas KPI: un tile claro con una silueta CSS dentro.
+   Cada tarjeta usa un color de acento distinto. */
+
+.general-kpi-icon-tile {
+    -fx-background-color: #e6f0fa;
+    -fx-background-radius: 9;
+    -fx-border-color: #d8e7f5;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+}
+
+#kpiIconClientes {
+    -fx-shape: "M17 5.2 a4.6 4.6 0 1 0 0.01 0 M6.8 28 c0 -5.4 4.6 -8.6 10.2 -8.6 s10.2 3.2 10.2 8.6 z";
+    -fx-background-color: #4a9fe0;
+}
+
+#kpiIconVehiculos {
+    -fx-shape: "M4 21 l2.4 -7 c.7 -2 2.3 -3.2 4.4 -3.2 h12.4 c2.1 0 3.7 1.2 4.4 3.2 l2.4 7 v5 h-3.2 v-2.4 h-19.2 v2.4 h-3.2 z M9.2 25.8 a2.6 2.6 0 1 0 0.01 0 M24.8 25.8 a2.6 2.6 0 1 0 0.01 0";
+    -fx-background-color: #3cba7a;
+}
+
+#kpiIconServicios {
+    -fx-shape: "M22.5 5 a6 6 0 0 0 -6.2 7.8 l-9.6 9.6 a2.6 2.6 0 0 0 3.7 3.7 l9.6 -9.6 a6 6 0 0 0 7.8 -6.2 l-4.6 4.6 -3.8 -3.8 z";
+    -fx-background-color: #f0a35e;
+}
+
+#kpiIconIngresos {
+    -fx-shape: "M5 12 c0 -2.5 5.4 -4.5 12 -4.5 s12 2 12 4.5 s-5.4 4.5 -12 4.5 s-12 -2 -12 -4.5 z M5 18 c0 -2.5 5.4 -4.5 12 -4.5 s12 2 12 4.5 s-5.4 4.5 -12 4.5 s-12 -2 -12 -4.5 z M5 24 c0 -2.5 5.4 -4.5 12 -4.5 s12 2 12 4.5 s-5.4 4.5 -12 4.5 s-12 -2 -12 -4.5 z";
+    -fx-background-color: #2f9f8f;
+}
+
+/* --------------------------------------------------------------------------
+   Tarjetas de contenido
+   -------------------------------------------------------------------------- */
+
+.general-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 9;
+    -fx-border-color: #e3e9f1;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-effect: dropshadow(gaussian, rgba(31, 42, 55, 0.045), 10, 0, 0, 2);
+}
+
+.general-card-title {
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #26374a;
+}
+
+/* --------------------------------------------------------------------------
+   Gráfico de barras
+   -------------------------------------------------------------------------- */
+
+.general-bar-chart {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.general-bar-chart .chart-content {
+    -fx-padding: 0;
+}
+
+.general-bar-chart .chart-plot-background {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+.general-bar-chart .chart-vertical-grid-lines,
+.general-bar-chart .chart-horizontal-grid-lines,
+.general-bar-chart .chart-vertical-zero-line,
+.general-bar-chart .chart-horizontal-zero-line {
+    -fx-stroke: transparent;
+}
+
+.general-bar-chart .chart-alternative-row-fill,
+.general-bar-chart .chart-alternative-column-fill {
+    -fx-fill: transparent;
+    -fx-stroke: transparent;
+}
+
+.general-bar-chart .axis {
+    -fx-tick-label-fill: transparent;
+    -fx-tick-length: 0;
+    -fx-minor-tick-length: 0;
+    -fx-border-color: transparent;
+}
+
+.general-bar-chart .axis-tick-mark,
+.general-bar-chart .axis-minor-tick-mark {
+    -fx-stroke: transparent;
+}
+
+.general-bar-chart .chart-bar {
+    -fx-background-radius: 2 2 0 0;
+    -fx-background-insets: 0;
+}
+
+.general-bar-chart .default-color0.chart-bar {
+    -fx-bar-fill: #4a9fe0;
+}
+
+.general-bar-chart .default-color1.chart-bar {
+    -fx-bar-fill: #cbd5e1;
+}
+
+.general-bar-chart .default-color2.chart-bar {
+    -fx-bar-fill: #9fb3c8;
+}
+
+/* --------------------------------------------------------------------------
+   Próximas citas
+   -------------------------------------------------------------------------- */
+
+.general-appointments {
+    -fx-padding: 0;
+}
+
+.general-appointment-row {
+    -fx-padding: 6 0 7 0;
+    -fx-border-color: transparent transparent #eef2f7 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.general-appointment-title {
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #26374a;
+}
+
+.general-appointment-subtitle {
+    -fx-font-size: 9px;
+    -fx-text-fill: #8b98a9;
+}
+
+.general-status-waiting,
+.general-status-diagnostic,
+.general-status-ready {
+    -fx-background-radius: 12;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-padding: 2 8;
+}
+
+.general-status-waiting {
+    -fx-background-color: #fff4dd;
+    -fx-text-fill: #c58a18;
+}
+
+.general-status-diagnostic {
+    -fx-background-color: #eef2f7;
+    -fx-text-fill: #5b6b80;
+}
+
+.general-status-ready {
+    -fx-background-color: #e6f7ee;
+    -fx-text-fill: #1ca465;
+}
+
+/* --------------------------------------------------------------------------
+   Tabla de últimos movimientos
+   -------------------------------------------------------------------------- */
+
+.general-table {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 4;
+    -fx-border-color: #e3e9f1;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-padding: 0;
+    -fx-fixed-cell-size: 24px;
+    -fx-table-cell-border-color: transparent;
+}
+
+.general-table .column-header-background {
+    -fx-background-color: #f6f8fb;
+    -fx-border-color: transparent transparent #e8edf4 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.general-table .column-header,
+.general-table .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent #e8edf4 transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-size: 28px;
+    -fx-padding: 0 6;
+}
+
+.general-table .column-header .label {
+    -fx-alignment: center;
+    -fx-text-fill: #1f2937;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 0;
+}
+
+.general-table .table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #eef2f7 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-table-cell-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.general-table .table-row-cell:hover {
+    -fx-background-color: #f7faff;
+}
+
+.general-table .table-row-cell:selected {
+    -fx-background-color: #eaf4fd;
+}
+
+.general-table .table-row-cell:selected .table-cell {
+    -fx-text-fill: #2b6fa8;
+}
+
+.general-table .table-row-cell:empty {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #eef2f7 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.general-table .table-row-cell:empty .table-cell {
+    -fx-border-color: transparent;
+}
+
+.general-table .table-cell {
+    -fx-alignment: center-left;
+    -fx-text-fill: #465568;
+    -fx-font-size: 10.5px;
+    -fx-padding: 0 8;
+    -fx-border-color: transparent;
+}
+
+.general-table .table-cell:selected {
+    -fx-text-fill: #2b6fa8;
+}
+
+.general-table .placeholder .label,
+.general-table-placeholder {
+    -fx-text-fill: #97a4b4;
+    -fx-font-size: 12px;
+}
+
+.general-table .corner {
+    -fx-background-color: transparent;
+}
+
+.general-table .scroll-bar:vertical,
+.general-table .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-padding: 0 1;
+}
+
+.general-table .scroll-bar:vertical .track,
+.general-table .scroll-bar:horizontal .track {
+    -fx-background-color: transparent;
+}
+
+.general-table .scroll-bar:vertical .thumb,
+.general-table .scroll-bar:horizontal .thumb {
+    -fx-background-color: #d3dce6;
+    -fx-background-radius: 4;
+}
+
+.general-table .scroll-bar .increment-button,
+.general-table .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 2 3;
+}
+
+.general-table .scroll-bar .increment-arrow,
+.general-table .scroll-bar .decrement-arrow {
+    -fx-background-color: #9aa6b5;
+    -fx-padding: 2 2;
+}
+
+/* --------------------------------------------------------------------------
+   Ajustes finos de foco
+   -------------------------------------------------------------------------- */
+
+.general-root .button:focused,
+.general-root .table-view:focused,
+.general-root .scroll-pane:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}

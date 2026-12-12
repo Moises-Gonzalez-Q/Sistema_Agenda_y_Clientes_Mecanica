@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="540.0" minWidth="760.0" prefHeight="620.0" prefWidth="1030.0" styleClass="general-root" stylesheets="@../styles/general/vista_general-view.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <VBox styleClass="general-topbar-wrap">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="6.0" styleClass="general-topbar">
+               <children>
+                  <Label styleClass="general-breadcrumb" text="Panel Principal" />
+                  <Label styleClass="general-breadcrumb-separator" text="›" />
+                  <Label styleClass="general-breadcrumb-current" text="Vista General" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btnNotificaciones" mnemonicParsing="false" styleClass="general-notification-button" text="🔔" />
+                  <Label fx:id="lblUsuarioGeneral" styleClass="general-user-label" text="Admin - Juan Pérez" />
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="16.0" right="16.0" top="10.0" />
+               </padding>
+            </HBox>
+            <Separator styleClass="general-topbar-separator" />
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="general-scroll" vbarPolicy="AS_NEEDED">
+         <content>
+            <VBox maxWidth="1.7976931348623157E308" spacing="12.0" styleClass="general-content">
+               <children>
+                  <Label styleClass="general-title" text="Vista General" />
+
+                  <HBox prefHeight="70.0" spacing="12.0" styleClass="general-kpi-row">
+                     <children>
+                        <VBox maxWidth="1.7976931348623157E308" spacing="4.0" styleClass="general-kpi-card" HBox.hgrow="ALWAYS">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <StackPane prefHeight="34.0" prefWidth="34.0" styleClass="general-kpi-icon-tile">
+                                       <children>
+                                          <Region id="kpiIconClientes" prefHeight="20.0" prefWidth="20.0" styleClass="general-kpi-icon" />
+                                       </children>
+                                    </StackPane>
+                                    <VBox spacing="2.0">
+                                       <children>
+                                          <Label styleClass="general-kpi-title" text="Clientes Activos" />
+                                          <Label fx:id="lblClientesActivos" styleClass="general-kpi-value" text="142" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="12.0" left="14.0" right="14.0" top="12.0" />
+                           </padding>
+                        </VBox>
+                        <VBox maxWidth="1.7976931348623157E308" spacing="4.0" styleClass="general-kpi-card" HBox.hgrow="ALWAYS">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <StackPane prefHeight="34.0" prefWidth="34.0" styleClass="general-kpi-icon-tile">
+                                       <children>
+                                          <Region id="kpiIconVehiculos" prefHeight="20.0" prefWidth="20.0" styleClass="general-kpi-icon" />
+                                       </children>
+                                    </StackPane>
+                                    <VBox spacing="2.0">
+                                       <children>
+                                          <Label styleClass="general-kpi-title" text="Vehículos en Taller" />
+                                          <Label fx:id="lblVehiculosTaller" styleClass="general-kpi-value" text="28" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="12.0" left="14.0" right="14.0" top="12.0" />
+                           </padding>
+                        </VBox>
+                        <VBox maxWidth="1.7976931348623157E308" spacing="4.0" styleClass="general-kpi-card" HBox.hgrow="ALWAYS">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <StackPane prefHeight="34.0" prefWidth="34.0" styleClass="general-kpi-icon-tile">
+                                       <children>
+                                          <Region id="kpiIconServicios" prefHeight="20.0" prefWidth="20.0" styleClass="general-kpi-icon" />
+                                       </children>
+                                    </StackPane>
+                                    <VBox spacing="2.0">
+                                       <children>
+                                          <Label styleClass="general-kpi-title" text="Servicios Hoy" />
+                                          <Label fx:id="lblServiciosHoy" styleClass="general-kpi-value" text="12" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="12.0" left="14.0" right="14.0" top="12.0" />
+                           </padding>
+                        </VBox>
+                        <VBox maxWidth="1.7976931348623157E308" spacing="4.0" styleClass="general-kpi-card" HBox.hgrow="ALWAYS">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <StackPane prefHeight="34.0" prefWidth="34.0" styleClass="general-kpi-icon-tile">
+                                       <children>
+                                          <Region id="kpiIconIngresos" prefHeight="20.0" prefWidth="20.0" styleClass="general-kpi-icon" />
+                                       </children>
+                                    </StackPane>
+                                    <VBox spacing="2.0">
+                                       <children>
+                                          <Label styleClass="general-kpi-title" text="Ingresos del Mes" />
+                                          <Label fx:id="lblIngresosMes" styleClass="general-kpi-value" text="\$15,420" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="12.0" left="14.0" right="14.0" top="12.0" />
+                           </padding>
+                        </VBox>
+                     </children>
+                  </HBox>
+
+                  <HBox prefHeight="210.0" spacing="12.0" styleClass="general-middle-row">
+                     <children>
+                        <VBox maxWidth="1.7976931348623157E308" spacing="8.0" styleClass="general-card" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="general-card-title" text="Servicios en Progreso" />
+                              <BarChart fx:id="chartServiciosProgreso" animated="false" legendVisible="false" styleClass="general-bar-chart" VBox.vgrow="ALWAYS">
+                                 <xAxis>
+                                    <CategoryAxis />
+                                 </xAxis>
+                                 <yAxis>
+                                    <NumberAxis />
+                                 </yAxis>
+                              </BarChart>
+                           </children>
+                           <padding>
+                              <Insets bottom="12.0" left="14.0" right="14.0" top="12.0" />
+                           </padding>
+                        </VBox>
+
+                        <VBox maxWidth="1.7976931348623157E308" prefWidth="500.0" spacing="8.0" styleClass="general-card" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="general-card-title" text="Próximas Citas" />
+                              <VBox spacing="6.0" styleClass="general-appointments">
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="general-appointment-row">
+                                       <children>
+                                          <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label styleClass="general-appointment-title" text="Próxima cita 1" />
+                                                <Label styleClass="general-appointment-subtitle" text="Admin - Juan Pérez" />
+                                             </children>
+                                          </VBox>
+                                          <Label styleClass="general-status-waiting" text="En Espera" />
+                                       </children>
+                                    </HBox>
+                                    <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="general-appointment-row">
+                                       <children>
+                                          <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label styleClass="general-appointment-title" text="Próxima cita 2" />
+                                                <Label styleClass="general-appointment-subtitle" text="Admin - Juan Pérez" />
+                                             </children>
+                                          </VBox>
+                                          <Label styleClass="general-status-diagnostic" text="En Diagnóstico" />
+                                       </children>
+                                    </HBox>
+                                    <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="general-appointment-row">
+                                       <children>
+                                          <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label styleClass="general-appointment-title" text="Próxima cita 3" />
+                                                <Label styleClass="general-appointment-subtitle" text="Admin - Juan Pérez" />
+                                             </children>
+                                          </VBox>
+                                          <Label styleClass="general-status-ready" text="Listo" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="12.0" left="14.0" right="14.0" top="12.0" />
+                           </padding>
+                        </VBox>
+                     </children>
+                  </HBox>
+
+                  <VBox prefHeight="190.0" spacing="8.0" styleClass="general-card">
+                     <children>
+                        <Label styleClass="general-card-title" text="Últimos Movimientos / Estado General" />
+                        <TableView fx:id="tvUltimosMovimientos" styleClass="general-table" VBox.vgrow="ALWAYS">
+                           <columns>
+                              <TableColumn prefWidth="85.0" text="ID" />
+                              <TableColumn prefWidth="190.0" text="Cliente" />
+                              <TableColumn prefWidth="220.0" text="Vehículo" />
+                              <TableColumn prefWidth="330.0" text="Servicio" />
+                              <TableColumn prefWidth="137.0" text="Estado" />
+                           </columns>
+                           <placeholder>
+                              <Label styleClass="general-table-placeholder" text="Sin movimientos registrados" />
+                           </placeholder>
+                        </TableView>
+                     </children>
+                     <padding>
+                        <Insets bottom="12.0" left="14.0" right="14.0" top="12.0" />
+                     </padding>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="16.0" left="16.0" right="16.0" top="14.0" />
+               </padding>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+</BorderPane>
