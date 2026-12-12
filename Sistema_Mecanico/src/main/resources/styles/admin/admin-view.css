@@ -1,0 +1,537 @@
+/* ==========================================================================
+   admin-view.css
+   Hoja de estilos de la vista "Panel de Administración".
+   Se enlaza desde view/admin-view.fxml.
+
+   Paleta base:
+     fondo general ..... #f3f6fa
+     tarjetas .......... #ffffff
+     bordes ............ #e3e9f1
+     texto principal ... #1f2a37
+     texto secundario .. #637286
+     azul de acento .... #4a9fe0
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Base de la vista
+   -------------------------------------------------------------------------- */
+
+.admin-root {
+    -fx-background-color: #f3f6fa;
+    -fx-font-family: "System";
+    -fx-font-size: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Cabecera
+   -------------------------------------------------------------------------- */
+
+.admin-header-wrap,
+.admin-header {
+    -fx-background-color: #ffffff;
+}
+
+.admin-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a37;
+}
+
+.admin-subtitle {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #7c8a9c;
+}
+
+.admin-header-separator {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.admin-header-separator .line {
+    -fx-border-color: #e6ebf2 transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* --------------------------------------------------------------------------
+   Pestañas
+   -------------------------------------------------------------------------- */
+
+.admin-tabs {
+    -fx-background-color: #ffffff;
+    -fx-tab-min-height: 36px;
+    -fx-tab-max-height: 36px;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.admin-tabs .tab-header-area {
+    -fx-background-color: #ffffff;
+    -fx-padding: 0 20 0 20;
+    -fx-border-color: transparent transparent #e8edf4 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.admin-tabs .tab-header-background {
+    -fx-background-color: #ffffff;
+}
+
+.admin-tabs .headers-region {
+    -fx-background-color: transparent;
+}
+
+.admin-tabs .tab {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent #e8edf4 transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.admin-tabs .tab .tab-label {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11.5px;
+}
+
+.admin-tabs .tab:hover .tab-label {
+    -fx-text-fill: #334155;
+}
+
+.admin-tabs .tab:selected {
+    -fx-border-color: transparent #e8edf4 #4a9fe0 transparent;
+    -fx-border-width: 0 1 2 0;
+}
+
+.admin-tabs .tab:selected .tab-label {
+    -fx-text-fill: #1f2a37;
+    -fx-font-weight: bold;
+}
+
+.admin-tabs .tab:selected .focus-indicator {
+    -fx-border-color: transparent;
+}
+
+.admin-tabs .tab-content-area {
+    -fx-background-color: #f3f6fa;
+    -fx-padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll y contenido
+   -------------------------------------------------------------------------- */
+
+.admin-scroll {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.admin-scroll > .viewport {
+    -fx-background-color: #f3f6fa;
+}
+
+.admin-scroll > .corner {
+    -fx-background-color: transparent;
+}
+
+.admin-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-padding: 0 1;
+}
+
+.admin-scroll .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+
+.admin-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #cfd8e3;
+    -fx-background-radius: 4;
+}
+
+.admin-scroll .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #b8c5d4;
+}
+
+.admin-scroll .scroll-bar .increment-button,
+.admin-scroll .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 2 3;
+}
+
+.admin-scroll .scroll-bar .increment-arrow,
+.admin-scroll .scroll-bar .decrement-arrow {
+    -fx-background-color: #9aa6b5;
+    -fx-padding: 2 2;
+}
+
+.admin-content {
+    -fx-background-color: transparent;
+}
+
+.admin-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 9;
+    -fx-border-color: #e3e9f1;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-effect: dropshadow(gaussian, rgba(31, 42, 55, 0.045), 10, 0, 0, 2);
+}
+
+.admin-section-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a37;
+}
+
+.admin-section-subtitle {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #64748b;
+}
+
+/* --------------------------------------------------------------------------
+   Tabla de usuarios
+   -------------------------------------------------------------------------- */
+
+.admin-table-card {
+    -fx-background-color: transparent;
+}
+
+.admin-table {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 4;
+    -fx-border-color: #e3e9f1;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-padding: 0;
+    -fx-fixed-cell-size: 23px;
+    -fx-table-cell-border-color: transparent;
+}
+
+.admin-table .column-header-background {
+    -fx-background-color: #f6f8fb;
+    -fx-border-color: transparent transparent #e8edf4 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.admin-table .column-header,
+.admin-table .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent #e8edf4 transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-size: 28px;
+    -fx-padding: 0 6;
+}
+
+.admin-table .column-header .label {
+    -fx-alignment: center;
+    -fx-text-fill: #1f2937;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 0;
+}
+
+.admin-table .table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #eef2f7 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-table-cell-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.admin-table .table-row-cell:hover {
+    -fx-background-color: #f7faff;
+}
+
+.admin-table .table-row-cell:selected {
+    -fx-background-color: #eaf4fd;
+}
+
+.admin-table .table-row-cell:selected .table-cell {
+    -fx-text-fill: #2b6fa8;
+}
+
+.admin-table .table-row-cell:empty {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #eef2f7 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.admin-table .table-row-cell:empty .table-cell {
+    -fx-border-color: transparent;
+}
+
+.admin-table .table-cell {
+    -fx-alignment: center-left;
+    -fx-text-fill: #465568;
+    -fx-font-size: 10.5px;
+    -fx-padding: 0 8;
+    -fx-border-color: transparent;
+}
+
+.admin-table .table-cell:selected {
+    -fx-text-fill: #2b6fa8;
+}
+
+.admin-table .placeholder .label,
+.admin-table-placeholder {
+    -fx-text-fill: #97a4b4;
+    -fx-font-size: 12px;
+}
+
+.admin-table .corner {
+    -fx-background-color: transparent;
+}
+
+.admin-table .scroll-bar:vertical,
+.admin-table .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-padding: 0 1;
+}
+
+.admin-table .scroll-bar:vertical .track,
+.admin-table .scroll-bar:horizontal .track {
+    -fx-background-color: transparent;
+}
+
+.admin-table .scroll-bar:vertical .thumb,
+.admin-table .scroll-bar:horizontal .thumb {
+    -fx-background-color: #d3dce6;
+    -fx-background-radius: 4;
+}
+
+.admin-table .scroll-bar .increment-button,
+.admin-table .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 2 3;
+}
+
+.admin-table .scroll-bar .increment-arrow,
+.admin-table .scroll-bar .decrement-arrow {
+    -fx-background-color: #9aa6b5;
+    -fx-padding: 2 2;
+}
+
+/* --------------------------------------------------------------------------
+   Acciones de la tabla
+   -------------------------------------------------------------------------- */
+
+.admin-table-actions {
+    -fx-padding: 0;
+}
+
+.admin-primary-button,
+.admin-secondary-button,
+.admin-danger-button {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+    -fx-border-color: #d7dee8;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-text-fill: #374151;
+    -fx-font-size: 10.5px;
+    -fx-padding: 4 7;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.admin-primary-button:hover,
+.admin-secondary-button:hover {
+    -fx-background-color: #f6f9fc;
+    -fx-border-color: #c8d3e0;
+}
+
+.admin-primary-button:pressed,
+.admin-secondary-button:pressed {
+    -fx-background-color: #eef3f8;
+}
+
+.admin-danger-button:hover {
+    -fx-background-color: #fdf2f2;
+    -fx-border-color: #e8b4b4;
+    -fx-text-fill: #b45555;
+}
+
+.admin-danger-button:pressed {
+    -fx-background-color: #fbe8e8;
+}
+
+.admin-primary-button:focused,
+.admin-secondary-button:focused,
+.admin-danger-button:focused {
+    -fx-border-color: #b9c9db;
+}
+
+/* --------------------------------------------------------------------------
+   Tarjeta de permisos
+   -------------------------------------------------------------------------- */
+
+.admin-permissions-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 6;
+    -fx-border-color: #e3e9f1;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+}
+
+.admin-permissions-title {
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #26374a;
+}
+
+.admin-permissions-card .check-box {
+    -fx-text-fill: #374151;
+    -fx-font-size: 10.5px;
+    -fx-mark-color: #374151;
+    -fx-padding: 0;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.admin-permissions-card .check-box > .box {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 3;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+    -fx-padding: 3;
+}
+
+.admin-permissions-card .check-box:selected > .box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #9aa6b5;
+}
+
+.admin-permissions-card .check-box:hover > .box {
+    -fx-border-color: #94a3b8;
+}
+
+.admin-permissions-card .check-box:disabled {
+    -fx-opacity: 0.45;
+}
+
+.admin-permissions-arrow {
+    -fx-background-color: #6b7280;
+    -fx-background-insets: 0;
+    -fx-background-radius: 50;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-padding: 1 8;
+    -fx-alignment: center;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.admin-permissions-arrow:hover {
+    -fx-background-color: #4b5563;
+}
+
+.admin-permissions-arrow:pressed {
+    -fx-background-color: #3b4452;
+}
+
+/* --------------------------------------------------------------------------
+   Parámetros del sistema
+   -------------------------------------------------------------------------- */
+
+.admin-field-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #55657a;
+}
+
+.admin-status-badge {
+    -fx-background-color: #3cba7a;
+    -fx-background-radius: 20;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 9;
+}
+
+.admin-text-field {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+    -fx-border-color: #d7dee8;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-text-fill: #344052;
+    -fx-prompt-text-fill: #9aa6b5;
+    -fx-font-size: 11px;
+    -fx-padding: 4 8;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.admin-text-field:hover {
+    -fx-border-color: #c8d3e0;
+}
+
+.admin-text-field:focused {
+    -fx-border-color: #b9c9db;
+}
+
+/* Interruptor de mantenimiento */
+
+.admin-toggle {
+    -fx-background-color: #e5e7eb, #ffffff;
+    -fx-background-insets: 0, 2 22 2 2;
+    -fx-background-radius: 11, 9;
+    -fx-border-color: #d7dee8;
+    -fx-border-width: 1;
+    -fx-border-radius: 11;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.admin-toggle:selected {
+    -fx-background-color: #4a9fe0, #ffffff;
+    -fx-background-insets: 0, 2 2 2 22;
+}
+
+.admin-toggle:hover {
+    -fx-border-color: #b9c9db;
+}
+
+/* --------------------------------------------------------------------------
+   Pestañas en construcción
+   -------------------------------------------------------------------------- */
+
+.admin-placeholder-wrap {
+    -fx-background-color: #f3f6fa;
+}
+
+.admin-placeholder {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a37;
+}
+
+.admin-placeholder-hint {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #7c8a9c;
+}
+
+/* --------------------------------------------------------------------------
+   Ajustes finos de foco
+   -------------------------------------------------------------------------- */
+
+.admin-root .button:focused,
+.admin-root .text-field:focused,
+.admin-root .table-view:focused,
+.admin-root .toggle-button:focused,
+.admin-root .check-box:focused,
+.admin-root .tab-pane:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
