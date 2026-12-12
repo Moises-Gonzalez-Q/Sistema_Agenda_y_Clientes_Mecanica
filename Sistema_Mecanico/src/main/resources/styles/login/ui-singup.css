@@ -1,8 +1,8 @@
 /* ==========================================================================
    ui-singup.css
    Vista: Registro de Nueva Empresa y Administrador (ui-signup.fxml)
-   Identidad visual: fondo gris claro, tarjeta blanca, acento azul acero,
-   campos con borde suave, foco azul y botones redondeados.
+   Identidad visual: tarjeta translúcida sobre el fondo de autenticación,
+   acento azul acero, campos con borde suave, foco azul y botones redondeados.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -11,13 +11,16 @@
 #bpContenedorPrincipal {
     -fx-font-family: "System";
     -fx-font-size: 14px;
-    -fx-background-color: #eef1f4, #fbfcfd;
+    -fx-background-color:
+        rgba(238, 241, 244, 0.28),
+        rgba(251, 252, 253, 0.88);
     -fx-background-insets: 0, 14;
     -fx-background-radius: 0, 14;
-    -fx-border-color: #dfe4ea;
+    -fx-border-color: rgba(255, 255, 255, 0.45);
     -fx-border-width: 1;
     -fx-border-insets: 14;
     -fx-border-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(2, 8, 20, 0.35), 24, 0.0, 0, 8);
     -fx-padding: 24 32 20 32;
 }
 
@@ -85,13 +88,13 @@
    -------------------------------------------------------------------------- */
 #tpDatosEmpresa,
 #tpDatosAdministrador {
-    -fx-background-color: #ffffff;
+    -fx-background-color: transparent;
     -fx-background-insets: 0;
     -fx-background-radius: 10;
-    -fx-border-color: #d8dee6;
+    -fx-border-color: rgba(207, 216, 227, 0.85);
     -fx-border-width: 1;
     -fx-border-radius: 10;
-    -fx-effect: dropshadow(gaussian, rgba(31, 42, 55, 0.055), 18, 0.0, 0, 4);
+    -fx-effect: none;
 }
 
 #tpDatosEmpresa {
