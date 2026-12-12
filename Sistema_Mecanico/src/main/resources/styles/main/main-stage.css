@@ -36,19 +36,6 @@
     -fx-background-color: #122130;
 }
 
-.menu-empresa {
-    -fx-font-family: "System";
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #F8EFD3;
-}
-
-.menu-dato {
-    -fx-font-family: "System";
-    -fx-font-size: 12px;
-    -fx-text-fill: rgba(248, 239, 211, 0.78);
-}
-
 .menu-button {
     -fx-background-color: transparent;
     -fx-background-insets: 0;
@@ -77,24 +64,6 @@
 
 .menu-button:focused {
     -fx-border-color: #C0902E;
-}
-
-/* Barra de suscripción */
-
-.menu-progress {
-    -fx-accent: #4EA1AF;
-    -fx-control-inner-background: #122130;
-    -fx-background-color: transparent;
-}
-
-.menu-progress > .track {
-    -fx-background-color: rgba(248, 239, 211, 0.18);
-    -fx-background-radius: 4;
-}
-
-.menu-progress > .bar {
-    -fx-background-color: #4EA1AF;
-    -fx-background-radius: 4;
 }
 
 /* Scrollbar del menú */

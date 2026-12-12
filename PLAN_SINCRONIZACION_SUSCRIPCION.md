@@ -3,7 +3,13 @@
 **Proyecto:** Sistema Mecánico
 **Fecha:** 2026-12-11
 **Estado:** plan aprobado para implementar. **No se ha ejecutado nada todavía.**
-**Referencias:** `BaseDeDatos/CONTEXTO_TABLAS_PARA_JAVA.md`, `BaseDeDatos/PLAN_COMPATIBILIDAD_JAVA_DB.md`
+**Referencias (plan histórico):** `BaseDeDatos/CONTEXTO_TABLAS_PARA_JAVA.md`, `BaseDeDatos/PLAN_COMPATIBILIDAD_JAVA_DB.md`
+
+> **Nota (2026-12-12):** la barra de suscripción del menú lateral y su `Timeline` de
+> 60 s se eliminaron de `main-stage.fxml`, `MainStageController` y `SuscripcionController`
+> (además de `MainStageController.refrescarBarraSuscripcion()`). Este documento queda como
+> registro histórico del plan; hoy la sincronización de vencimientos ocurre al abrir
+> `Suscripcion.fxml` y al pagar, no periódicamente.
 
 ---
 

@@ -258,7 +258,6 @@ public class SuscripcionController {
             mostrarAlerta(Alert.AlertType.INFORMATION, "Pago registrado",
                     "La suscripción de prueba quedó activa. ID: " + id);
             cargarSuscripcion();
-            MainStageController.refrescarBarraSuscripcion();
         } catch (RuntimeException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error al registrar el pago",
                     "No se pudo registrar el pago de la suscripción.");
