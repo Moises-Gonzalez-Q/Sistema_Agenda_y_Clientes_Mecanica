@@ -181,7 +181,7 @@ public class SuscripcionController {
         String estadoTexto = vigente ? nombreEstado.toUpperCase() : "VENCIDA";
 
         lblEstadoSuscripcion.setText("Estado: " + estadoTexto + " - " + nombrePlan);
-        lblEstadoSuscripcion.setStyle(estiloEstado(vigente));
+        aplicarEstiloEstadoSuscripcion(vigente);
 
         lblPlanActual.setText("Plan Actual: " + nombrePlan);
         lblProximoPago.setText(vigente
@@ -217,7 +217,7 @@ public class SuscripcionController {
         suscripcionActual = null;
 
         lblEstadoSuscripcion.setText("Estado: SIN SUSCRIPCIÓN");
-        lblEstadoSuscripcion.setStyle(estiloEstado(false));
+        aplicarEstiloEstadoSuscripcion(false);
         lblPlanActual.setText("Plan Actual: —");
         lblProximoPago.setText("Próximo Pago: —");
         lblMetodoPago.setText("Método de Pago: —");
@@ -287,15 +287,12 @@ public class SuscripcionController {
         return fecha == null ? "—" : FORMATO_FECHA.format(fecha);
     }
 
-    private String estiloEstado(boolean activa) {
-        if (activa) {
-            return "-fx-background-color: #e6f7ec; -fx-text-fill: #1f8a4c; "
-                    + "-fx-background-radius: 8; -fx-padding: 6 12 6 12; "
-                    + "-fx-font-size: 12px; -fx-font-weight: bold;";
-        }
-        return "-fx-background-color: #fff4e5; -fx-text-fill: #b76e00; "
-                + "-fx-background-radius: 8; -fx-padding: 6 12 6 12; "
-                + "-fx-font-size: 12px; -fx-font-weight: bold;";
+    private void aplicarEstiloEstadoSuscripcion(boolean activa) {
+        lblEstadoSuscripcion.getStyleClass().removeAll(
+                "subscription-status-active", "subscription-status-expired");
+        lblEstadoSuscripcion.getStyleClass().add(activa
+                ? "subscription-status-active"
+                : "subscription-status-expired");
     }
 
     private void accionPendiente(String accion) {
