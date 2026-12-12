@@ -1,295 +1,123 @@
 /* ==========================================================================
    ui-singup.css
    Vista: Registro de Nueva Empresa y Administrador (ui-signup.fxml)
-   Identidad visual: tarjeta translúcida sobre el fondo de autenticación,
-   acento azul acero, campos con borde suave, foco azul y botones redondeados.
+   Reutiliza la tarjeta de vidrio de auth-stage.css y agrega los estilos
+   propios del formulario de registro.
+
+   auth_signup_card_blur.png: recorte 620x430 de auth_background.png,
+   blur 6 y alpha 92. Regenerar si cambia el fondo o la tarjeta.
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   1. Lienzo y tarjeta principal
-   -------------------------------------------------------------------------- */
-#bpContenedorPrincipal {
-    -fx-font-family: "System";
-    -fx-font-size: 14px;
-    -fx-background-color:
-        rgba(238, 241, 244, 0.28),
-        rgba(251, 252, 253, 0.88);
-    -fx-background-insets: 0, 14;
-    -fx-background-radius: 0, 14;
-    -fx-border-color: rgba(255, 255, 255, 0.45);
-    -fx-border-width: 1;
-    -fx-border-insets: 14;
-    -fx-border-radius: 14;
-    -fx-effect: dropshadow(gaussian, rgba(2, 8, 20, 0.35), 24, 0.0, 0, 8);
-    -fx-padding: 24 32 20 32;
+.signup-root {
+    -fx-padding: 0 90 40 0;
 }
 
-/* --------------------------------------------------------------------------
-   2. Encabezado "Configuración de Registro Inicial"
-   -------------------------------------------------------------------------- */
-#tpPanelRegistroInicial {
-    -fx-background-color: transparent;
-    -fx-background-insets: 0;
-    -fx-padding: 0;
-    -fx-graphic: url("../../img/icons/gear.png");
-    -fx-graphic-text-gap: 12;
+/* La tarjeta de registro es más ancha porque contiene seis campos. */
+#signupCard {
+    -fx-background-image: url("../../img/auth_signup_card_blur.png");
+    -fx-background-size: 100% 100%;
+    -fx-background-repeat: no-repeat;
+    -fx-padding: 24 28 22 28;
 }
 
-#tpPanelRegistroInicial > .title {
-    -fx-background-color: transparent;
-    -fx-background-insets: 0;
-    -fx-border-color: transparent transparent #dfe4ea transparent;
-    -fx-border-width: 0 0 1 0;
-    -fx-padding: 0 0 10 0;
-    -fx-font-size: 21px;
+#signupCard .signup-field-label {
+    -fx-font-size: 12px;
+}
+
+#signupCard .signup-section {
+    -fx-text-fill: #c0902e;
+    -fx-font-size: 11px;
     -fx-font-weight: bold;
-    -fx-text-fill: #1f2a37;
-}
-
-#tpPanelRegistroInicial > .content {
-    -fx-background-color: transparent;
-    -fx-background-insets: 0;
-    -fx-border-color: transparent;
-    -fx-padding: 0;
-}
-
-/* Ocultar la flecha de colapso (las secciones son fijas) */
-#tpPanelRegistroInicial > .title > .arrow-button,
-#tpDatosEmpresa > .title > .arrow-button,
-#tpDatosAdministrador > .title > .arrow-button {
-    -fx-background-color: transparent;
-    -fx-padding: 0;
-}
-
-#tpPanelRegistroInicial > .title > .arrow-button > .arrow,
-#tpDatosEmpresa > .title > .arrow-button > .arrow,
-#tpDatosAdministrador > .title > .arrow-button > .arrow {
-    -fx-background-color: transparent;
-    -fx-padding: 0;
-}
-
-/* --------------------------------------------------------------------------
-   3. Contenedor de la tarjeta y formularios
-   -------------------------------------------------------------------------- */
-#apContenedorRegistro {
-    -fx-padding: 10 0 0 0;
-}
-
-#vbContenedorVertical {
-    -fx-spacing: 18;
-}
-
-.logo-marca {
-    -fx-opacity: 0.96;
-}
-
-/* --------------------------------------------------------------------------
-   4. Secciones tipo "fieldset" (Datos de la Empresa / del Administrador)
-   -------------------------------------------------------------------------- */
-#tpDatosEmpresa,
-#tpDatosAdministrador {
-    -fx-background-color: transparent;
-    -fx-background-insets: 0;
-    -fx-background-radius: 10;
-    -fx-border-color: rgba(207, 216, 227, 0.85);
-    -fx-border-width: 1;
-    -fx-border-radius: 10;
-    -fx-effect: none;
-}
-
-#tpDatosEmpresa {
-    -fx-graphic: url("../../img/icons/building.png");
-    -fx-graphic-text-gap: 10;
-}
-
-#tpDatosAdministrador {
-    -fx-graphic: url("../../img/icons/person.png");
-    -fx-graphic-text-gap: 10;
-}
-
-#tpDatosEmpresa > .title,
-#tpDatosAdministrador > .title {
-    -fx-background-color: transparent;
-    -fx-background-insets: 0;
-    -fx-border-color: transparent transparent #e4e9ef transparent;
-    -fx-border-width: 0 0 1 0;
-    -fx-padding: 10 16 10 16;
-    -fx-font-size: 15px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #253243;
-}
-
-#tpDatosEmpresa > .content,
-#tpDatosAdministrador > .content {
-    -fx-background-color: transparent;
-    -fx-background-insets: 0;
-    -fx-border-color: transparent;
-    -fx-padding: 0;
-}
-
-.formulario {
-    -fx-padding: 12 18 12 18;
-}
-
-.formulario .label {
-    -fx-text-fill: #2a3543;
-    -fx-font-size: 14px;
-}
-
-/* --------------------------------------------------------------------------
-   5. Campos de texto y contraseña
-   -------------------------------------------------------------------------- */
-#bpContenedorPrincipal .text-field,
-#bpContenedorPrincipal .password-field {
-    -fx-background-color: #ffffff;
-    -fx-background-insets: 0;
-    -fx-background-radius: 7;
-    -fx-border-color: #cfd8e3;
-    -fx-border-width: 1;
-    -fx-border-radius: 7;
-    -fx-padding: 0 12 0 12;
-    -fx-min-height: 40;
-    -fx-pref-height: 40;
-    -fx-font-size: 14px;
-    -fx-text-fill: #253243;
-    -fx-prompt-text-fill: #9aa6b5;
-    -fx-highlight-fill: #cfe4f7;
-    -fx-highlight-text-fill: #1f2a37;
-    -fx-focus-color: transparent;
-    -fx-faint-focus-color: transparent;
-}
-
-#bpContenedorPrincipal .text-field:hover,
-#bpContenedorPrincipal .password-field:hover {
-    -fx-border-color: #adbccd;
-}
-
-#bpContenedorPrincipal .text-field:focused,
-#bpContenedorPrincipal .password-field:focused {
-    -fx-border-color: #4a90d9;
-    -fx-border-width: 1.5;
-    -fx-effect: dropshadow(gaussian, rgba(74, 144, 217, 0.30), 9, 0.0, 0, 0);
+    -fx-padding: 4 0 0 0;
 }
 
 /* Grupo contraseña + botón del ojo */
 #hbContrasena {
-    -fx-background-color: #ffffff;
-    -fx-background-insets: 0;
-    -fx-background-radius: 7;
-    -fx-border-color: #cfd8e3;
-    -fx-border-width: 1;
-    -fx-border-radius: 7;
-    -fx-padding: 0;
-    -fx-min-height: 40;
-    -fx-pref-height: 40;
-}
-
-#hbContrasena .password-field {
     -fx-background-color: transparent;
-    -fx-background-insets: 0;
-    -fx-background-radius: 7 0 0 7;
     -fx-border-color: transparent;
-    -fx-border-width: 0;
-    -fx-effect: null;
 }
 
-#hbContrasena .password-field:focused {
-    -fx-border-color: #4a90d9;
-    -fx-border-width: 2 0 2 2;
+#hbContrasena .password-field,
+#hbContrasena .text-field {
+    -fx-background-radius: 7 0 0 7;
     -fx-border-radius: 7 0 0 7;
-    -fx-effect: null;
 }
 
-/* --------------------------------------------------------------------------
-   6. Botón del ojo
-   -------------------------------------------------------------------------- */
 #btnMostrarContrasena {
-    -fx-background-color: transparent;
+    -fx-background-color: rgba(255, 255, 255, 0.84);
     -fx-background-insets: 0;
     -fx-background-radius: 0 7 7 0;
-    -fx-border-color: transparent transparent transparent #e2e7ed;
+    -fx-border-color: transparent transparent transparent rgba(255, 255, 255, 0.18);
     -fx-border-width: 0 0 0 1;
-    -fx-padding: 0 12 0 12;
+    -fx-border-radius: 0 7 7 0;
+    -fx-min-height: 38;
+    -fx-pref-height: 38;
+    -fx-padding: 0 10 0 10;
     -fx-cursor: hand;
     -fx-graphic: url("../../img/icons/eye.png");
     -fx-content-display: graphic-only;
-    -fx-opacity: 0.85;
 }
 
 #btnMostrarContrasena:hover {
-    -fx-background-color: #f2f6fa;
-    -fx-opacity: 1;
+    -fx-background-color: #ffffff;
 }
 
 #btnMostrarContrasena:pressed {
-    -fx-background-color: #e7eef5;
+    -fx-background-color: #e2e8f0;
 }
 
-#btnMostrarContrasena:focused {
-    -fx-background-color: #f2f6fa;
-    -fx-border-color: transparent transparent transparent #4a90d9;
-}
-
-/* --------------------------------------------------------------------------
-   7. Barra de botones y botones
-   -------------------------------------------------------------------------- */
-#hbContenedorBotones {
-    -fx-alignment: center-right;
-    -fx-padding: 10 4 2 4;
-}
-
-#bpContenedorPrincipal .button {
-    -fx-background-insets: 0;
-    -fx-background-radius: 7;
-    -fx-border-radius: 7;
-    -fx-border-width: 1;
-    -fx-padding: 0 22 0 22;
-    -fx-min-height: 40;
-    -fx-pref-height: 40;
-    -fx-font-family: "System";
-    -fx-font-size: 14px;
+/* Botones del formulario */
+#btnCancelar {
+    -fx-background-color: rgba(8, 18, 30, 0.45);
+    -fx-text-fill: #f1f5f9;
+    -fx-font-size: 12px;
     -fx-font-weight: bold;
+    -fx-background-radius: 7;
+    -fx-border-color: rgba(255, 255, 255, 0.30);
+    -fx-border-width: 1;
+    -fx-border-radius: 7;
+    -fx-padding: 9 18 9 18;
     -fx-cursor: hand;
 }
 
-#btnCancelar {
-    -fx-background-color: #f8f9fb;
-    -fx-text-fill: #2a3543;
-    -fx-border-color: #d5dce5;
-}
-
 #btnCancelar:hover {
-    -fx-background-color: #eef2f7;
-    -fx-border-color: #c3ccd8;
+    -fx-background-color: rgba(255, 255, 255, 0.10);
 }
 
 #btnCancelar:pressed {
-    -fx-background-color: #e3e9f0;
+    -fx-background-color: rgba(255, 255, 255, 0.16);
 }
 
 #btnCancelar:focused {
-    -fx-border-color: #4a90d9;
+    -fx-border-color: #7dd3fc;
 }
 
 #btnCrearEmpresaUsuario {
-    -fx-background-color: #2f7fbe;
+    -fx-background-color: #2563eb;
     -fx-text-fill: #ffffff;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7;
     -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
     -fx-graphic: url("../../img/icons/person-white.png");
     -fx-graphic-text-gap: 8;
-    -fx-effect: dropshadow(gaussian, rgba(47, 127, 190, 0.30), 10, 0.0, 0, 2);
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.30), 10, 0.0, 0, 2);
 }
 
 #btnCrearEmpresaUsuario:hover {
-    -fx-background-color: #3a8dcc;
+    -fx-background-color: #3b82f6;
+    -fx-effect: dropshadow(three-pass-box, rgba(59, 130, 246, 0.60), 12, 0, 0, 0);
 }
 
 #btnCrearEmpresaUsuario:pressed {
-    -fx-background-color: #256aa3;
-    -fx-effect: dropshadow(gaussian, rgba(37, 106, 163, 0.22), 6, 0.0, 0, 1);
+    -fx-background-color: #1d4ed8;
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.22), 6, 0.0, 0, 1);
 }
 
 #btnCrearEmpresaUsuario:focused {
-    -fx-border-color: #1f5c8f;
-    -fx-border-width: 2;
+    -fx-border-color: #93c5fd;
+    -fx-border-width: 1.5;
 }
