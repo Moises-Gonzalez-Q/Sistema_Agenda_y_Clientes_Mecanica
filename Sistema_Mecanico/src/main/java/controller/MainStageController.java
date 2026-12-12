@@ -27,7 +27,7 @@ import java.net.URL;
 import java.util.Optional;
 import javafx.util.Duration;
 
-public class MainStageController {
+public class  MainStageController {
 
     private static final String VISTA_GENERAL = "/view/vista_general-view.fxml";
     private static final String VISTA_CLIENTES = "/view/cliente-view.fxml";
