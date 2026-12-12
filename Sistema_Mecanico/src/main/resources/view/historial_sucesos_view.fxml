@@ -17,13 +17,13 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="540.0" minWidth="760.0" prefHeight="620.0" prefWidth="1030.0" styleClass="history-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="540.0" minWidth="760.0" prefHeight="620.0" prefWidth="1030.0" styleClass="history-root" stylesheets="@../styles/historial/historial_sucesos-view.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <top>
       <VBox styleClass="history-header-wrap">
          <children>
             <GridPane hgap="14.0" styleClass="history-header">
                <columnConstraints>
-                  <ColumnConstraints minWidth="220.0" prefWidth="220.0" />
+                  <ColumnConstraints minWidth="220.0" prefWidth="335.0" />
                   <ColumnConstraints hgrow="ALWAYS" />
                </columnConstraints>
                <children>
@@ -33,12 +33,12 @@
                         <Label styleClass="history-subtitle" text="Sistema  &gt;  Registro de Actividad" />
                      </children>
                   </VBox>
-                  <FlowPane alignment="CENTER_RIGHT" hgap="10.0" styleClass="history-header-actions" vgap="8.0" GridPane.columnIndex="1">
+                  <FlowPane alignment="CENTER_RIGHT" hgap="8.0" styleClass="history-header-actions" vgap="8.0" GridPane.columnIndex="1">
                      <children>
-                        <TextField fx:id="tfFiltroSucesos" prefWidth="180.0" promptText="Filtrar sucesos..." styleClass="history-search-field" />
-                        <TextField fx:id="tfRangoFechas" prefWidth="275.0" promptText="Desde: DD/MM/AAAA - Hasta: DD/MM/AAAA" styleClass="history-date-range-field" />
-                        <Button fx:id="btnExportarLog" mnemonicParsing="false" prefWidth="145.0" styleClass="history-secondary-button" text="Exportar Log (CSV)" />
-                        <Button fx:id="btnLimpiarFiltros" mnemonicParsing="false" prefWidth="125.0" styleClass="history-secondary-button" text="Limpiar Filtros" />
+                        <TextField fx:id="tfFiltroSucesos" prefWidth="135.0" promptText="Filtrar sucesos..." styleClass="history-search-field" />
+                        <TextField fx:id="tfRangoFechas" prefWidth="255.0" promptText="Desde: DD/MM/AAAA - Hasta: DD/MM/AAAA" styleClass="history-date-range-field" />
+                        <Button fx:id="btnExportarLog" mnemonicParsing="false" prefWidth="125.0" styleClass="history-secondary-button" text="Exportar Log (CSV)" />
+                        <Button fx:id="btnLimpiarFiltros" mnemonicParsing="false" prefWidth="100.0" styleClass="history-secondary-button" text="Limpiar Filtros" />
                      </children>
                   </FlowPane>
                </children>
@@ -95,12 +95,12 @@
                            <children>
                               <TableView fx:id="tvHistorial" styleClass="history-table" VBox.vgrow="ALWAYS">
                                  <columns>
-                                    <TableColumn prefWidth="135.0" text="Timestamp / Fecha y Hora" />
-                                    <TableColumn prefWidth="70.0" text="Nivel" />
-                                    <TableColumn prefWidth="100.0" text="Usuario / Operador" />
-                                    <TableColumn prefWidth="100.0" text="Módulo / Suceso" />
-                                    <TableColumn prefWidth="210.0" text="Descripción detallada del evento" />
-                                    <TableColumn prefWidth="85.0" text="Dirección IP / Terminal" />
+                                    <TableColumn prefWidth="146.0" text="Timestamp / Fecha y Hora" />
+                                    <TableColumn prefWidth="90.0" text="Nivel" />
+                                    <TableColumn prefWidth="108.0" text="Usuario / Operador" />
+                                    <TableColumn prefWidth="94.0" text="Módulo / Suceso" />
+                                    <TableColumn prefWidth="178.0" text="Descripción detallada del evento" />
+                                    <TableColumn prefWidth="130.0" text="Dirección IP / Terminal" />
                                  </columns>
                                  <placeholder>
                                     <Label styleClass="history-table-placeholder" text="No hay sucesos registrados" />
@@ -109,7 +109,7 @@
                            </children>
                         </VBox>
 
-                        <VBox maxWidth="240.0" minWidth="210.0" prefWidth="240.0" spacing="8.0" styleClass="history-detail-card" HBox.hgrow="NEVER">
+                        <VBox maxWidth="200.0" minWidth="190.0" prefWidth="200.0" spacing="8.0" styleClass="history-detail-card" HBox.hgrow="NEVER">
                            <children>
                               <HBox alignment="CENTER_LEFT" spacing="8.0">
                                  <children>
@@ -117,9 +117,9 @@
                                     <Button mnemonicParsing="false" styleClass="history-detail-arrow" text="›" />
                                  </children>
                               </HBox>
-                              <GridPane hgap="6.0" vgap="5.0">
+                              <GridPane hgap="6.0" maxWidth="1.7976931348623157E308" vgap="5.0">
                                  <columnConstraints>
-                                    <ColumnConstraints minWidth="100.0" prefWidth="100.0" />
+                                    <ColumnConstraints minWidth="70.0" prefWidth="70.0" />
                                     <ColumnConstraints hgrow="ALWAYS" />
                                  </columnConstraints>
                                  <children>
@@ -139,7 +139,7 @@
                                     <Label fx:id="lblDetalleUserAgent" maxWidth="1.7976931348623157E308" styleClass="history-detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                                  </children>
                               </GridPane>
-                              <Region VBox.vgrow="ALWAYS" />
+                              <Region />
                               <Hyperlink fx:id="hlVerRegistroCompleto" styleClass="history-detail-link" text="Ver registro completo" />
                            </children>
                            <padding>
