@@ -1,21 +1,52 @@
 /* ==========================================================================
    main-stage.css
-   Estilo base del menú lateral del Main Stage.
-   Se usa la clase .menu-button para que los próximos botones del menú
-   mantengan la misma apariencia.
+   Menú lateral del Main Stage.
+
+   Paleta oficial (styles/paleta-colores.md):
+     fondo de menús .... #122130
+     botones base ...... #4EA1AF
+     bordes/animación .. #C0902E
+     textos ............ #F8EFD3
+
+   Solo se usan esos tonos y alphas de los mismos.
    ========================================================================== */
+
+.main-stage-root {
+    -fx-background-color: #122130;
+}
+
+/* --------------------------------------------------------------------------
+   Menú lateral
+   -------------------------------------------------------------------------- */
+
+.menu-scroll {
+    -fx-background-color: #122130;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.menu-scroll > .viewport {
+    -fx-background-color: #122130;
+}
+
+.menu-scroll > .corner {
+    -fx-background-color: #122130;
+}
 
 .menu-empresa {
     -fx-font-family: "System";
     -fx-font-size: 14px;
     -fx-font-weight: bold;
-    -fx-text-fill: #1f2a37;
+    -fx-text-fill: #F8EFD3;
 }
 
 .menu-dato {
     -fx-font-family: "System";
     -fx-font-size: 12px;
-    -fx-text-fill: #5b6b80;
+    -fx-text-fill: rgba(248, 239, 211, 0.78);
 }
 
 .menu-button {
@@ -25,23 +56,85 @@
     -fx-border-color: transparent;
     -fx-border-width: 1;
     -fx-border-radius: 8;
-    -fx-text-fill: #253243;
+    -fx-text-fill: #F8EFD3;
     -fx-font-family: "System";
     -fx-font-size: 14px;
     -fx-font-weight: bold;
     -fx-alignment: center-left;
     -fx-padding: 12 16;
     -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
 }
 
 .menu-button:hover {
-    -fx-background-color: #eef2f7;
+    -fx-background-color: #4EA1AF;
 }
 
 .menu-button:pressed {
-    -fx-background-color: #e3e9f0;
+    -fx-background-color: rgba(78, 161, 175, 0.78);
 }
 
 .menu-button:focused {
-    -fx-border-color: #4a90d9;
+    -fx-border-color: #C0902E;
+}
+
+/* Barra de suscripción */
+
+.menu-progress {
+    -fx-accent: #4EA1AF;
+    -fx-control-inner-background: #122130;
+    -fx-background-color: transparent;
+}
+
+.menu-progress > .track {
+    -fx-background-color: rgba(248, 239, 211, 0.18);
+    -fx-background-radius: 4;
+}
+
+.menu-progress > .bar {
+    -fx-background-color: #4EA1AF;
+    -fx-background-radius: 4;
+}
+
+/* Scrollbar del menú */
+
+.menu-scroll .scroll-bar:vertical {
+    -fx-background-color: #122130;
+    -fx-padding: 0 1;
+}
+
+.menu-scroll .scroll-bar:vertical .track {
+    -fx-background-color: #122130;
+}
+
+.menu-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #4EA1AF;
+    -fx-background-radius: 4;
+}
+
+.menu-scroll .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #C0902E;
+}
+
+.menu-scroll .scroll-bar .increment-button,
+.menu-scroll .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 2 3;
+}
+
+.menu-scroll .scroll-bar .increment-arrow,
+.menu-scroll .scroll-bar .decrement-arrow {
+    -fx-background-color: #F8EFD3;
+    -fx-padding: 2 2;
+}
+
+/* Fondo del área central mientras no hay una vista cargada */
+
+.main-content {
+    -fx-background-color: #122130;
+    -fx-background-image: url("../../img/auth_signup_card_blur.png");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
 }

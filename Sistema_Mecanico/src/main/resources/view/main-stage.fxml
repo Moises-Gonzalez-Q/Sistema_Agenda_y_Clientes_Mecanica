@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 
 
-<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="540.0" minWidth="960.0" prefHeight="620.0" prefWidth="1230.0" fx:controller="controller.MainStageController" stylesheets="@../styles/main/main-stage.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="540.0" minWidth="960.0" prefHeight="620.0" prefWidth="1230.0" styleClass="main-stage-root" fx:controller="controller.MainStageController" stylesheets="@../styles/main/main-stage.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <left>
       <ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxWidth="200.0" prefHeight="620.0" prefWidth="200.0" styleClass="menu-scroll" vbarPolicy="AS_NEEDED" BorderPane.alignment="CENTER">
          <content>
@@ -111,6 +111,6 @@
       </ScrollPane>
    </left>
    <center>
-      <StackPane fx:id="spContenido" prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
+      <StackPane fx:id="spContenido" prefHeight="150.0" prefWidth="200.0" styleClass="main-content" BorderPane.alignment="CENTER" />
    </center>
 </BorderPane>
