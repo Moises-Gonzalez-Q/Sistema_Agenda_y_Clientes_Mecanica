@@ -5,6 +5,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
@@ -14,19 +15,32 @@
    <left>
       <VBox fx:id="vbMenuLateral" prefHeight="620.0" prefWidth="200.0" spacing="6.0" BorderPane.alignment="CENTER">
          <children>
+            <HBox alignment="CENTER" styleClass="menu-logo-wrap">
+               <children>
+                  <StackPane fx:id="logoBlock" maxHeight="120.0" maxWidth="120.0" minHeight="120.0" minWidth="120.0" prefHeight="120.0" prefWidth="120.0" styleClass="menu-logo-block" />
+               </children>
+               <VBox.margin>
+                  <Insets bottom="8.0" left="12.0" right="12.0" top="16.0" />
+               </VBox.margin>
+            </HBox>
             <VBox fx:id="vbInfoSesion" spacing="2.0">
                <children>
                   <Label fx:id="lblEmpresa" styleClass="menu-empresa" wrapText="true" />
                   <Label fx:id="lblUsuario" styleClass="menu-dato" />
                   <Label fx:id="lblEstado" styleClass="menu-dato" />
                   <Label fx:id="lblUsoSuscripcion" styleClass="menu-dato" wrapText="true" />
-                  <ProgressBar fx:id="pbUsoSuscripcion" prefWidth="168.0" progress="0.0" style="-fx-accent: #2f7fbe;" />
+                  <ProgressBar fx:id="pbUsoSuscripcion" prefWidth="168.0" progress="0.0" styleClass="menu-progress" />
                   <Label fx:id="lblTiempoSuscripcion" styleClass="menu-dato" wrapText="true" />
                </children>
                <VBox.margin>
                   <Insets bottom="10.0" left="16.0" right="12.0" top="20.0" />
                </VBox.margin>
             </VBox>
+            <Button fx:id="btnGeneral" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="General">
+               <VBox.margin>
+                  <Insets left="12.0" right="12.0" top="6.0" />
+               </VBox.margin>
+            </Button>
             <Button fx:id="btnClientes" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Clientes">
                <VBox.margin>
                   <Insets left="12.0" right="12.0" top="6.0" />
