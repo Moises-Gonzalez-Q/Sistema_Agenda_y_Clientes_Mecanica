@@ -29,6 +29,7 @@ import javafx.util.Duration;
 
 public class MainStageController {
 
+    private static final String VISTA_GENERAL = "/view/vista_general-view.fxml";
     private static final String VISTA_CLIENTES = "/view/cliente-view.fxml";
     private static final String VISTA_VEHICULOS = "/view/vehiculo-view.fxml";
     private static final String VISTA_FINANZAS = "/view/finanzas-view.fxml";
@@ -40,6 +41,9 @@ public class MainStageController {
 
     private final SuscripcionJdbcDAO suscripcionDAO = new SuscripcionJdbcDAO();
     private Timeline controlSuscripcion;
+
+    @FXML
+    private Button btnGeneral;
 
     @FXML
     private Button btnClientes;
@@ -105,6 +109,7 @@ public class MainStageController {
         actualizarProgresoSuscripcion();
         iniciarControlSuscripcion();
         configurarCierreVentana();
+        btnGeneral.setOnAction(event -> mostrarVista(VISTA_GENERAL, "General"));
         btnClientes.setOnAction(event -> mostrarVista(VISTA_CLIENTES, "Clientes"));
         btnVehiculos.setOnAction(event -> mostrarVista(VISTA_VEHICULOS, "Vehículos"));
         btnFinanzas.setOnAction(event -> mostrarVista(VISTA_FINANZAS, "Finanzas"));
