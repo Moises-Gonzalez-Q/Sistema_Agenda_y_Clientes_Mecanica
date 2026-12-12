@@ -33,6 +33,7 @@ public class MainStageController {
     private static final String VISTA_VEHICULOS = "/view/vehiculo-view.fxml";
     private static final String VISTA_FINANZAS = "/view/finanzas-view.fxml";
     private static final String VISTA_HISTORIAL = "/view/historial_sucesos_view.fxml";
+    private static final String VISTA_ADMIN = "/view/admin-view.fxml";
     private static final String VISTA_SUSCRIPCION = "/view/Suscripcion.fxml";
 
     private static MainStageController instancia;
@@ -51,6 +52,9 @@ public class MainStageController {
 
     @FXML
     private Button btnHistorial;
+
+    @FXML
+    private Button btnAdmin;
 
     @FXML
     private Button btnSuscripcion;
@@ -105,6 +109,7 @@ public class MainStageController {
         btnVehiculos.setOnAction(event -> mostrarVista(VISTA_VEHICULOS, "Vehículos"));
         btnFinanzas.setOnAction(event -> mostrarVista(VISTA_FINANZAS, "Finanzas"));
         btnHistorial.setOnAction(event -> mostrarVista(VISTA_HISTORIAL, "Historial"));
+        btnAdmin.setOnAction(event -> mostrarVista(VISTA_ADMIN, "Administración"));
         btnSuscripcion.setOnAction(event -> mostrarVista(VISTA_SUSCRIPCION, "Suscripción"));
         btnCerrarSesion.setOnAction(event -> cerrarSesion());
     }
