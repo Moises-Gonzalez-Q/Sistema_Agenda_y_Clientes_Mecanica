@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="540.0" minWidth="760.0" prefHeight="620.0" prefWidth="1030.0" styleClass="admin-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <VBox styleClass="admin-header-wrap">
+         <children>
+            <VBox spacing="2.0" styleClass="admin-header">
+               <children>
+                  <Label styleClass="admin-title" text="Panel de Administración" />
+                  <Label styleClass="admin-subtitle" text="Configuración  &gt;  Administración del Sistema" />
+               </children>
+               <padding>
+                  <Insets bottom="14.0" left="20.0" right="20.0" top="16.0" />
+               </padding>
+            </VBox>
+            <Separator styleClass="admin-header-separator" />
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <TabPane fx:id="tpAdmin" styleClass="admin-tabs" tabClosingPolicy="UNAVAILABLE">
+         <tabs>
+            <Tab text="Usuarios y Permisos">
+               <content>
+                  <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="admin-scroll" vbarPolicy="AS_NEEDED">
+                     <content>
+                        <VBox maxWidth="1.7976931348623157E308" spacing="12.0" styleClass="admin-content">
+                           <children>
+                              <VBox spacing="8.0" styleClass="admin-card">
+                                 <children>
+                                    <Label styleClass="admin-section-title" text="Vista Admin" />
+                                    <Label styleClass="admin-section-subtitle" text="Gestión de Usuarios y Roles de Sistema" />
+
+                                    <HBox spacing="14.0">
+                                       <children>
+                                          <VBox maxWidth="1.7976931348623157E308" spacing="8.0" styleClass="admin-table-card" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <TableView fx:id="tvUsuarios" prefHeight="190.0" styleClass="admin-table" VBox.vgrow="ALWAYS">
+                                                   <columns>
+                                                      <TableColumn prefWidth="100.0" text="Usuario" />
+                                                      <TableColumn prefWidth="120.0" text="Nombre" />
+                                                      <TableColumn prefWidth="100.0" text="Rol" />
+                                                      <TableColumn prefWidth="115.0" text="Último Acceso" />
+                                                      <TableColumn prefWidth="80.0" text="Estado" />
+                                                   </columns>
+                                                   <placeholder>
+                                                      <Label styleClass="admin-table-placeholder" text="No hay usuarios registrados" />
+                                                   </placeholder>
+                                                </TableView>
+                                                <FlowPane hgap="8.0" styleClass="admin-table-actions" vgap="6.0">
+                                                   <children>
+                                                      <Button fx:id="btnAgregarUsuario" mnemonicParsing="false" styleClass="admin-primary-button" text="+  Agregar Usuario" />
+                                                      <Button fx:id="btnEditarPermisos" mnemonicParsing="false" styleClass="admin-secondary-button" text="Editar Permisos" />
+                                                      <Button fx:id="btnRestablecerContrasena" mnemonicParsing="false" styleClass="admin-secondary-button" text="Restablecer Contraseña" />
+                                                      <Button fx:id="btnDarDeBaja" mnemonicParsing="false" styleClass="admin-danger-button" text="Dar de Baja" />
+                                                   </children>
+                                                </FlowPane>
+                                             </children>
+                                          </VBox>
+
+                                          <VBox maxWidth="420.0" minWidth="320.0" prefWidth="420.0" spacing="6.0" styleClass="admin-permissions-card" HBox.hgrow="NEVER">
+                                             <children>
+                                                <Label styleClass="admin-permissions-title" text="Configuración de Permisos para el Rol Seleccionado" wrapText="true" />
+                                                <CheckBox fx:id="cbPermisoClientes" selected="true" text="Acceso a Clientes (Lectura/Escritura)" />
+                                                <CheckBox fx:id="cbPermisoVehiculos" selected="true" text="Acceso a Vehículos (Lectura/Escritura)" />
+                                                <CheckBox fx:id="cbPermisoServicios" selected="true" text="Gestión de Servicios y Tarifas" />
+                                                <CheckBox fx:id="cbPermisoFinanzas" selected="true" text="Acceso a Finanzas y Facturación" />
+                                                <CheckBox fx:id="cbPermisoConfigSistema" disable="true" text="Configuración del Sistema (Admin)" />
+                                                <CheckBox fx:id="cbPermisoCitas" selected="true" text="Gestión de Citas (Agenda)" />
+                                                <Region VBox.vgrow="ALWAYS" />
+                                                <HBox alignment="CENTER_RIGHT">
+                                                   <children>
+                                                      <Region HBox.hgrow="ALWAYS" />
+                                                      <Button mnemonicParsing="false" styleClass="admin-permissions-arrow" text="›" />
+                                                   </children>
+                                                </HBox>
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+                                             </padding>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                 </children>
+                                 <padding>
+                                    <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
+                                 </padding>
+                              </VBox>
+
+                              <VBox spacing="8.0" styleClass="admin-card">
+                                 <children>
+                                    <Label styleClass="admin-section-title" text="Parámetros del Sistema" />
+                                    <GridPane hgap="12.0" vgap="10.0">
+                                       <columnConstraints>
+                                          <ColumnConstraints minWidth="220.0" prefWidth="250.0" />
+                                          <ColumnConstraints hgrow="ALWAYS" />
+                                       </columnConstraints>
+                                       <children>
+                                          <Label styleClass="admin-field-label" text="Status de conexión del servidor:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                          <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                             <children>
+                                                <Label fx:id="lblEstadoConexion" styleClass="admin-status-badge" text="Conectado - PostgreSQL" />
+                                             </children>
+                                          </HBox>
+                                          <Label styleClass="admin-field-label" text="Configuración de Base de Datos:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                          <Button fx:id="btnCrearRespaldo" mnemonicParsing="false" styleClass="admin-secondary-button" text="Crear Respaldo de Base de Datos" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                          <Label styleClass="admin-field-label" text="Modo de Mantenimiento:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                          <ToggleButton fx:id="tbModoMantenimiento" mnemonicParsing="false" styleClass="admin-toggle" text="Mantenimiento" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                          <Label styleClass="admin-field-label" text="Servidor de la notificación de email:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                          <TextField fx:id="tfServidorNotificaciones" maxWidth="1.7976931348623157E308" promptText="Configuración para las notificaciones..." styleClass="admin-text-field" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                       </children>
+                                    </GridPane>
+                                 </children>
+                                 <padding>
+                                    <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
+                                 </padding>
+                              </VBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="18.0" left="18.0" right="18.0" top="16.0" />
+                           </padding>
+                        </VBox>
+                     </content>
+                  </ScrollPane>
+               </content>
+            </Tab>
+            <Tab text="Configuración General">
+               <content>
+                  <VBox alignment="CENTER" spacing="6.0" styleClass="admin-placeholder-wrap">
+                     <children>
+                        <Label styleClass="admin-placeholder" text="Configuración General" />
+                        <Label styleClass="admin-placeholder-hint" text="Sección en construcción." />
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+            <Tab text="Base de Datos">
+               <content>
+                  <VBox alignment="CENTER" spacing="6.0" styleClass="admin-placeholder-wrap">
+                     <children>
+                        <Label styleClass="admin-placeholder" text="Base de Datos" />
+                        <Label styleClass="admin-placeholder-hint" text="Sección en construcción." />
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+            <Tab text="Parámetros de Taller">
+               <content>
+                  <VBox alignment="CENTER" spacing="6.0" styleClass="admin-placeholder-wrap">
+                     <children>
+                        <Label styleClass="admin-placeholder" text="Parámetros de Taller" />
+                        <Label styleClass="admin-placeholder-hint" text="Sección en construcción." />
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+            <Tab text="Notificaciones">
+               <content>
+                  <VBox alignment="CENTER" spacing="6.0" styleClass="admin-placeholder-wrap">
+                     <children>
+                        <Label styleClass="admin-placeholder" text="Notificaciones" />
+                        <Label styleClass="admin-placeholder-hint" text="Sección en construcción." />
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+         </tabs>
+      </TabPane>
+   </center>
+</BorderPane>

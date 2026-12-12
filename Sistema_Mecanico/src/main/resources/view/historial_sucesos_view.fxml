@@ -9,7 +9,6 @@
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToggleButton?>
-<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.FlowPane?>
@@ -19,10 +18,6 @@
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="540.0" minWidth="760.0" prefHeight="620.0" prefWidth="1030.0" styleClass="history-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
-   <fx:define>
-      <ToggleGroup fx:id="tgNiveles" />
-      <ToggleGroup fx:id="tgCategorias" />
-   </fx:define>
    <top>
       <VBox styleClass="history-header-wrap">
          <children>
@@ -68,11 +63,11 @@
                               <Label styleClass="history-filter-label" text="Niveles" />
                               <HBox spacing="8.0">
                                  <children>
-                                    <ToggleButton fx:id="tbTodos" mnemonicParsing="false" selected="true" styleClass="history-filter-todos" text="Todos" toggleGroup="$tgNiveles" />
-                                    <ToggleButton fx:id="tbInfo" mnemonicParsing="false" styleClass="history-filter-info" text="INFO" toggleGroup="$tgNiveles" />
-                                    <ToggleButton fx:id="tbAdvertencia" mnemonicParsing="false" styleClass="history-filter-warning" text="ADVERTENCIA" toggleGroup="$tgNiveles" />
-                                    <ToggleButton fx:id="tbError" mnemonicParsing="false" styleClass="history-filter-error" text="ERROR" toggleGroup="$tgNiveles" />
-                                    <ToggleButton fx:id="tbExito" mnemonicParsing="false" styleClass="history-filter-success" text="EXITO" toggleGroup="$tgNiveles" />
+                                    <ToggleButton fx:id="tbTodos" mnemonicParsing="false" selected="true" styleClass="history-filter-todos" text="Todos" />
+                                    <ToggleButton fx:id="tbInfo" mnemonicParsing="false" styleClass="history-filter-info" text="INFO" />
+                                    <ToggleButton fx:id="tbAdvertencia" mnemonicParsing="false" styleClass="history-filter-warning" text="ADVERTENCIA" />
+                                    <ToggleButton fx:id="tbError" mnemonicParsing="false" styleClass="history-filter-error" text="ERROR" />
+                                    <ToggleButton fx:id="tbExito" mnemonicParsing="false" styleClass="history-filter-success" text="EXITO" />
                                  </children>
                               </HBox>
                            </children>
@@ -82,11 +77,11 @@
                               <Label styleClass="history-filter-label" text="Categoría" />
                               <HBox spacing="8.0">
                                  <children>
-                                    <ToggleButton fx:id="tbClientes" mnemonicParsing="false" styleClass="history-filter-category" text="Clientes" toggleGroup="$tgCategorias" />
-                                    <ToggleButton fx:id="tbVehiculos" mnemonicParsing="false" styleClass="history-filter-category" text="Vehículos" toggleGroup="$tgCategorias" />
-                                    <ToggleButton fx:id="tbFacturacion" mnemonicParsing="false" styleClass="history-filter-category" text="Facturación" toggleGroup="$tgCategorias" />
-                                    <ToggleButton fx:id="tbAutenticacion" mnemonicParsing="false" styleClass="history-filter-category" text="Autenticación" toggleGroup="$tgCategorias" />
-                                    <ToggleButton fx:id="tbServicios" mnemonicParsing="false" styleClass="history-filter-category" text="Servicios" toggleGroup="$tgCategorias" />
+                                    <ToggleButton fx:id="tbClientes" mnemonicParsing="false" styleClass="history-filter-category" text="Clientes" />
+                                    <ToggleButton fx:id="tbVehiculos" mnemonicParsing="false" styleClass="history-filter-category" text="Vehículos" />
+                                    <ToggleButton fx:id="tbFacturacion" mnemonicParsing="false" styleClass="history-filter-category" text="Facturación" />
+                                    <ToggleButton fx:id="tbAutenticacion" mnemonicParsing="false" styleClass="history-filter-category" text="Autenticación" />
+                                    <ToggleButton fx:id="tbServicios" mnemonicParsing="false" styleClass="history-filter-category" text="Servicios" />
                                  </children>
                               </HBox>
                            </children>

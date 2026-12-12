@@ -1,0 +1,1482 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<extension xmlns="http://jcp.org/jsr/198/extension-manifest" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	id="oracle.datamodeler" version="24.3.1.351.0831" esdk-version="1.0"
+	rsbundle-class="oracle.dbtools.crest.fcp.DBDevExtensionResource"
+	xsi:noNamespaceSchemaLocation="../../ide/jdev/doc/extension/extension.xsd">
+    <name rskey="EXTENSION_NAME" />
+	<owner rskey="EXTENSION_OWNER" />
+
+	<feature id="datamodeler" xmlns="http://xmlns.oracle.com/ide/extension">
+		<name>${PRODUCT_SHORT_NAME}</name>
+		<description>${EXTENSION_DESCRIPTION}</description>
+		<category-id>database-category</category-id>
+		<type>
+			<technology key="Database" can-user-disable="false" />
+		</type>
+	</feature>
+
+	<trigger-hooks xmlns="http://xmlns.oracle.com/ide/extension">
+        <registry>
+			<trigger-hook-handler tag-name="sqldev-jdbcdriver-hook"
+				handler-class="oracle.ide.extension.HashStructureHook"
+				namespace="http://xmlns.oracle.com/sqldeveloper/sqldev-jdbc"
+				register-as-hook="false" />
+		</registry>
+		<triggers>
+			<product-hook icon="res:${PRODUCT_ICON}" name="${EXTENSION_NAME}" short-name="${PRODUCT_SHORT_NAME}" edition-name="">
+				<about-box banner-image="res:${PRODUCT_ABOUT_BANNER_IMAGE}" image="res:${PRODUCT_ICON}" />
+			</product-hook>
+            <start-page-hook xmlns="http://xmlns.oracle.com/ide/extension">
+                 <branding logo="res:${ORACLE_ICON}"
+                    product-icon="res:${DM_PRODUCT_ICON}"/>
+                 <tab id="learn" name="${GETSTARTED}" weight="1.0">
+                     <column id="1"  rightMargin="22" weight="1.0">
+                          <cell  compId="urlButton" weight="1.0" name="${OVERVIEWVIDEO}">
+                             <param name="url" value="https://www.youtube.com/watch?v=jlcFAASXG7Y&amp;list=PL_qNe_aTKkIWR3lVB_06z4BF4QzG_mxxf&amp;index=3"/>
+                          </cell>
+                          <cell  compId="urlButton" weight="3.0" name="${RELEASENOTES}">
+                             <param name="url" value="http://www.oracle.com/technetwork/developer-tools/datamodeler/downloads/dm-relnotes-181-4423853.html"/>
+                          </cell>
+                          <cell  compId="urlButton" weight="4.0" name="${DOCUMENTATION}">
+                             <param name="url" value="https://docs.oracle.com/database/sql-developer-data-modeler-18.1/"/>
+                          </cell>
+                          <cell  compId="urlButton" weight="5.0" name="${SQLDMOTN}">
+                             <param name="url" value="http://www.oracle.com/technetwork/developer-tools/datamodeler/index.html"/>
+                          </cell>
+                     </column>
+                     <column id="2"  border="true"   name="${FEATUREDTUTORIALS}"  weight="2.0">
+                          <cell  compId="urlButton" weight="1.0" name="${ADDING_TABLE}">
+	                         <param name="url" value="https://apex.oracle.com/pls/apex/f?p=44785:24:0::NO:24:P24_CONTENT_ID,P24_PREV_PAGE:5228,2"/>
+	                      </cell>
+	                      <cell  compId="urlButton" weight="2.0" name="${REENGINEERING}">
+	                         <param name="url" value="https://apex.oracle.com/pls/apex/f?p=44785:24:107552873950213::NO:24:P24_CONTENT_ID,P24_PREV_PAGE:8160,2"/>
+	                      </cell>
+	                      <cell  compId="urlButton" weight="3.0" name="${WORKING_WITH_DR}">
+	                         <param name="url" value="https://apex.oracle.com/pls/apex/f?p=44785:24:0::NO:24:P24_CONTENT_ID,P24_PREV_PAGE:5696,2"/>
+	                      </cell>
+                          <summary-cell  compId="urlButton"  name="${ONLINETUTORIALS}">
+                             <param name="url" value="https://apex.oracle.com/pls/apex/f?p=44785:2:0:FORCE_QUERY::2,RIR,CIR:P2_PRODUCT_ID,P2_TYPE_ID:2043%2C1"/>
+                          </summary-cell>
+                     </column>
+                     <column id="3"  border="true"   name="${FEATUREDONLINEDEMONSTRATIONS}"  weight="3.0">
+	                      <cell  compId="urlButton" weight="1.0" name="${DR_AND_TRANS}">
+	                         <param name="url" value="https://apex.oracle.com/pls/apex/f?p=44785:24:107552873950213:::24:P24_CONTENT_ID,P24_PROD_SECTION_GRP_ID,P24_PREV_PAGE:5945,,24"/>
+	                      </cell>
+	                      <cell  compId="urlButton" weight="2.0" name="${COLLABORATIVE_DEV}">
+	                         <param name="url" value="https://apex.oracle.com/pls/apex/f?p=44785:24:107552873950213::NO:24:P24_CONTENT_ID,P24_PREV_PAGE:5952,2"/>
+	                      </cell>
+	                      <cell  compId="urlButton" weight="3.0" name="${SELF_STUDY_SERIES}">
+	                         <param name="url" value="https://apex.oracle.com/pls/apex/f?p=44785:24:107552873950213::NO:24:P24_CONTENT_ID,P24_PREV_PAGE:5966,2"/>
+	                      </cell>
+	                      <summary-cell  compId="urlButton"  name="${ONLINEDEMONSTRATIONS}">
+	                         <param name="url" value="https://apex.oracle.com/pls/apex/f?p=44785:2:0:FORCE_QUERY::2,RIR,CIR:P2_PRODUCT_ID,P2_TYPE_ID:2043%2C8"/>
+	                      </summary-cell>
+	                 </column>
+                  </tab>
+                 <tab id="community" name="${COMMUNITY}" weight="2.0">
+                     <column id="1"   weight="1.0">
+                          <cell  compId="urlButton" weight="1.0" name="${SQLDEVEXCHANGE}">
+                             <param name="url" value="https://apex.oracle.com/pls/apex/f?p=43135:1:108244520017938:::::"/>
+                          </cell>
+                          <cell  compId="urlButton" weight="2.0" name="${SQDEVDMFORUM}">
+                             <param name="url" value="http://forums.oracle.com/forums/forum.jspa?forumID=1317"/>
+                          </cell>
+                          <cell  compId="urlButton" weight="3.0" name="${BLOGS}">
+                             <param name="url" value="http://www.oracle.com/technetwork/developer-tools/sql-developer/community-089178.html"/>
+                          </cell>
+                          <cell compId="iconicUrlButton" weight="4.0" name="${TWITTER}">
+                             <param name="url" value="https://twitter.com/OracleSQLDev"/>
+                             <param name="icon" value="res:${TWITTER_ICON}"/>
+                             <param name="mouseOverIcon" value="${TWITTER}"/>
+                          </cell>
+                          <cell compId="iconicUrlButton" weight="5.0" name="${FACEBOOK}">
+                             <param name="url" value="https://www.facebook.com/pages/Oracle-SQL-Developer/222195214487186"/>
+                             <param name="icon" value="res:${FACEBOOK_ICON}"/>
+                             <param name="mouseOverIcon" value="${FACEBOOK}"/>
+                          </cell>
+                     </column>
+                     <column id="2" border="true"  name="${TRAININGRESOURCES}" weight="3.0" >
+	                      <cell  compId="urlButton" weight="1.0" name="${TRAININGDATAMODELER}">
+	                         <param name="url" value="http://education.oracle.com/pls/web_prod-plq-dad/db_pages.getpage?page_id=609&amp;p_org_id=1001&amp;lang=US&amp;get_params=dc:D56497GC20,p_preview:N"/>
+	                      </cell>
+	                      <cell  compId="urlButton" weight="2.0" name="${NEWTOSQL}">
+	                         <param name="url" value="http://education.oracle.com/pls/web_prod-plq-dad/db_pages.getlppage?page_id=212&amp;path=DB12"/>
+	                      </cell>
+	                      <cell  compId="urlButton" weight="3.0" name="${ORACLEAPP}">
+	                         <param name="url" value="http://education.oracle.com/pls/web_prod-plq-dad/db_pages.getlppage?page_id=212&amp;path=DBPS"/>
+	                      </cell>
+	                 </column>
+	             </tab>
+	             <helpId>f1_for_more_info_html</helpId>
+            </start-page-hook>
+            <node-recognizers-hook xmlns="http://xmlns.oracle.com/ide/extension">
+                <url-recognizer>
+                    <file-extension>
+                        <extension>.dmd</extension>
+                        <node-type>oracle.dbtools.crest.fcp.DesignNode</node-type>
+                    </file-extension>
+                    <file-extension>
+                        <extension>.dmdz</extension>
+                        <node-type>oracle.dbtools.crest.fcp.DesignNode</node-type>
+                    </file-extension>
+                </url-recognizer>
+            </node-recognizers-hook>
+		</triggers>
+	</trigger-hooks>
+
+	<hooks xmlns:c="http://xmlns.oracle.com/ide/customization">
+		<c:menu-customizations>
+			<c:action idref="APPLICATION_MENU">
+				<c:hidden>true</c:hidden>
+			</c:action>
+            <c:action idref="navigator-view-options-menu">
+				<c:hidden>true</c:hidden>
+			</c:action>
+			<c:action idref="Build">
+				<c:hidden>true</c:hidden>
+			</c:action>
+			<c:action idref="Ide.OPEN_CMD_ID">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="FileReopen">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="Ide.CLOSE_ALL_CMD_ID">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="Ide.CLOSE_NODE_CMD_ID">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="Ide.SAVE_ALL_CMD_ID">
+				<hidden>true</hidden>
+			</c:action>
+            <c:action idref="Ide.SAVE_CMD_ID">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="Ide.RENAME_CMD_ID">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="Ide.PRINTER_SETUP_CMD_ID">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="Ide.PRINT_CMD_ID">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="Ide.COPY_PATH_CMD_ID">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="Ide.EXTENDED_PASTE_CMD_ID">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="Ide.INSPECTOR_CMD_ID">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="oracle.jdevimpl.help.CueCards">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="oracle.jdevimpl.help.DynamicLinks">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="oracle.jdevimpl.help.Favorites">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="Ide.EXPLORER_CMD_ID">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="CodeEditor.PrintToHTMLCommand">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="ViewOptions">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="Search">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="Navigate">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="ViewToolbars">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="ReplaceMenu">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="oracle.ide.importexport.ImportCommand">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="oracle.ide.importexport.ExportCommand">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="ObjectGalleryCommand">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="CodeEditor.LimitView">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="status-show-status">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="Run">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="Palette2.viewPalette">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="PaletteWizardCommand">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="ObjectGalleryCommand">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="UseCurrentWorkingSet">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="ViewDebuggerMenu">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="compare.CompareOther">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="compare.CompareEachOther">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="ViewRunManager">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="oracle.jdeveloper.subversion.add">
+				<hidden>false</hidden>
+			</c:action>
+			<c:action idref="oracle.jdeveloper.subversion.remove">
+				<hidden>false</hidden>
+			</c:action>
+			<c:action idref="oracle.jdeveloper.subversion.resolved">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="oracle.jdeveloper.subversion.merge">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="oracle.jdeveloper.subversion.switch">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="oracle.jdeveloper.subversion.ignore">
+				<hidden>false</hidden>
+			</c:action>
+			<c:action idref="oracle.jdeveloper.subversion.export">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="oracle.jdeveloper.subversion.create-repos">
+				<hidden>false</hidden>
+			</c:action>
+			<c:action idref="oracle.jdevimpl.vcs.cmd.ConfigureVersioningCommand">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="Compare.CREATE_PATCH_CMD">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="oracle.jdeveloper.vcs.patch.ApplyPatchCommand">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="oracle.jdeveloper.vcs.share.ShareApplicationCommand">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="ExternalTools">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="MANAGE_LIBRARIES_CMD_ID">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="raptor.copyWizard">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="raptor.exportWizard">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="raptor.dbdiffWizard">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="raptor.bdacopyWizard">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="Worksheet.New">
+				<hidden>true</hidden>
+			</c:action>
+			<!-- Hide Window Menus -->
+			<c:action idref="oracle.ide.thumbnail.showThumbnail">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="ViewDebugBreakpointsCommand">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="Palette2.viewPalette">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="DBNav.SHOW">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="DbmsOutputDockableCmdId">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="ViewDebuggerMenu">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="oracle.ide.extension.ShowExtensionLogPageAction">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="NavSearchAddin.ViewSearch">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="Ide.LOG_WINDOW_CMD_ID">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="MetricsConsole.Show">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="OWAOutputDockableCmdId">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="Worksheet.History">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="FileNavigator.SHOW_NAVIGATOR">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="SshNavigator.SHOW_NAVIGATOR">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="switch_window_layout">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="Window.AssignFileAcceleratorMenu">
+				<hidden>true</hidden>
+			</c:action>
+			<c:action idref="Ide.QUICK_ACTION_CMD_ID">
+				<hidden>true</hidden>
+			</c:action>
+			
+		</c:menu-customizations>
+		<jdeveloper-hook xmlns="http://xmlns.oracle.com/jdeveloper/1013/extension">
+			<addins>
+				<addin>oracle.dbtools.crest.fcp.DataModelerAddin</addin>
+			</addins>
+             <help>
+                <item>
+                    <helpName>datamodeler_help</helpName>
+                    <helpURL>../doc/datamodeler_help.jar!/datamodeling_help.hs</helpURL>
+                </item>
+             </help>
+			<actions>
+				<!-- SVN Actions -->
+                <action id="DataModelingAddin.RevertAll">
+                    <properties>
+						<property name="Name">${DMSVNCOMMANDS_REVERT_ALL}</property>
+                    </properties>
+                    <controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.Commit">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_COMMIT}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.CommitDesign">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_COMMIT_DESIGN}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.UpdateDesign">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_UPDATE_DESIGN}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+					<action id="DataModelingAddin.Cleanup">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_CLEANUP}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.Status">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_STATUS}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.Revert">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_REVERT}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.StorableObjectProperties">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_PROPERTIES}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.VersionHistory">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_VERSION_HISTORY}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.ViewSubversionProperties">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_SVN_PROPERTIES}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.AddSubversionProperty">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_ADD_SVN_PROPERTY}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.CompareLastLocal">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_COMPARE_LAST_SYNCHRONIZED}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.SVNCommandController</controller-class>
+                </action>
+                <action id="DataModelingAddin.TextCompareLastLocal">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_COMPARE_LAST_SYNCHRONIZED_AS_TEXT}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.CompareLatestRepository">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_COMPARE_LATEST_REPOSITORY}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.TextCompareLatestRepository">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_TEXT_COMPARE_LATEST_REPOSITORY}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.Update">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_UPDATE}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.UpdateAll">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_UPDATE_ALL}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.CompareCurrent">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_COMPARE_CURRENT}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.TextCompareCurrent">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_TEXT_COMPARE_CURRENT}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.Lock">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_LOCK}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.Unlock">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_UNLOCK}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.VersionTree">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_VERSION_TREE}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.ResolveConflicts">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_RESOLVE_CONFLICTS}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.MergeDesign">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_MERGE_DESIGN}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.SVNOperationImport">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_IMPORT}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.SVNDesignHistoryCommand">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_DESIGN_HISTORY}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.RestoreDeletedFilesCommand">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_RESTORE_DELETED_FILES}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+                <action id="DataModelingAddin.Add">
+					<properties>
+						<property name="Name">${DMSVNCOMMANDS_ADD}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.fcp.vcs.svn.commands.DMSVNOSGiController</controller-class>
+                </action>
+				<!-- Logical Model Actions -->
+				<action id="LogicalModelController.Select">
+					<properties>
+						<property name="Name">${SELECT_TITLE}</property>
+						<property name="SmallIcon">${SELECT_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.logical.LogicalModelController</controller-class>
+				</action>
+				<action id="LogicalModelController.NewEntity">
+					<properties>
+						<property name="Name">${NEW_ENTITY_TITLE}</property>
+						<property name="SmallIcon">${NEW_ENTITY_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.logical.LogicalModelController</controller-class>
+				</action>
+				<action id="LogicalModelController.NewEntityView">
+					<properties>
+						<property name="Name">${NEW_ENTITY_VIEW_TITLE}</property>
+						<property name="SmallIcon">${NEW_ENTITY_VIEW_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.logical.LogicalModelController</controller-class>
+				</action>
+				<action id="LogicalModelController.NewRelationManyToMany">
+					<properties>
+						<property name="Name">${NEW_RELATION_MANY_TO_MANY_TITLE}</property>
+						<property name="SmallIcon">${NEW_RELATION_MANY_TO_MANY_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.logical.LogicalModelController</controller-class>
+				</action>
+				<action id="LogicalModelController.NewRelationOneToMany">
+					<properties>
+						<property name="Name">${NEW_RELATION_ONE_TO_MANY_TITLE}</property>
+						<property name="SmallIcon">${NEW_RELATION_ONE_TO_MANY_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.logical.LogicalModelController</controller-class>
+				</action>
+				<action id="LogicalModelController.NewRelationOneToManyIdentifying">
+					<properties>
+						<property name="Name">${NEW_RELATION_ONE_TO_MANY_IDENT_TITLE}</property>
+						<property name="SmallIcon">${NEW_RELATION_ONE_TO_MANY_IDENT_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.logical.LogicalModelController</controller-class>
+				</action>
+				<action id="LogicalModelController.NewRelationOneToOne">
+					<properties>
+						<property name="Name">${NEW_RELATION_ONE_TO_ONE_TITLE}</property>
+						<property name="SmallIcon">${NEW_RELATION_ONE_TO_ONE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.logical.LogicalModelController</controller-class>
+				</action>
+				<action id="LogicalModelController.NewTypeSubstitution">
+					<properties>
+						<property name="Name">${NEW_TYPE_SUBSTITUTION_TITLE}</property>
+						<property name="SmallIcon">${NEW_TYPE_SUBSTITUTION_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.logical.LogicalModelController</controller-class>
+				</action>
+				<action id="LogicalModelController.NewArc">
+					<properties>
+						<property name="Name">${NEW_ARC_TITLE}</property>
+						<property name="SmallIcon">${NEW_ARC_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.logical.LogicalModelController</controller-class>
+				</action>
+				<action id="LogicalModelController.AddToArc">
+					<properties>
+						<property name="Name">${ADD_TO_ARC_TITLE}</property>
+						<property name="SmallIcon">${ADD_TO_ARC_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.logical.LogicalModelController</controller-class>
+				</action>
+				<action id="LogicalModelController.RemoveFromArc">
+					<properties>
+						<property name="Name">${REMOVE_FROM_ARC_TITLE}</property>
+						<property name="SmallIcon">${REMOVE_FROM_ARC_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.logical.LogicalModelController</controller-class>
+				</action>
+				<action id="LogicalModelController.NewNote">
+					<properties>
+						<property name="Name">${NEW_NOTE_TITLE}</property>
+						<property name="SmallIcon">${NEW_NOTE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.logical.LogicalModelController</controller-class>
+				</action>
+                <action id="LogicalModelController.NewImage">
+					<properties>
+						<property name="Name">${NEW_IMAGE_TITLE}</property>
+						<property name="SmallIcon">${NEW_IMAGE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.logical.LogicalModelController</controller-class>
+				</action>
+				<action id="LogicalModelController.Delete">
+					<properties>
+						<property name="Name">${DELETE_TITLE}</property>
+						<property name="SmallIcon">${DELETE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.logical.LogicalModelController</controller-class>
+				</action>
+				<action id="LogicalModelController.FWDEngineer">
+					<properties>
+						<property name="Name">${FORWARD_ENGINEERING_TITLE}</property>
+						<property name="SmallIcon">${FORWARD_ENGINEERING_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.logical.LogicalModelController</controller-class>
+				</action>
+				<action id="LogicalModelController.ZoomIn">
+					<properties>
+						<property name="Name">${ZOOM_IN_TITLE}</property>
+						<property name="SmallIcon">${ZOOM_IN_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.logical.LogicalModelController</controller-class>
+				</action>
+				<action id="LogicalModelController.ZoomOut">
+					<properties>
+						<property name="Name">${ZOOM_OUT_TITLE}</property>
+						<property name="SmallIcon">${ZOOM_OUT_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.logical.LogicalModelController</controller-class>
+				</action>
+				<action id="LogicalModelController.FitScreen">
+					<properties>
+						<property name="Name">${FIT_SCREEN_TITLE}</property>
+						<property name="SmallIcon">${FIT_SCREEN_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.logical.LogicalModelController</controller-class>
+				</action>
+				<action id="LogicalModelController.DefaultSize">
+					<properties>
+						<property name="Name">${DEFAULT_SIZE_TITLE}</property>
+						<property name="SmallIcon">${DEFAULT_SIZE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.logical.LogicalModelController</controller-class>
+				</action>
+				<action id="LogicalModelController.Find">
+					<properties>
+						<property name="Name">${FIND_TITLE}</property>
+						<property name="SmallIcon">${FIND_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.logical.LogicalModelController</controller-class>
+				</action>
+				<!-- Relational Model Actions -->
+				<action id="RelationalModelController.Select">
+					<properties>
+						<property name="Name">${SELECT_TITLE}</property>
+						<property name="SmallIcon">${SELECT_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+				<action id="RelationalModelController.NewTable">
+					<properties>
+						<property name="Name">${NEW_TABLE_TITLE}</property>
+						<property name="SmallIcon">${NEW_TABLE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+				<action id="RelationalModelController.NewTableView">
+					<properties>
+						<property name="Name">${NEW_TABLE_VIEW_TITLE}</property>
+						<property name="SmallIcon">${NEW_TABLE_VIEW_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+				<action id="RelationalModelController.SplitTable">
+					<properties>
+						<property name="Name">${SPLIT_TABLE_TITLE}</property>
+						<property name="SmallIcon">${SPLIT_TABLE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+				<action id="RelationalModelController.MergeTables">
+					<properties>
+						<property name="Name">${MERGE_TABLES_TITLE}</property>
+						<property name="SmallIcon">${MERGE_TABLES_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+				<action id="RelationalModelController.NewFK">
+					<properties>
+						<property name="Name">${NEW_FK_TITLE}</property>
+						<property name="SmallIcon">${NEW_FK_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+				<action id="RelationalModelController.NewTypeSubstitution">
+					<properties>
+						<property name="Name">${NEW_TYPE_SUBSTITUTION_TITLE}</property>
+						<property name="SmallIcon">${NEW_TYPE_SUBSTITUTION_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+				<action id="RelationalModelController.NewImpliedForeignKey">
+					<properties>
+						<property name="Name">${NEW_IMPLIED_FOREIGN_KEY_TITLE}</property>
+						<property name="SmallIcon">${NEW_IMPLIED_FOREIGN_KEY_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+				<action id="RelationalModelController.NewArc">
+					<properties>
+						<property name="Name">${NEW_ARC_TITLE}</property>
+						<property name="SmallIcon">${NEW_ARC_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+				<action id="RelationalModelController.AddToArc">
+					<properties>
+						<property name="Name">${ADD_TO_ARC_TITLE}</property>
+						<property name="SmallIcon">${ADD_TO_ARC_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+				<action id="RelationalModelController.RemoveFromArc">
+					<properties>
+						<property name="Name">${REMOVE_FROM_ARC_TITLE}</property>
+						<property name="SmallIcon">${REMOVE_FROM_ARC_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+				<action id="RelationalModelController.NewNote">
+					<properties>
+						<property name="Name">${NEW_NOTE_TITLE}</property>
+						<property name="SmallIcon">${NEW_NOTE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+                <action id="RelationalModelController.NewImage">
+					<properties>
+						<property name="Name">${NEW_IMAGE_TITLE}</property>
+						<property name="SmallIcon">${NEW_IMAGE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+				<action id="RelationalModelController.Delete">
+					<properties>
+						<property name="Name">${DELETE_TITLE}</property>
+						<property name="SmallIcon">${DELETE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+				<action id="RelationalModelController.RevEngineer">
+					<properties>
+						<property name="Name">${REVERSE_ENGINEERING_TITLE}</property>
+						<property name="SmallIcon">${REVERSE_ENGINEERING_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+				<action id="RelationalModelController.ZoomIn">
+					<properties>
+						<property name="Name">${ZOOM_IN_TITLE}</property>
+						<property name="SmallIcon">${ZOOM_IN_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+				<action id="RelationalModelController.ZoomOut">
+					<properties>
+						<property name="Name">${ZOOM_OUT_TITLE}</property>
+						<property name="SmallIcon">${ZOOM_OUT_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+				<action id="RelationalModelController.FitScreen">
+					<properties>
+						<property name="Name">${FIT_SCREEN_TITLE}</property>
+						<property name="SmallIcon">${FIT_SCREEN_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+				<action id="RelationalModelController.DefaultSize">
+					<properties>
+						<property name="Name">${DEFAULT_SIZE_TITLE}</property>
+						<property name="SmallIcon">${DEFAULT_SIZE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+				<action id="RelationalModelController.Find">
+					<properties>
+						<property name="Name">${FIND_TITLE}</property>
+						<property name="SmallIcon">${FIND_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+				<action id="RelationalModelController.GenerateDDL">
+					<properties>
+						<property name="Name">${GENERATE_DDL_TITLE}</property>
+						<property name="SmallIcon">${GENERATE_DDL_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+				<action id="RelationalModelController.SyncModelWithDataDictionary">
+					<properties>
+						<property name="Name">${SYNC_MODEL_WITH_DATA_DICT_TITLE}</property>
+						<property name="SmallIcon">${SYNC_MODEL_WITH_DATA_DICT_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+				<action id="RelationalModelController.SyncDataDictionaryWithModel">
+					<properties>
+						<property name="Name">${SYNC_DATA_DICT_WITH_MODEL_TITLE}</property>
+						<property name="SmallIcon">${SYNC_DATA_DICT_WITH_MODEL_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.relational.RelationalModelController</controller-class>
+				</action>
+				<!-- Multidimensional Model Actions -->
+				<action id="MultidimensionalModelController.Select">
+					<properties>
+						<property name="Name">${SELECT_TITLE}</property>
+						<property name="SmallIcon">${SELECT_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.multidimensional.MultidimensionalModelController</controller-class>
+				</action>
+				<action id="MultidimensionalModelController.NewCube">
+					<properties>
+						<property name="Name">${NEW_CUBE_TITLE}</property>
+						<property name="SmallIcon">${NEW_CUBE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.multidimensional.MultidimensionalModelController</controller-class>
+				</action>
+				<action id="MultidimensionalModelController.NewDimension">
+					<properties>
+						<property name="Name">${NEW_DIMENSION_TITLE}</property>
+						<property name="SmallIcon">${NEW_DIMENSION_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.multidimensional.MultidimensionalModelController</controller-class>
+				</action>
+				<action id="MultidimensionalModelController.NewLevel">
+					<properties>
+						<property name="Name">${NEW_LEVEL_TITLE}</property>
+						<property name="SmallIcon">${NEW_LEVEL_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.multidimensional.MultidimensionalModelController</controller-class>
+				</action>
+				<action id="MultidimensionalModelController.NewLink">
+					<properties>
+						<property name="Name">${NEW_LINK_TITLE}</property>
+						<property name="SmallIcon">${NEW_LINK_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.multidimensional.MultidimensionalModelController</controller-class>
+				</action>
+				<action id="MultidimensionalModelController.NewRaggedHLink">
+					<properties>
+						<property name="Name">${NEW_RAGGED_LINK_TITLE}</property>
+						<property name="SmallIcon">${NEW_RAGGED_LINK_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.multidimensional.MultidimensionalModelController</controller-class>
+				</action>
+				<action id="MultidimensionalModelController.NewNote">
+					<properties>
+						<property name="Name">${NEW_NOTE_TITLE}</property>
+						<property name="SmallIcon">${NEW_NOTE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.multidimensional.MultidimensionalModelController</controller-class>
+				</action>
+                <action id="MultidimensionalModelController.NewImage">
+					<properties>
+						<property name="Name">${NEW_IMAGE_TITLE}</property>
+						<property name="SmallIcon">${NEW_IMAGE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.multidimensional.MultidimensionalModelController</controller-class>
+				</action>
+				<action id="MultidimensionalModelController.Delete">
+					<properties>
+						<property name="Name">${DELETE_TITLE}</property>
+						<property name="SmallIcon">${DELETE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.multidimensional.MultidimensionalModelController</controller-class>
+				</action>
+				<action id="MultidimensionalModelController.ZoomIn">
+					<properties>
+						<property name="Name">${ZOOM_IN_TITLE}</property>
+						<property name="SmallIcon">${ZOOM_IN_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.multidimensional.MultidimensionalModelController</controller-class>
+				</action>
+				<action id="MultidimensionalModelController.ZoomOut">
+					<properties>
+						<property name="Name">${ZOOM_OUT_TITLE}</property>
+						<property name="SmallIcon">${ZOOM_OUT_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.multidimensional.MultidimensionalModelController</controller-class>
+				</action>
+				<action id="MultidimensionalModelController.FitScreen">
+					<properties>
+						<property name="Name">${FIT_SCREEN_TITLE}</property>
+						<property name="SmallIcon">${FIT_SCREEN_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.multidimensional.MultidimensionalModelController</controller-class>
+				</action>
+				<action id="MultidimensionalModelController.DefaultSize">
+					<properties>
+						<property name="Name">${DEFAULT_SIZE_TITLE}</property>
+						<property name="SmallIcon">${DEFAULT_SIZE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.multidimensional.MultidimensionalModelController</controller-class>
+				</action>
+				<action id="MultidimensionalModelController.Find">
+					<properties>
+						<property name="Name">${FIND_TITLE}</property>
+						<property name="SmallIcon">${FIND_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.multidimensional.MultidimensionalModelController</controller-class>
+				</action>
+				<!-- DataTypes Model Actions -->
+				<action id="DataTypesModelController.Select">
+					<properties>
+						<property name="Name">${SELECT_TITLE}</property>
+						<property name="SmallIcon">${SELECT_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.datatypes.DataTypesModelController</controller-class>
+				</action>
+				<action id="DataTypesModelController.NewStructuredType">
+					<properties>
+						<property name="Name">${NEW_STRUCTURED_TYPE_TITLE}</property>
+						<property name="SmallIcon">${NEW_STRUCTURED_TYPE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.datatypes.DataTypesModelController</controller-class>
+				</action>
+				<action id="DataTypesModelController.NewReferenceLink">
+					<properties>
+						<property name="Name">${NEW_REFERENCE_LINK_TITLE}</property>
+						<property name="SmallIcon">${NEW_REFERENCE_LINK_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.datatypes.DataTypesModelController</controller-class>
+				</action>
+				<action id="DataTypesModelController.NewEmbeddedStructureLink">
+					<properties>
+						<property name="Name">${NEW_EMBEDDED_STRUCTURE_LINK_TITLE}</property>
+						<property name="SmallIcon">${NEW_EMBEDDED_STRUCTURE_LINK_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.datatypes.DataTypesModelController</controller-class>
+				</action>
+				<action id="DataTypesModelController.NewCollectionOfRefsLink">
+					<properties>
+						<property name="Name">${NEW_COLLECTION_OF_REFS_LINK_TITLE}</property>
+						<property name="SmallIcon">${NEW_COLLECTION_OF_REFS_LINK_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.datatypes.DataTypesModelController</controller-class>
+				</action>
+				<action id="DataTypesModelController.NewCollectionOfEmbeddedStructureLink">
+					<properties>
+						<property name="Name">${NEW_COLLECTION_OF_EMBEDDED_STRUCTURE_LINK_TITLE}</property>
+						<property name="SmallIcon">${NEW_COLLECTION_OF_EMBEDDED_STRUCTURE_LINK_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.datatypes.DataTypesModelController</controller-class>
+				</action>
+				<action id="DataTypesModelController.NewNote">
+					<properties>
+						<property name="Name">${NEW_NOTE_TITLE}</property>
+						<property name="SmallIcon">${NEW_NOTE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.datatypes.DataTypesModelController</controller-class>
+				</action>
+                <action id="DataTypesModelController.NewImage">
+					<properties>
+						<property name="Name">${NEW_IMAGE_TITLE}</property>
+						<property name="SmallIcon">${NEW_IMAGE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.datatypes.DataTypesModelController</controller-class>
+				</action>
+				<action id="DataTypesModelController.Delete">
+					<properties>
+						<property name="Name">${DELETE_TITLE}</property>
+						<property name="SmallIcon">${DELETE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.datatypes.DataTypesModelController</controller-class>
+				</action>
+				<action id="DataTypesModelController.ZoomIn">
+					<properties>
+						<property name="Name">${ZOOM_IN_TITLE}</property>
+						<property name="SmallIcon">${ZOOM_IN_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.datatypes.DataTypesModelController</controller-class>
+				</action>
+				<action id="DataTypesModelController.ZoomOut">
+					<properties>
+						<property name="Name">${ZOOM_OUT_TITLE}</property>
+						<property name="SmallIcon">${ZOOM_OUT_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.datatypes.DataTypesModelController</controller-class>
+				</action>
+				<action id="DataTypesModelController.FitScreen">
+					<properties>
+						<property name="Name">${FIT_SCREEN_TITLE}</property>
+						<property name="SmallIcon">${FIT_SCREEN_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.datatypes.DataTypesModelController</controller-class>
+				</action>
+				<action id="DataTypesModelController.DefaultSize">
+					<properties>
+						<property name="Name">${DEFAULT_SIZE_TITLE}</property>
+						<property name="SmallIcon">${DEFAULT_SIZE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.datatypes.DataTypesModelController</controller-class>
+				</action>
+				<action id="DataTypesModelController.Find">
+					<properties>
+						<property name="Name">${FIND_TITLE}</property>
+						<property name="SmallIcon">${FIND_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.datatypes.DataTypesModelController</controller-class>
+				</action>
+				<!-- Process Model Actions -->
+				<action id="ProcessModelController.Select">
+					<properties>
+						<property name="Name">${SELECT_TITLE}</property>
+						<property name="SmallIcon">${SELECT_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.ProcessModelController</controller-class>
+				</action>
+				<action id="ProcessModelController.NewProcess">
+					<properties>
+						<property name="Name">${NEW_PROCESS_TITLE}</property>
+						<property name="SmallIcon">${NEW_PROCESS_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.ProcessModelController</controller-class>
+				</action>
+				<action id="ProcessModelController.NewAgent">
+					<properties>
+						<property name="Name">${NEW_AGENT_TITLE}</property>
+						<property name="SmallIcon">${NEW_AGENT_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.ProcessModelController</controller-class>
+				</action>
+				<action id="ProcessModelController.NewInfoStore">
+					<properties>
+						<property name="Name">${NEW_INFO_STORE_TITLE}</property>
+						<property name="SmallIcon">${NEW_INFO_STORE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.ProcessModelController</controller-class>
+				</action>
+				<action id="ProcessModelController.NewFlow">
+					<properties>
+						<property name="Name">${NEW_FLOW_TITLE}</property>
+						<property name="SmallIcon">${NEW_FLOW_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.ProcessModelController</controller-class>
+				</action>
+				<action id="ProcessModelController.NewNote">
+					<properties>
+						<property name="Name">${NEW_NOTE_TITLE}</property>
+						<property name="SmallIcon">${NEW_NOTE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.ProcessModelController</controller-class>
+				</action>
+                <action id="ProcessModelController.NewImage">
+					<properties>
+						<property name="Name">${NEW_IMAGE_TITLE}</property>
+						<property name="SmallIcon">${NEW_IMAGE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.ProcessModelController</controller-class>
+				</action>
+				<action id="ProcessModelController.Delete">
+					<properties>
+						<property name="Name">${DELETE_TITLE}</property>
+						<property name="SmallIcon">${DELETE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.ProcessModelController</controller-class>
+				</action>
+				<action id="ProcessModelController.ZoomIn">
+					<properties>
+						<property name="Name">${ZOOM_IN_TITLE}</property>
+						<property name="SmallIcon">${ZOOM_IN_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.ProcessModelController</controller-class>
+				</action>
+				<action id="ProcessModelController.ZoomOut">
+					<properties>
+						<property name="Name">${ZOOM_OUT_TITLE}</property>
+						<property name="SmallIcon">${ZOOM_OUT_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.ProcessModelController</controller-class>
+				</action>
+				<action id="ProcessModelController.FitScreen">
+					<properties>
+						<property name="Name">${FIT_SCREEN_TITLE}</property>
+						<property name="SmallIcon">${FIT_SCREEN_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.ProcessModelController</controller-class>
+				</action>
+				<action id="ProcessModelController.DefaultSize">
+					<properties>
+						<property name="Name">${DEFAULT_SIZE_TITLE}</property>
+						<property name="SmallIcon">${DEFAULT_SIZE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.ProcessModelController</controller-class>
+				</action>
+				<action id="ProcessModelController.Find">
+					<properties>
+						<property name="Name">${FIND_TITLE}</property>
+						<property name="SmallIcon">${FIND_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.ProcessModelController</controller-class>
+				</action>
+				<!-- Transformation Model Actions -->
+				<action id="TransformationModelController.Select">
+					<properties>
+						<property name="Name">${SELECT_TITLE}</property>
+						<property name="SmallIcon">${SELECT_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.TransformationModelController</controller-class>
+				</action>
+				<action id="TransformationModelController.NewTransformation">
+					<properties>
+						<property name="Name">${NEW_TRANSFORMATION_TITLE}</property>
+						<property name="SmallIcon">${NEW_TRANSFORMATION_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.TransformationModelController</controller-class>
+				</action>
+				<action id="TransformationModelController.NewInfoStore">
+					<properties>
+						<property name="Name">${NEW_INFO_STORE_TITLE}</property>
+						<property name="SmallIcon">${NEW_INFO_STORE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.TransformationModelController</controller-class>
+				</action>
+				<action id="TransformationModelController.NewFlow">
+					<properties>
+						<property name="Name">${NEW_FLOW_TITLE}</property>
+						<property name="SmallIcon">${NEW_FLOW_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.TransformationModelController</controller-class>
+				</action>
+				<action id="TransformationModelController.NewNote">
+					<properties>
+						<property name="Name">${NEW_NOTE_TITLE}</property>
+						<property name="SmallIcon">${NEW_NOTE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.TransformationModelController</controller-class>
+				</action>
+                <action id="TransformationModelController.NewImage">
+					<properties>
+						<property name="Name">${NEW_IMAGE_TITLE}</property>
+						<property name="SmallIcon">${NEW_IMAGE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.TransformationModelController</controller-class>
+				</action>
+				<action id="TransformationModelController.Delete">
+					<properties>
+						<property name="Name">${DELETE_TITLE}</property>
+						<property name="SmallIcon">${DELETE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.TransformationModelController</controller-class>
+				</action>
+				<action id="TransformationModelController.ZoomIn">
+					<properties>
+						<property name="Name">${ZOOM_IN_TITLE}</property>
+						<property name="SmallIcon">${ZOOM_IN_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.TransformationModelController</controller-class>
+				</action>
+				<action id="TransformationModelController.ZoomOut">
+					<properties>
+						<property name="Name">${ZOOM_OUT_TITLE}</property>
+						<property name="SmallIcon">${ZOOM_OUT_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.TransformationModelController</controller-class>
+				</action>
+				<action id="TransformationModelController.FitScreen">
+					<properties>
+						<property name="Name">${FIT_SCREEN_TITLE}</property>
+						<property name="SmallIcon">${FIT_SCREEN_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.TransformationModelController</controller-class>
+				</action>
+				<action id="TransformationModelController.DefaultSize">
+					<properties>
+						<property name="Name">${DEFAULT_SIZE_TITLE}</property>
+						<property name="SmallIcon">${DEFAULT_SIZE_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.TransformationModelController</controller-class>
+				</action>
+				<action id="TransformationModelController.Find">
+					<properties>
+						<property name="Name">${FIND_TITLE}</property>
+						<property name="SmallIcon">${FIND_ICON}</property>
+					</properties>
+					<controller-class>oracle.dbtools.crest.swingui.process.TransformationModelController</controller-class>
+				</action>
+			</actions>
+		</jdeveloper-hook>
+		<menu-hook>
+			<toolbars>
+				<toolbar id="javax.ide.view.MAIN_WINDOW_TOOLBAR_ID">
+					<section id="Logical Model">
+						<item action-ref="LogicalModelController.Select" />
+						<item action-ref="LogicalModelController.NewEntity" />
+						<item action-ref="LogicalModelController.NewEntityView" />
+						<item action-ref="LogicalModelController.NewRelationManyToMany" />
+						<item action-ref="LogicalModelController.NewRelationOneToMany" />
+						<item action-ref="LogicalModelController.NewRelationOneToManyIdentifying" />
+						<item action-ref="LogicalModelController.NewRelationOneToOne" />
+						<item action-ref="LogicalModelController.NewTypeSubstitution" />
+						<item action-ref="LogicalModelController.NewArc" />
+						<item action-ref="LogicalModelController.AddToArc" />
+						<item action-ref="LogicalModelController.RemoveFromArc" />
+						<item action-ref="LogicalModelController.NewNote" />
+                        <item action-ref="LogicalModelController.NewImage" />
+						<item action-ref="LogicalModelController.Delete" />
+						<item action-ref="LogicalModelController.FWDEngineer" />
+						<item action-ref="LogicalModelController.ZoomIn" />
+						<item action-ref="LogicalModelController.ZoomOut" />
+						<item action-ref="LogicalModelController.FitScreen" />
+						<item action-ref="LogicalModelController.DefaultSize" />
+						<item action-ref="LogicalModelController.Find" />
+					</section>
+				</toolbar>
+				<toolbar id="javax.ide.view.MAIN_WINDOW_TOOLBAR_ID">
+					<section id="Relational Model">
+						<item action-ref="RelationalModelController.Select" />
+						<item action-ref="RelationalModelController.NewTable" />
+						<item action-ref="RelationalModelController.NewTableView" />
+						<item action-ref="RelationalModelController.SplitTable" />
+						<item action-ref="RelationalModelController.MergeTables" />
+						<item action-ref="RelationalModelController.NewFK" />
+						<item action-ref="RelationalModelController.NewTypeSubstitution" />
+						<item action-ref="RelationalModelController.NewImpliedForeignKey" />
+						<item action-ref="RelationalModelController.NewArc" />
+						<item action-ref="RelationalModelController.AddToArc" />
+						<item action-ref="RelationalModelController.RemoveFromArc" />
+						<item action-ref="RelationalModelController.NewNote" />
+                        <item action-ref="RelationalModelController.NewImage" />
+						<item action-ref="RelationalModelController.Delete" />
+						<item action-ref="RelationalModelController.RevEngineer" />
+						<item action-ref="RelationalModelController.ZoomIn" />
+						<item action-ref="RelationalModelController.ZoomOut" />
+						<item action-ref="RelationalModelController.FitScreen" />
+						<item action-ref="RelationalModelController.DefaultSize" />
+						<item action-ref="RelationalModelController.Find" />
+						<item action-ref="RelationalModelController.GenerateDDL" />
+						<item action-ref="RelationalModelController.SyncModelWithDataDictionary" />
+						<item action-ref="RelationalModelController.SyncDataDictionaryWithModel" />
+					</section>
+				</toolbar>
+				<toolbar id="javax.ide.view.MAIN_WINDOW_TOOLBAR_ID">
+					<section id="Multidimensional Model">
+						<item action-ref="MultidimensionalModelController.Select" />
+						<item action-ref="MultidimensionalModelController.NewCube" />
+						<item action-ref="MultidimensionalModelController.NewDimension" />
+						<item action-ref="MultidimensionalModelController.NewLevel" />
+						<item action-ref="MultidimensionalModelController.NewLink" />
+						<item action-ref="MultidimensionalModelController.NewRaggedHLink" />
+						<item action-ref="MultidimensionalModelController.NewNote" />
+                        <item action-ref="MultidimensionalModelController.NewImage" />
+						<item action-ref="MultidimensionalModelController.Delete" />
+						<item action-ref="MultidimensionalModelController.ZoomIn" />
+						<item action-ref="MultidimensionalModelController.ZoomOut" />
+						<item action-ref="MultidimensionalModelController.FitScreen" />
+						<item action-ref="MultidimensionalModelController.DefaultSize" />
+						<item action-ref="MultidimensionalModelController.Find" />
+					</section>
+				</toolbar>
+				<toolbar id="javax.ide.view.MAIN_WINDOW_TOOLBAR_ID">
+					<section id="DataTypes Model">
+						<item action-ref="DataTypesModelController.Select" />
+						<item action-ref="DataTypesModelController.NewStructuredType" />
+						<item action-ref="DataTypesModelController.NewReferenceLink" />
+						<item action-ref="DataTypesModelController.NewEmbeddedStructureLink" />
+						<item action-ref="DataTypesModelController.NewCollectionOfRefsLink" />
+						<item action-ref="DataTypesModelController.NewCollectionOfEmbeddedStructureLink" />
+						<item action-ref="DataTypesModelController.NewNote" />
+                        <item action-ref="DataTypesModelController.NewImage" />
+						<item action-ref="DataTypesModelController.Delete" />
+						<item action-ref="DataTypesModelController.ZoomIn" />
+						<item action-ref="DataTypesModelController.ZoomOut" />
+						<item action-ref="DataTypesModelController.FitScreen" />
+						<item action-ref="DataTypesModelController.DefaultSize" />
+						<item action-ref="DataTypesModelController.Find" />
+					</section>
+				</toolbar>
+				<toolbar id="javax.ide.view.MAIN_WINDOW_TOOLBAR_ID">
+					<section id="Process Model">
+						<item action-ref="ProcessModelController.Select" />
+						<item action-ref="ProcessModelController.NewProcess" />
+						<item action-ref="ProcessModelController.NewAgent" />
+						<item action-ref="ProcessModelController.NewInfoStore" />
+						<item action-ref="ProcessModelController.NewFlow" />
+						<item action-ref="ProcessModelController.NewNote" />
+                        <item action-ref="ProcessModelController.NewImage" />
+						<item action-ref="ProcessModelController.Delete" />
+						<item action-ref="ProcessModelController.ZoomIn" />
+						<item action-ref="ProcessModelController.ZoomOut" />
+						<item action-ref="ProcessModelController.FitScreen" />
+						<item action-ref="ProcessModelController.DefaultSize" />
+						<item action-ref="ProcessModelController.Find" />
+					</section>
+				</toolbar>
+				<toolbar id="javax.ide.view.MAIN_WINDOW_TOOLBAR_ID">
+					<section id="Transformation Model">
+						<item action-ref="TransformationModelController.Select" />
+						<item action-ref="TransformationModelController.NewTransformation" />
+						<item action-ref="TransformationModelController.NewInfoStore" />
+						<item action-ref="TransformationModelController.NewFlow" />
+						<item action-ref="TransformationModelController.NewNote" />
+                        <item action-ref="TransformationModelController.NewImage" />
+						<item action-ref="TransformationModelController.Delete" />
+						<item action-ref="TransformationModelController.ZoomIn" />
+						<item action-ref="TransformationModelController.ZoomOut" />
+						<item action-ref="TransformationModelController.FitScreen" />
+						<item action-ref="TransformationModelController.DefaultSize" />
+						<item action-ref="TransformationModelController.Find" />
+					</section>
+				</toolbar>
+			</toolbars>
+		</menu-hook>
+		<!-- General Options moved in Tools->Preferences menu -->
+		<settings-ui-hook xmlns="http://xmlns.oracle.com/ide/extension">
+
+			<page id="ModelingPreferences" parent-idref="/preferences">
+				<label>${PRODUCT_SHORT_NAME}</label>
+				<traversable-class>oracle.dbtools.crest.fcp.preferences.ModelingPP</traversable-class>
+			</page>
+
+			<page id="ModelPreferences" parent-idref="/preferences/ModelingPreferences">
+				<label>${PREF_MODEL}</label>
+				<traversable-class>oracle.dbtools.crest.fcp.preferences.ModelPP</traversable-class>
+			</page>
+
+			<page id="ModelLogicalPreferences" parent-idref="/preferences/ModelingPreferences/ModelPreferences">
+				<label>${PREF_MODEL_LOGICAL}</label>
+				<traversable-class>oracle.dbtools.crest.fcp.preferences.ModelLogicalPP</traversable-class>
+			</page>
+
+			<page id="ModelRelationalPreferences" parent-idref="/preferences/ModelingPreferences/ModelPreferences">
+				<label>${PREF_MODEL_RELATIONAL}</label>
+				<traversable-class>oracle.dbtools.crest.fcp.preferences.ModelRelationalPP</traversable-class>
+			</page>
+
+			<page id="ModelPhysicalPreferences" parent-idref="/preferences/ModelingPreferences/ModelPreferences">
+				<label>${PREF_MODEL_PHYSICAL}</label>
+				<traversable-class>oracle.dbtools.crest.fcp.preferences.ModelPhysicalOraclePP</traversable-class>
+			</page>
+
+			<page id="ModelPhysicalOraclePreferences" parent-idref="/preferences/ModelingPreferences/ModelPreferences/ModelPhysicalPreferences">
+				<label>${PREF_MODEL_PHYSICAL_ORACLE}</label>
+				<traversable-class>oracle.dbtools.crest.fcp.preferences.ModelPhysicalOraclePP</traversable-class>
+			</page>
+
+			<page id="ModelPhysicalDB2Preferences" parent-idref="/preferences/ModelingPreferences/ModelPreferences/ModelPhysicalPreferences">
+				<label>${PREF_MODEL_PHYSICAL_DB2}</label>
+				<traversable-class>oracle.dbtools.crest.fcp.preferences.ModelPhysicalDB2PP</traversable-class>
+			</page>
+
+			<page id="ModelPhysicalSQLServerPreferences" parent-idref="/preferences/ModelingPreferences/ModelPreferences/ModelPhysicalPreferences">
+				<label>${PREF_MODEL_PHYSICAL_SQLSERVER}</label>
+				<traversable-class>oracle.dbtools.crest.fcp.preferences.ModelPhysicalSQLServerPP</traversable-class>
+			</page>
+
+			<page id="ModelPhysicalUDBPreferences" parent-idref="/preferences/ModelingPreferences/ModelPreferences/ModelPhysicalPreferences">
+				<label>${PREF_MODEL_PHYSICAL_UDB}</label>
+				<traversable-class>oracle.dbtools.crest.fcp.preferences.ModelPhysicalUDBPP</traversable-class>
+			</page>
+
+			<page id="DiagramPreferences" parent-idref="/preferences/ModelingPreferences">
+				<label>${PREF_DIAGRAM}</label>
+				<traversable-class>oracle.dbtools.crest.fcp.preferences.DiagramPP</traversable-class>
+			</page>
+
+			<page id="DiagramLogicalModelPreferences" parent-idref="/preferences/ModelingPreferences/DiagramPreferences">
+				<label>${PREF_DIAGRAM_LOGICAL_MODEL}</label>
+				<traversable-class>oracle.dbtools.crest.fcp.preferences.DiagramLogicalModelPP</traversable-class>
+			</page>
+
+			<page id="DiagramRelationalModelPreferences" parent-idref="/preferences/ModelingPreferences/DiagramPreferences">
+				<label>${PREF_DIAGRAM_RELATIONAL_MODEL}</label>
+				<traversable-class>oracle.dbtools.crest.fcp.preferences.DiagramRelationalModelPP</traversable-class>
+			</page>
+
+			<page id="DDLPreferences" parent-idref="/preferences/ModelingPreferences">
+				<label>${PREF_DDL}</label>
+				<traversable-class>oracle.dbtools.crest.fcp.preferences.DDLPP</traversable-class>
+			</page>
+
+			<page id="DDLComparisonPreferences" parent-idref="/preferences/ModelingPreferences/DDLPreferences">
+				<label>${PREF_DDL_COMPARISON}</label>
+				<traversable-class>oracle.dbtools.crest.fcp.preferences.DDLComparisonPP</traversable-class>
+			</page>
+
+			<page id="DDLStoragePreferences" parent-idref="/preferences/ModelingPreferences/DDLPreferences">
+				<label>${PREF_DDL_STORAGE}</label>
+				<traversable-class>oracle.dbtools.crest.fcp.preferences.DDLStoragePP</traversable-class>
+			</page>
+
+			<page id="ThirdPartyJDBCDriversPreferences" parent-idref="/preferences/ModelingPreferences">
+				<label>${PREF_JDBC_DRIVERS}</label>
+				<traversable-class>oracle.dbtools.crest.fcp.preferences.ThirdPartyJDBCDriversPP</traversable-class>
+			</page>
+
+			<page id="ModelSynchronizationPhysicalPreferences" parent-idref="/preferences/ModelingPreferences/ModelPreferences">
+				<label>${PREF_MODEL_SYNC_PHYSICAL}</label>
+				<traversable-class>oracle.dbtools.crest.fcp.preferences.ModelSynchronizationPhysicalOraclePP</traversable-class>
+			</page>
+
+			<page id="ModelSynchronizationPhysicalOraclePreferences" parent-idref="/preferences/ModelingPreferences/ModelPreferences/ModelSynchronizationPhysicalPreferences">
+				<label>${PREF_MODEL_SYNC_PHYSICAL_ORACLE}</label>
+				<traversable-class>oracle.dbtools.crest.fcp.preferences.ModelSynchronizationPhysicalOraclePP</traversable-class>
+			</page>
+
+			<page id="ModelSynchronizationPhysicalDB2PP" parent-idref="/preferences/ModelingPreferences/ModelPreferences/ModelSynchronizationPhysicalPreferences">
+				<label>${PREF_MODEL_SYNC_PHYSICAL_DB2}</label>
+				<traversable-class>oracle.dbtools.crest.fcp.preferences.ModelSynchronizationPhysicalDB2PP</traversable-class>
+			</page>
+
+			<page id="ModelSynchronizationPhysicalUDBPP" parent-idref="/preferences/ModelingPreferences/ModelPreferences/ModelSynchronizationPhysicalPreferences">
+				<label>${PREF_MODEL_SYNC_PHYSICAL_UDB}</label>
+				<traversable-class>oracle.dbtools.crest.fcp.preferences.ModelSynchronizationPhysicalUDBPP</traversable-class>
+			</page>
+
+			<page id="ModelSynchronizationPhysicalSQLServerPP" parent-idref="/preferences/ModelingPreferences/ModelPreferences/ModelSynchronizationPhysicalPreferences">
+				<label>${PREF_MODEL_SYNC_PHYSICAL_SQLSERVER}</label>
+				<traversable-class>oracle.dbtools.crest.fcp.preferences.ModelSynchronizationPhysicalSQLServerPP</traversable-class>
+			</page>
+			<page id="SearchPreferences" parent-idref="/preferences/ModelingPreferences">
+              <label>${PREF_SEARCH}</label>
+              <traversable-class>oracle.dbtools.crest.fcp.preferences.SearchPP</traversable-class>
+            </page>
+			<page id="ReportsPreferences" parent-idref="/preferences/ModelingPreferences">
+              <label>${PREF_REPORTS}</label>
+              <traversable-class>oracle.dbtools.crest.fcp.preferences.ReportsPP</traversable-class>
+      		</page>
+			<page id="UserDefinedPreferences" parent-idref="/preferences/ModelingPreferences">
+              <label>${PREF_USER_DEFINED_PREFERENCES}</label>
+              <traversable-class>oracle.dbtools.crest.fcp.preferences.UserDefinedPreferencesPP</traversable-class>
+      		</page>
+			
+			<page id="format" parent-idref="/preferences">
+	          <label>${FORMAT_OPTIONS}</label>
+	          <traversable-class>oracle.dbtools.raptor.config.FormatSQLOptionsPanel</traversable-class>
+	        </page>
+	        <page id="advancedFormat" parent-idref="/preferences/format">
+	          <label>${ADVANCED_FORMAT_OPTIONS}</label>
+	          <traversable-class>oracle.dbtools.raptor.config.FormatSQLAdvancedOptions</traversable-class>
+	        </page>
+	        <page id="customFormat" parent-idref="/preferences/format/advancedFormat">
+	          <label>${CUSTOM_FORMAT_OPTIONS}</label>
+	          <traversable-class>oracle.dbtools.raptor.config.FormatSQLCustomOptions</traversable-class>
+	        </page>
+		</settings-ui-hook>
+        <sqldev-navigator-hook xmlns="http://xmlns.oracle.com/sqldeveloper/sqldev-navigator">
+	    <descriptor>/oracle/dbtools/raptor/navigator/oracle/oracle.xml</descriptor>
+        <descriptor>/oracle/dbtools/thirdparty/db2/xml/db2.xml</descriptor>
+        <descriptor>/oracle/dbtools/thirdparty/udb/xml/udb.xml</descriptor>
+        <descriptor>/oracle/dbtools/thirdparty/jdbc/xml/jdbc.xml</descriptor>
+        <descriptor>/oracle/dbtools/thirdparty/sqlserver/xml/sqlserver.xml</descriptor>
+    </sqldev-navigator-hook>
+	</hooks>
+</extension>

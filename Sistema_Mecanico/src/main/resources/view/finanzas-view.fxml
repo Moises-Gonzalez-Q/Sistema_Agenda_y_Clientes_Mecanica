@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.AreaChart?>
 <?import javafx.scene.chart.CategoryAxis?>
-<?import javafx.scene.chart.LineChart?>
 <?import javafx.scene.chart.NumberAxis?>
 <?import javafx.scene.chart.PieChart?>
 <?import javafx.scene.control.Button?>
@@ -23,7 +23,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="540.0" minWidth="760.0" prefHeight="620.0" prefWidth="1030.0" styleClass="finance-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="540.0" minWidth="760.0" prefHeight="620.0" prefWidth="1030.0" styleClass="finance-root" stylesheets="@../styles/finanzas/finanzas-view.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <top>
       <VBox styleClass="finance-header-wrap">
          <children>
@@ -59,15 +59,15 @@
    <center>
       <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="finance-scroll" vbarPolicy="AS_NEEDED">
          <content>
-            <VBox maxWidth="1.7976931348623157E308" spacing="12.0" styleClass="finance-content">
+            <VBox maxWidth="1.7976931348623157E308" spacing="10.0" styleClass="finance-content">
                <children>
                   <Label styleClass="finance-section-title" text="Vista Finanzas" />
 
                   <HBox spacing="12.0" styleClass="finance-kpi-row">
                      <children>
-                        <VBox maxWidth="1.7976931348623157E308" prefHeight="110.0" prefWidth="240.0" spacing="6.0" styleClass="finance-kpi-card" HBox.hgrow="ALWAYS">
+                        <VBox maxWidth="1.7976931348623157E308" prefHeight="100.0" prefWidth="240.0" spacing="6.0" styleClass="finance-kpi-card" HBox.hgrow="ALWAYS">
                            <children>
-                              <HBox alignment="CENTER_LEFT" spacing="8.0">
+                              <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" spacing="4.0">
                                  <children>
                                     <Label styleClass="finance-kpi-title" text="Ingresos Totales" />
                                     <Region HBox.hgrow="ALWAYS" />
@@ -75,20 +75,20 @@
                                  </children>
                               </HBox>
                               <Label fx:id="lblIngresosTotales" styleClass="finance-kpi-value" text="\$24,850.00" />
-                              <HBox alignment="CENTER_RIGHT" spacing="8.0">
+                              <HBox alignment="CENTER_RIGHT" maxWidth="1.7976931348623157E308" spacing="8.0">
                                  <children>
                                     <Region HBox.hgrow="ALWAYS" />
-                                    <Region prefHeight="24.0" prefWidth="80.0" styleClass="finance-sparkline" />
+                                    <Region prefHeight="24.0" prefWidth="80.0" styleClass="finance-sparkline-bars-blue" />
                                  </children>
                               </HBox>
                            </children>
                            <padding>
-                              <Insets bottom="12.0" left="14.0" right="14.0" top="12.0" />
+                              <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
                            </padding>
                         </VBox>
-                        <VBox maxWidth="1.7976931348623157E308" prefHeight="110.0" prefWidth="240.0" spacing="6.0" styleClass="finance-kpi-card" HBox.hgrow="ALWAYS">
+                        <VBox maxWidth="1.7976931348623157E308" prefHeight="100.0" prefWidth="240.0" spacing="6.0" styleClass="finance-kpi-card" HBox.hgrow="ALWAYS">
                            <children>
-                              <HBox alignment="CENTER_LEFT" spacing="8.0">
+                              <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" spacing="4.0">
                                  <children>
                                     <Label styleClass="finance-kpi-title" text="Gastos / Costos" />
                                     <Region HBox.hgrow="ALWAYS" />
@@ -96,20 +96,20 @@
                                  </children>
                               </HBox>
                               <Label fx:id="lblGastosCostos" styleClass="finance-kpi-value" text="\$9,320.00" />
-                              <HBox alignment="CENTER_RIGHT" spacing="8.0">
+                              <HBox alignment="CENTER_RIGHT" maxWidth="1.7976931348623157E308" spacing="8.0">
                                  <children>
                                     <Region HBox.hgrow="ALWAYS" />
-                                    <Region prefHeight="24.0" prefWidth="80.0" styleClass="finance-sparkline" />
+                                    <Region prefHeight="24.0" prefWidth="80.0" styleClass="finance-sparkline-line-red" />
                                  </children>
                               </HBox>
                            </children>
                            <padding>
-                              <Insets bottom="12.0" left="14.0" right="14.0" top="12.0" />
+                              <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
                            </padding>
                         </VBox>
-                        <VBox maxWidth="1.7976931348623157E308" prefHeight="110.0" prefWidth="240.0" spacing="6.0" styleClass="finance-kpi-card" HBox.hgrow="ALWAYS">
+                        <VBox maxWidth="1.7976931348623157E308" prefHeight="100.0" prefWidth="240.0" spacing="6.0" styleClass="finance-kpi-card" HBox.hgrow="ALWAYS">
                            <children>
-                              <HBox alignment="CENTER_LEFT" spacing="8.0">
+                              <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" spacing="4.0">
                                  <children>
                                     <Label styleClass="finance-kpi-title" text="Ganancia Neta" />
                                     <Region HBox.hgrow="ALWAYS" />
@@ -117,20 +117,20 @@
                                  </children>
                               </HBox>
                               <Label fx:id="lblGananciaNeta" styleClass="finance-kpi-value" text="\$15,530.00" />
-                              <HBox alignment="CENTER_RIGHT" spacing="8.0">
+                              <HBox alignment="CENTER_RIGHT" maxWidth="1.7976931348623157E308" spacing="8.0">
                                  <children>
                                     <Region HBox.hgrow="ALWAYS" />
-                                    <Region prefHeight="24.0" prefWidth="80.0" styleClass="finance-sparkline" />
+                                    <Region prefHeight="24.0" prefWidth="80.0" styleClass="finance-sparkline-bars-green" />
                                  </children>
                               </HBox>
                            </children>
                            <padding>
-                              <Insets bottom="12.0" left="14.0" right="14.0" top="12.0" />
+                              <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
                            </padding>
                         </VBox>
-                        <VBox maxWidth="1.7976931348623157E308" prefHeight="110.0" prefWidth="240.0" spacing="6.0" styleClass="finance-kpi-card" HBox.hgrow="ALWAYS">
+                        <VBox maxWidth="1.7976931348623157E308" prefHeight="100.0" prefWidth="240.0" spacing="6.0" styleClass="finance-kpi-card" HBox.hgrow="ALWAYS">
                            <children>
-                              <HBox alignment="CENTER_LEFT" spacing="8.0">
+                              <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" spacing="4.0">
                                  <children>
                                     <Label styleClass="finance-kpi-title" text="Facturas Pendientes" />
                                     <Region HBox.hgrow="ALWAYS" />
@@ -138,36 +138,36 @@
                                  </children>
                               </HBox>
                               <Label fx:id="lblFacturasPendientes" styleClass="finance-kpi-value" text="\$2,180.00" />
-                              <HBox alignment="CENTER_RIGHT" spacing="8.0">
+                              <HBox alignment="CENTER_RIGHT" maxWidth="1.7976931348623157E308" spacing="8.0">
                                  <children>
                                     <Region HBox.hgrow="ALWAYS" />
-                                    <Region prefHeight="24.0" prefWidth="80.0" styleClass="finance-sparkline" />
+                                    <Region prefHeight="24.0" prefWidth="80.0" styleClass="finance-sparkline-bars-amber" />
                                  </children>
                               </HBox>
                            </children>
                            <padding>
-                              <Insets bottom="12.0" left="14.0" right="14.0" top="12.0" />
+                              <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
                            </padding>
                         </VBox>
                      </children>
                   </HBox>
 
-                  <HBox prefHeight="230.0" spacing="12.0" styleClass="finance-charts-row">
+                  <HBox prefHeight="192.0" spacing="12.0" styleClass="finance-charts-row">
                      <children>
                         <VBox maxWidth="1.7976931348623157E308" prefWidth="498.0" spacing="8.0" styleClass="finance-card" HBox.hgrow="ALWAYS">
                            <children>
                               <Label styleClass="finance-card-title" text="Ingresos vs Gastos Mensuales" />
-                              <LineChart fx:id="chartIngresosGastos" animated="false" createSymbols="false" legendVisible="false" styleClass="finance-line-chart" VBox.vgrow="ALWAYS">
+                              <AreaChart fx:id="chartIngresosGastos" animated="false" createSymbols="false" legendVisible="false" styleClass="finance-line-chart" VBox.vgrow="ALWAYS">
                                  <xAxis>
                                     <CategoryAxis />
                                  </xAxis>
                                  <yAxis>
                                     <NumberAxis />
                                  </yAxis>
-                              </LineChart>
+                              </AreaChart>
                            </children>
                            <padding>
-                              <Insets bottom="12.0" left="14.0" right="14.0" top="12.0" />
+                              <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
                            </padding>
                         </VBox>
                         <VBox maxWidth="1.7976931348623157E308" prefWidth="518.0" spacing="8.0" styleClass="finance-card" HBox.hgrow="ALWAYS">
@@ -176,7 +176,7 @@
                               <StackPane VBox.vgrow="ALWAYS">
                                  <children>
                                     <PieChart fx:id="chartCategorias" animated="false" labelsVisible="false" legendVisible="true" styleClass="finance-pie-chart" />
-                                    <Button mnemonicParsing="false" styleClass="finance-pie-arrow" text="›" StackPane.alignment="CENTER_RIGHT">
+                                    <Button maxHeight="36.0" maxWidth="36.0" minHeight="36.0" minWidth="36.0" mnemonicParsing="false" prefHeight="36.0" prefWidth="36.0" styleClass="finance-pie-arrow" text="›" StackPane.alignment="CENTER_RIGHT">
                                        <StackPane.margin>
                                           <Insets right="10.0" />
                                        </StackPane.margin>
@@ -185,13 +185,13 @@
                               </StackPane>
                            </children>
                            <padding>
-                              <Insets bottom="12.0" left="14.0" right="14.0" top="12.0" />
+                              <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
                            </padding>
                         </VBox>
                      </children>
                   </HBox>
 
-                  <HBox prefHeight="210.0" spacing="12.0" styleClass="finance-bottom-row">
+                  <HBox prefHeight="180.0" spacing="12.0" styleClass="finance-bottom-row">
                      <children>
                         <VBox maxWidth="1.7976931348623157E308" minWidth="0.0" spacing="8.0" styleClass="finance-card" HBox.hgrow="ALWAYS">
                            <children>
@@ -201,9 +201,9 @@
                                     <TableColumn prefWidth="75.0" text="N° Factura" />
                                     <TableColumn prefWidth="80.0" text="Fecha" />
                                     <TableColumn prefWidth="130.0" text="Cliente" />
-                                    <TableColumn prefWidth="180.0" text="Concepto / Servicio" />
+                                    <TableColumn prefWidth="155.0" text="Concepto / Servicio" />
                                     <TableColumn prefWidth="70.0" text="Monto" />
-                                    <TableColumn prefWidth="85.0" text="Método de Pago" />
+                                    <TableColumn prefWidth="115.0" text="Método de Pago" />
                                     <TableColumn prefWidth="75.0" text="Estado" />
                                  </columns>
                                  <placeholder>
@@ -212,25 +212,25 @@
                               </TableView>
                            </children>
                            <padding>
-                              <Insets bottom="12.0" left="14.0" right="14.0" top="12.0" />
+                              <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
                            </padding>
                         </VBox>
-                        <VBox maxWidth="253.0" minWidth="220.0" prefWidth="253.0" spacing="10.0" styleClass="finance-actions-card" HBox.hgrow="NEVER">
+                        <VBox maxWidth="253.0" minWidth="220.0" prefWidth="253.0" spacing="8.0" styleClass="finance-actions-card" HBox.hgrow="NEVER">
                            <children>
                               <Button fx:id="btnRegistrar" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="finance-primary-button" text="Registrar" />
                               <Button fx:id="btnCapturarFiltros" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="finance-secondary-button" text="Capturar Filtros" />
-                              <TextField fx:id="tfBuscar" promptText="Buscar transacción..." styleClass="finance-text-field" />
+                              <TextField fx:id="tfBuscar" maxWidth="1.7976931348623157E308" promptText="Buscar transacción..." styleClass="finance-text-field" />
                               <DatePicker fx:id="dpFecha" maxWidth="1.7976931348623157E308" promptText="Seleccionar fecha" styleClass="finance-date-picker" />
                            </children>
                            <padding>
-                              <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
+                              <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
                            </padding>
                         </VBox>
                      </children>
                   </HBox>
                </children>
                <padding>
-                  <Insets bottom="18.0" left="18.0" right="18.0" top="16.0" />
+                  <Insets bottom="10.0" left="18.0" right="18.0" top="10.0" />
                </padding>
             </VBox>
          </content>
