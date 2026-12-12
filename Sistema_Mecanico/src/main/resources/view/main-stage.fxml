@@ -6,6 +6,7 @@
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
@@ -13,80 +14,132 @@
 
 <BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="540.0" minWidth="960.0" prefHeight="620.0" prefWidth="1230.0" fx:controller="controller.MainStageController" stylesheets="@../styles/main/main-stage.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <left>
+      <<<<<<< HEAD
       <ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxWidth="200.0" prefHeight="620.0" prefWidth="200.0" styleClass="menu-scroll" vbarPolicy="AS_NEEDED" BorderPane.alignment="CENTER">
          <content>
             <VBox fx:id="vbMenuLateral" prefWidth="200.0" spacing="6.0">
+            <children>
+            <VBox fx:id="vbInfoSesion" spacing="2.0">
                <children>
-                  <VBox fx:id="vbInfoSesion" spacing="2.0">
-                     <children>
-                        <Label fx:id="lblEmpresa" styleClass="menu-empresa" wrapText="true" />
-                        <Label fx:id="lblUsuario" styleClass="menu-dato" />
-                        <Label fx:id="lblEstado" styleClass="menu-dato" />
-                        <Label fx:id="lblUsoSuscripcion" styleClass="menu-dato" wrapText="true" />
-                        <ProgressBar fx:id="pbUsoSuscripcion" prefWidth="168.0" progress="0.0" styleClass="menu-progress" />
-                        <Label fx:id="lblTiempoSuscripcion" styleClass="menu-dato" wrapText="true" />
-                     </children>
-                     <VBox.margin>
-                        <Insets bottom="10.0" left="16.0" right="12.0" top="20.0" />
-                     </VBox.margin>
-                  </VBox>
-                  <Button fx:id="btnClientes" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Clientes">
-                     <VBox.margin>
-                        <Insets left="12.0" right="12.0" top="6.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button fx:id="btnVehiculos" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Vehículos">
-                     <VBox.margin>
-                        <Insets left="12.0" right="12.0" top="6.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button fx:id="btnServicios" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Servicios">
-                     <VBox.margin>
-                        <Insets left="12.0" right="12.0" top="6.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button fx:id="btnPersonalInterno" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Personal interno" wrapText="true">
-                     <VBox.margin>
-                        <Insets left="12.0" right="12.0" top="6.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button fx:id="btnAgenda" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Agenda">
-                     <VBox.margin>
-                        <Insets left="12.0" right="12.0" top="6.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button fx:id="btnFinanzas" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Finanzas">
-                     <VBox.margin>
-                        <Insets left="12.0" right="12.0" top="6.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button fx:id="btnHistorial" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Historial">
-                     <VBox.margin>
-                        <Insets left="12.0" right="12.0" top="6.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button fx:id="btnAdmin" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Admin">
-                     <VBox.margin>
-                        <Insets left="12.0" right="12.0" top="6.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button fx:id="btnSuscripcion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Suscripción">
-                     <VBox.margin>
-                        <Insets left="12.0" right="12.0" top="6.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Region VBox.vgrow="ALWAYS" />
-                  <Button fx:id="btnCerrarSesion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Salir">
-                     <VBox.margin>
-                        <Insets bottom="16.0" left="12.0" right="12.0" />
-                     </VBox.margin>
-                  </Button>
+                  <Label fx:id="lblEmpresa" styleClass="menu-empresa" wrapText="true" />
+                  <Label fx:id="lblUsuario" styleClass="menu-dato" />
+                  <Label fx:id="lblEstado" styleClass="menu-dato" />
+                  <Label fx:id="lblUsoSuscripcion" styleClass="menu-dato" wrapText="true" />
+                  <ProgressBar fx:id="pbUsoSuscripcion" prefWidth="168.0" progress="0.0" styleClass="menu-progress" />
+                  <Label fx:id="lblTiempoSuscripcion" styleClass="menu-dato" wrapText="true" />
+               </children>
+               <VBox.margin>
+                  <Insets bottom="10.0" left="16.0" right="12.0" top="20.0" />
+               </VBox.margin>
+            </VBox>
+            <Button fx:id="btnClientes" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Clientes">
+               <VBox.margin>
+                  <Insets left="12.0" right="12.0" top="6.0" />
+               </VBox.margin>
+            </Button>
+            <Button fx:id="btnVehiculos" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Vehículos">
+               <VBox.margin>
+                  <Insets left="12.0" right="12.0" top="6.0" />
+               </VBox.margin>
+            </Button>
+            <Button fx:id="btnServicios" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Servicios">
+               <VBox.margin>
+                  <Insets left="12.0" right="12.0" top="6.0" />
+               </VBox.margin>
+            </Button>
+            <Button fx:id="btnPersonalInterno" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Personal interno" wrapText="true">
+               <VBox.margin>
+                  <Insets left="12.0" right="12.0" top="6.0" />
+               </VBox.margin>
+            </Button>
+            <Button fx:id="btnAgenda" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Agenda">
+               <VBox.margin>
+                  <Insets left="12.0" right="12.0" top="6.0" />
+               </VBox.margin>
+            </Button>
+            <Button fx:id="btnFinanzas" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Finanzas">
+               <VBox.margin>
+                  <Insets left="12.0" right="12.0" top="6.0" />
+               </VBox.margin>
+            </Button>
+            <Button fx:id="btnHistorial" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Historial">
+               <VBox.margin>
+                  <Insets left="12.0" right="12.0" top="6.0" />
+               </VBox.margin>
+            </Button>
+            <Button fx:id="btnAdmin" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Admin">
+               <VBox.margin>
+                  <Insets left="12.0" right="12.0" top="6.0" />
+               </VBox.margin>
+            </Button>
+            <Button fx:id="btnSuscripcion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Suscripción">
+               <VBox.margin>
+                  <Insets left="12.0" right="12.0" top="6.0" />
+               </VBox.margin>
+            </Button>
+            <Region VBox.vgrow="ALWAYS" />
+            <Button fx:id="btnCerrarSesion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Salir">
+               <VBox.margin>
+                  <Insets bottom="16.0" left="12.0" right="12.0" />
+               </VBox.margin>
+            </Button>
+            =======
+            <VBox fx:id="vbMenuLateral" prefHeight="620.0" prefWidth="200.0" spacing="6.0" BorderPane.alignment="CENTER">
+            <children>
+            <HBox alignment="CENTER" styleClass="menu-logo-wrap">
+               <children>
+                  <StackPane fx:id="logoBlock" maxHeight="120.0" maxWidth="120.0" minHeight="120.0" minWidth="120.0" prefHeight="120.0" prefWidth="120.0" styleClass="menu-logo-block" />
+               </children>
+               <VBox.margin>
+                  <Insets bottom="8.0" left="12.0" right="12.0" top="16.0" />
+               </VBox.margin>
+            </HBox>
+            <VBox fx:id="vbInfoSesion" spacing="2.0">
+               <children>
+                  <Label fx:id="lblEmpresa" styleClass="menu-empresa" wrapText="true" />
+                  <Label fx:id="lblUsuario" styleClass="menu-dato" />
+                  <Label fx:id="lblEstado" styleClass="menu-dato" />
+                  <Label fx:id="lblUsoSuscripcion" styleClass="menu-dato" wrapText="true" />
+                  <ProgressBar fx:id="pbUsoSuscripcion" prefWidth="168.0" progress="0.0" styleClass="menu-progress" />
+                  <Label fx:id="lblTiempoSuscripcion" styleClass="menu-dato" wrapText="true" />
+                  >>>>>>> view/build_views
                </children>
             </VBox>
+            <<<<<<< HEAD
          </content>
       </ScrollPane>
-   </left>
-   <center>
-      <StackPane fx:id="spContenido" prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
-   </center>
-</BorderPane>
+      =======
+      <Button fx:id="btnGeneral" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="General">
+         <VBox.margin>
+            <Insets left="12.0" right="12.0" top="6.0" />
+         </VBox.margin>
+      </Button>
+      <Button fx:id="btnClientes" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Clientes">
+         <VBox.margin>
+            <Insets left="12.0" right="12.0" top="6.0" />
+         </VBox.margin>
+      </Button>
+      <Button fx:id="btnVehiculos" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Vehículos">
+         <VBox.margin>
+            <Insets left="12.0" right="12.0" top="6.0" />
+         </VBox.margin>
+      </Button>
+      <Button fx:id="btnSuscripcion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Suscripción">
+         <VBox.margin>
+            <Insets left="12.0" right="12.0" top="6.0" />
+         </VBox.margin>
+      </Button>
+      <Region VBox.vgrow="ALWAYS" />
+      <Button fx:id="btnCerrarSesion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="menu-button" text="Cerrar sesión">
+         <VBox.margin>
+            <Insets bottom="16.0" left="12.0" right="12.0" />
+         </VBox.margin>
+      </Button>
+   </children>
+</VBox>
+        >>>>>>> view/build_views
+        </left>
+<center>
+<StackPane fx:id="spContenido" prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
+</center>
+        </BorderPane>

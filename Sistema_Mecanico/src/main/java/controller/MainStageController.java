@@ -31,9 +31,9 @@ public class MainStageController {
 
     private static final String VISTA_CLIENTES = "/view/cliente-view.fxml";
     private static final String VISTA_VEHICULOS = "/view/vehiculo-view.fxml";
-    private static final String VISTA_SERVICIOS = "/view/servicios-view.fxml";
-    private static final String VISTA_PERSONAL_INTERNO = "/view/personal_interno-view.fxml";
-    private static final String VISTA_AGENDA = "/view/agenda-view.fxml";
+    private static final String VISTA_FINANZAS = "/view/finanzas-view.fxml";
+    private static final String VISTA_HISTORIAL = "/view/historial_sucesos_view.fxml";
+    private static final String VISTA_ADMIN = "/view/admin-view.fxml";
     private static final String VISTA_SUSCRIPCION = "/view/Suscripcion.fxml";
 
     private static MainStageController instancia;
@@ -48,13 +48,13 @@ public class MainStageController {
     private Button btnVehiculos;
 
     @FXML
-    private Button btnServicios;
+    private Button btnFinanzas;
 
     @FXML
-    private Button btnPersonalInterno;
+    private Button btnHistorial;
 
     @FXML
-    private Button btnAgenda;
+    private Button btnAdmin;
 
     @FXML
     private Button btnSuscripcion;
@@ -107,9 +107,9 @@ public class MainStageController {
         configurarCierreVentana();
         btnClientes.setOnAction(event -> mostrarVista(VISTA_CLIENTES, "Clientes"));
         btnVehiculos.setOnAction(event -> mostrarVista(VISTA_VEHICULOS, "Vehículos"));
-        btnServicios.setOnAction(event -> mostrarVista(VISTA_SERVICIOS, "Servicios"));
-        btnPersonalInterno.setOnAction(event -> mostrarVista(VISTA_PERSONAL_INTERNO, "Personal interno"));
-        btnAgenda.setOnAction(event -> mostrarVista(VISTA_AGENDA, "Agenda"));
+        btnFinanzas.setOnAction(event -> mostrarVista(VISTA_FINANZAS, "Finanzas"));
+        btnHistorial.setOnAction(event -> mostrarVista(VISTA_HISTORIAL, "Historial"));
+        btnAdmin.setOnAction(event -> mostrarVista(VISTA_ADMIN, "Administración"));
         btnSuscripcion.setOnAction(event -> mostrarVista(VISTA_SUSCRIPCION, "Suscripción"));
         btnCerrarSesion.setOnAction(event -> cerrarSesion());
     }
