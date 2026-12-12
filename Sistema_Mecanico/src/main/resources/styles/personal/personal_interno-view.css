@@ -1,0 +1,387 @@
+/* ==========================================================================
+   personal_interno-view.css
+   Estilos de la vista Personal Interno.
+   La estructura y las clases viven en personal_interno-view.fxml; esta hoja
+   concentra la apariencia inspirada en la referencia visual del módulo.
+   ========================================================================== */
+
+.personal-root {
+    -fx-background-color: #f4f6f8;
+    -fx-font-family: "System";
+}
+
+/* Cabecera ---------------------------------------------------------------- */
+
+.view-header {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #e1e6ed transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.view-title {
+    -fx-font-family: "System";
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a37;
+}
+
+.view-subtitle {
+    -fx-font-family: "System";
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #6b7a8c;
+}
+
+.search-field,
+.table-filter {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-border-color: #d5dce5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 7 12 7 12;
+    -fx-font-size: 11.5px;
+    -fx-prompt-text-fill: #9aa6b5;
+}
+
+.search-field:focused,
+.table-filter:focused {
+    -fx-border-color: #2f7fbe;
+}
+
+/* Botones ----------------------------------------------------------------- */
+
+.button-primary {
+    -fx-background-color: #2f7fbe;
+    -fx-text-fill: #ffffff;
+    -fx-font-family: "System";
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-padding: 8 14 8 14;
+    -fx-cursor: hand;
+}
+
+.button-primary:hover {
+    -fx-background-color: #276fa8;
+}
+
+.button-primary:pressed {
+    -fx-background-color: #215f91;
+}
+
+.button-secondary {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #253243;
+    -fx-font-family: "System";
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-border-color: #d5dce5;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-padding: 8 14 8 14;
+    -fx-cursor: hand;
+}
+
+.button-secondary:hover {
+    -fx-background-color: #f5f8fb;
+    -fx-border-color: #c9d3de;
+}
+
+.button-secondary:pressed {
+    -fx-background-color: #e9eef4;
+}
+
+/* Contenido --------------------------------------------------------------- */
+
+.view-content {
+    -fx-background-color: #f4f6f8;
+}
+
+.section-title {
+    -fx-font-family: "System";
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a37;
+    -fx-padding: 0 0 0 2;
+}
+
+/* Tarjetas de estadísticas ------------------------------------------------ */
+
+.stats-row {
+    -fx-padding: 2 0 2 0;
+}
+
+.stat-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-color: #e1e6ed;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(31, 42, 55, 0.04), 10, 0, 0, 2);
+}
+
+.stat-card:hover {
+    -fx-border-color: #cfd9e4;
+}
+
+.stat-icon {
+    -fx-font-family: "System";
+    -fx-font-size: 17px;
+    -fx-text-fill: #2f7fbe;
+    -fx-background-color: #eaf3fc;
+    -fx-background-radius: 8;
+    -fx-padding: 6 8 6 8;
+}
+
+.stat-label {
+    -fx-font-family: "System";
+    -fx-font-size: 10.5px;
+    -fx-text-fill: #6b7a8c;
+}
+
+.stat-value {
+    -fx-font-family: "System";
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a37;
+}
+
+/* Filtro de tabla --------------------------------------------------------- */
+
+.table-toolbar {
+    -fx-padding: 0 0 2 2;
+}
+
+.toolbar-label {
+    -fx-font-family: "System";
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4a5768;
+}
+
+.table-filter {
+    -fx-font-size: 11px;
+}
+
+/* Tabla ------------------------------------------------------------------- */
+
+.data-table {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e1e6ed;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 0;
+    -fx-table-cell-border-color: transparent;
+    -fx-fixed-cell-size: 28px;
+    -fx-font-size: 10.5px;
+}
+
+.data-table .column-header-background {
+    -fx-background-color: #f7f9fc;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.data-table .column-header,
+.data-table .filler {
+    -fx-background-color: transparent;
+    -fx-size: 30px;
+    -fx-border-color: transparent transparent #e1e6ed transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.data-table .column-header .label {
+    -fx-text-fill: #4a5768;
+    -fx-font-family: "System";
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+    -fx-padding: 0 6 0 6;
+}
+
+.data-table .table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #edf0f4 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-table-cell-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.data-table .table-row-cell:odd {
+    -fx-background-color: #fbfcfe;
+}
+
+.data-table .table-row-cell:hover {
+    -fx-background-color: #f7faff;
+}
+
+.data-table .table-row-cell:selected {
+    -fx-background-color: #eaf3fc;
+    -fx-table-cell-border-color: transparent;
+}
+
+.data-table .table-row-cell:empty {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.data-table .table-cell {
+    -fx-text-fill: #253243;
+    -fx-font-family: "System";
+    -fx-font-size: 10.5px;
+    -fx-alignment: center-left;
+    -fx-padding: 0 6 0 6;
+    -fx-border-color: transparent;
+}
+
+.data-table .table-row-cell:selected .table-cell {
+    -fx-text-fill: #1f2a37;
+}
+
+.data-table .corner {
+    -fx-background-color: #f7f9fc;
+}
+
+.data-table .scroll-bar:vertical,
+.data-table .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+.data-table .scroll-bar .track {
+    -fx-background-color: transparent;
+}
+
+.data-table .scroll-bar .thumb {
+    -fx-background-color: #b9c4d0;
+    -fx-background-radius: 5;
+}
+
+.data-table .scroll-bar .increment-button,
+.data-table .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* Estados vacíos ---------------------------------------------------------- */
+
+.placeholder-title {
+    -fx-font-family: "System";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6b7a8c;
+}
+
+.placeholder-text {
+    -fx-font-family: "System";
+    -fx-font-size: 11px;
+    -fx-text-fill: #9aa6b5;
+}
+
+/* Ficha de empleado ------------------------------------------------------- */
+
+.detail-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-color: #e1e6ed;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(31, 42, 55, 0.04), 10, 0, 0, 2);
+}
+
+.detail-title {
+    -fx-font-family: "System";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a37;
+}
+
+.avatar-placeholder {
+    -fx-background-color: #eef2f6;
+    -fx-background-radius: 45;
+    -fx-border-color: #dce3ea;
+    -fx-border-radius: 45;
+    -fx-border-width: 1;
+}
+
+.avatar-text {
+    -fx-font-family: "System";
+    -fx-font-size: 12px;
+    -fx-text-fill: #8a97a8;
+}
+
+.detail-name {
+    -fx-font-family: "System";
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a37;
+}
+
+.detail-role {
+    -fx-font-family: "System";
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #6b7a8c;
+}
+
+.detail-line {
+    -fx-font-family: "System";
+    -fx-font-size: 11px;
+    -fx-text-fill: #4a5768;
+}
+
+.detail-subtitle {
+    -fx-font-family: "System";
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4a5768;
+}
+
+.detail-rating {
+    -fx-font-family: "System";
+    -fx-font-size: 12px;
+    -fx-text-fill: #d99a00;
+}
+
+.detail-performance .progress-bar {
+    -fx-accent: #2e8b57;
+}
+
+.detail-performance .progress-bar > .track {
+    -fx-background-color: #e3e9f0;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+}
+
+.detail-performance .progress-bar > .bar {
+    -fx-background-color: #2e8b57;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+    -fx-padding: 0;
+}
+
+/* Preparado para cuando el controller pinte la columna Estado con badges --- */
+
+.badge {
+    -fx-background-radius: 10;
+    -fx-padding: 2 8 2 8;
+    -fx-font-family: "System";
+    -fx-font-size: 9.5px;
+    -fx-font-weight: bold;
+}
+
+.badge-disponible {
+    -fx-background-color: #e3f6e9;
+    -fx-text-fill: #1f8a4c;
+}
+
+.badge-ocupado {
+    -fx-background-color: #fdeaea;
+    -fx-text-fill: #c0392b;
+}
+
+.badge-descanso {
+    -fx-background-color: #eef2f7;
+    -fx-text-fill: #5b6b80;
+}
+
+.badge-vacaciones {
+    -fx-background-color: #fff3d6;
+    -fx-text-fill: #b7791f;
+}

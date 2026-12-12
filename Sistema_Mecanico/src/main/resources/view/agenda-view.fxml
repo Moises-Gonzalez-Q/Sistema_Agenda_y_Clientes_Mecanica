@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
+
+
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="620.0" prefWidth="1030.0" styleClass="agenda-root" stylesheets="@../styles/agenda/agenda-view.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <fx:define>
+      <ToggleGroup fx:id="tgVistaAgenda" />
+   </fx:define>
+   <top>
+      <BorderPane styleClass="view-header">
+         <left>
+            <VBox spacing="1.0">
+               <children>
+                  <Label styleClass="view-title" text="Agenda de Citas y Turnos" />
+                  <Label styleClass="view-subtitle" text="Agenda  &gt;  Calendario de Taller" />
+               </children>
+            </VBox>
+         </left>
+         <center>
+            <FlowPane alignment="CENTER_RIGHT" hgap="8.0" vgap="6.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="0.0" styleClass="segmented-control">
+                     <children>
+                        <ToggleButton fx:id="btnVistaDia" mnemonicParsing="false" styleClass="view-tab" text="Día" toggleGroup="$tgVistaAgenda" />
+                        <ToggleButton fx:id="btnVistaSemana" mnemonicParsing="false" selected="true" styleClass="view-tab" text="Semana" toggleGroup="$tgVistaAgenda" />
+                        <ToggleButton fx:id="btnVistaMes" mnemonicParsing="false" styleClass="view-tab" text="Mes" toggleGroup="$tgVistaAgenda" />
+                        <ToggleButton fx:id="btnVistaLista" mnemonicParsing="false" styleClass="view-tab" text="Lista" toggleGroup="$tgVistaAgenda" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="4.0" styleClass="period-nav">
+                     <children>
+                        <Button fx:id="btnPeriodoAnterior" mnemonicParsing="false" styleClass="nav-button" text="‹">
+                           <tooltip>
+                              <Tooltip text="Acción pendiente: requiere controller." />
+                           </tooltip>
+                        </Button>
+                        <Button fx:id="btnHoy" mnemonicParsing="false" styleClass="today-button" text="Hoy">
+                           <tooltip>
+                              <Tooltip text="Acción pendiente: requiere controller." />
+                           </tooltip>
+                        </Button>
+                        <Button fx:id="btnPeriodoSiguiente" mnemonicParsing="false" styleClass="nav-button" text="›">
+                           <tooltip>
+                              <Tooltip text="Acción pendiente: requiere controller." />
+                           </tooltip>
+                        </Button>
+                        <Label fx:id="lblPeriodo" styleClass="period-label" text="Septiembre 2026" />
+                     </children>
+                  </HBox>
+                  <Button fx:id="btnNuevaCita" mnemonicParsing="false" styleClass="button-primary" text="+  Nueva Cita / Turno">
+                     <tooltip>
+                        <Tooltip text="Acción pendiente: requiere controller." />
+                     </tooltip>
+                  </Button>
+               </children>
+            </FlowPane>
+         </center>
+      </BorderPane>
+   </top>
+   <center>
+      <VBox spacing="6.0" styleClass="view-content">
+         <children>
+            <Label styleClass="section-title" text="Vista Agenda" />
+            <VBox fx:id="vbAgendaCard" styleClass="agenda-card" VBox.vgrow="ALWAYS">
+               <children>
+                  <HBox fx:id="hbAgendaBody" spacing="0.0" styleClass="agenda-body" VBox.vgrow="ALWAYS">
+                     <children>
+                        <ScrollPane fx:id="spLateralAgenda" fitToWidth="true" hbarPolicy="NEVER" minWidth="220.0" prefWidth="260.0" styleClass="sidebar-scroll" vbarPolicy="AS_NEEDED">
+                           <content>
+                              <VBox spacing="6.0" styleClass="agenda-sidebar">
+                                 <children>
+                                    <VBox spacing="2.0" styleClass="mini-calendar">
+                                       <children>
+                                          <HBox alignment="CENTER_LEFT" spacing="4.0">
+                                             <children>
+                                                <Button fx:id="btnMiniAnterior" mnemonicParsing="false" styleClass="mini-nav" text="‹">
+                                                   <tooltip>
+                                                      <Tooltip text="Acción pendiente: requiere controller." />
+                                                   </tooltip>
+                                                </Button>
+                                                <Label fx:id="lblMiniPeriodo" alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="mini-title" text="Septiembre 2026" HBox.hgrow="ALWAYS" />
+                                                <Button fx:id="btnMiniSiguiente" mnemonicParsing="false" styleClass="mini-nav" text="›">
+                                                   <tooltip>
+                                                      <Tooltip text="Acción pendiente: requiere controller." />
+                                                   </tooltip>
+                                                </Button>
+                                             </children>
+                                          </HBox>
+                                          <TilePane fx:id="tpMiniCalendario" hgap="2.0" prefColumns="7" styleClass="mini-grid" vgap="1.0">
+                                             <children>
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-weekday" text="Lu" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-weekday" text="Ma" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-weekday" text="Mi" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-weekday" text="Ju" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-weekday" text="Vi" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-weekday" text="Sá" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-weekday" text="Do" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day-muted" text="31" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day-selected" text="1" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="2" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="3" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="4" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="5" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="6" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="7" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="8" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="9" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="10" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="11" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="12" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="13" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="14" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="15" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="16" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="17" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="18" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="19" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="20" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="21" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="22" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="23" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="24" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="25" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="26" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="27" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="28" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="29" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day" text="30" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day-muted" text="1" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day-muted" text="2" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day-muted" text="3" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day-muted" text="4" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day-muted" text="5" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day-muted" text="6" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day-muted" text="7" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day-muted" text="8" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day-muted" text="9" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day-muted" text="10" />
+                                                <Label alignment="CENTER" prefHeight="20.0" prefWidth="30.0" styleClass="mini-day-muted" text="11" />
+                                             </children>
+                                          </TilePane>
+                                       </children>
+                                    </VBox>
+                                    <VBox spacing="3.0" styleClass="filters-panel">
+                                       <children>
+                                          <Label styleClass="sidebar-title" text="Filtros y Mecánico / Bahía" wrapText="true" />
+                                          <CheckBox fx:id="chkBox1" mnemonicParsing="false" selected="true" styleClass="filter-check" text="Box 1" />
+                                          <CheckBox fx:id="chkBox2" mnemonicParsing="false" selected="true" styleClass="filter-check" text="Box 2" />
+                                          <CheckBox fx:id="chkBox3" mnemonicParsing="false" selected="true" styleClass="filter-check" text="Box 3" />
+                                       </children>
+                                    </VBox>
+                                    <VBox spacing="3.0" styleClass="legend-panel">
+                                       <children>
+                                          <Label styleClass="sidebar-title" text="Leyenda" />
+                                          <HBox alignment="CENTER_LEFT" spacing="6.0" styleClass="legend-row">
+                                             <children>
+                                                <Region minHeight="10.0" minWidth="10.0" prefHeight="10.0" prefWidth="10.0" styleClass="legend-dot-confirmado" />
+                                                <Label styleClass="legend-label" text="confirmado" />
+                                             </children>
+                                          </HBox>
+                                          <HBox alignment="CENTER_LEFT" spacing="6.0" styleClass="legend-row">
+                                             <children>
+                                                <Region minHeight="10.0" minWidth="10.0" prefHeight="10.0" prefWidth="10.0" styleClass="legend-dot-proceso" />
+                                                <Label styleClass="legend-label" text="en proceso" />
+                                             </children>
+                                          </HBox>
+                                          <HBox alignment="CENTER_LEFT" spacing="6.0" styleClass="legend-row">
+                                             <children>
+                                                <Region minHeight="10.0" minWidth="10.0" prefHeight="10.0" prefWidth="10.0" styleClass="legend-dot-agendado" />
+                                                <Label styleClass="legend-label" text="agendado" />
+                                             </children>
+                                          </HBox>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </VBox>
+                           </content>
+                        </ScrollPane>
+                        <ScrollPane fx:id="spSemana" fitToWidth="true" hbarPolicy="NEVER" styleClass="week-scroll" vbarPolicy="AS_NEEDED" HBox.hgrow="ALWAYS">
+                           <content>
+                              <HBox fx:id="hbSemana" spacing="0.0" styleClass="week-columns">
+                                 <children>
+                                    <VBox minWidth="46.0" prefWidth="46.0" spacing="0.0" styleClass="week-time-column">
+                                       <children>
+                                          <Label minHeight="28.0" styleClass="week-corner" text=" " />
+                                          <Label minHeight="28.0" styleClass="week-time" text="08:00" />
+                                          <Label minHeight="28.0" styleClass="week-time" text="09:00" />
+                                          <Label minHeight="28.0" styleClass="week-time" text="10:00" />
+                                          <Label minHeight="28.0" styleClass="week-time" text="11:00" />
+                                          <Label minHeight="28.0" styleClass="week-time" text="12:00" />
+                                          <Label minHeight="28.0" styleClass="week-time" text="13:00" />
+                                          <Label minHeight="28.0" styleClass="week-time" text="14:00" />
+                                          <Label minHeight="28.0" styleClass="week-time" text="15:00" />
+                                          <Label minHeight="28.0" styleClass="week-time" text="16:00" />
+                                          <Label minHeight="28.0" styleClass="week-time" text="17:00" />
+                                          <Label minHeight="28.0" styleClass="week-time" text="18:00" />
+                                       </children>
+                                    </VBox>
+                                    <VBox minWidth="0.0" spacing="0.0" styleClass="week-day-column" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label minHeight="28.0" styleClass="week-day-header" text="Lunes" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                       </children>
+                                    </VBox>
+                                    <VBox minWidth="0.0" spacing="0.0" styleClass="week-day-column" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label minHeight="28.0" styleClass="week-day-header" text="Martes" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                       </children>
+                                    </VBox>
+                                    <VBox minWidth="0.0" spacing="0.0" styleClass="week-day-column" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label minHeight="28.0" styleClass="week-day-header" text="Miércoles" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                       </children>
+                                    </VBox>
+                                    <VBox minWidth="0.0" spacing="0.0" styleClass="week-day-column" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label minHeight="28.0" styleClass="week-day-header" text="Jueves" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                       </children>
+                                    </VBox>
+                                    <VBox minWidth="0.0" spacing="0.0" styleClass="week-day-column" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label minHeight="28.0" styleClass="week-day-header" text="Viernes" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                       </children>
+                                    </VBox>
+                                    <VBox minWidth="0.0" spacing="0.0" styleClass="week-day-column" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label minHeight="28.0" styleClass="week-day-header" text="Sábado" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                          <Region minHeight="28.0" styleClass="week-cell" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                           </content>
+                        </ScrollPane>
+                     </children>
+                  </HBox>
+                  <VBox fx:id="vbDetalleCita" minHeight="116.0" prefHeight="122.0" spacing="3.0" styleClass="appointment-detail">
+                     <children>
+                        <Label styleClass="appointment-title" text="Detalle de Cita Seleccionada" />
+                        <HBox fx:id="hbDetalleCuerpo" spacing="12.0" styleClass="appointment-body">
+                           <children>
+                              <VBox spacing="1.0" styleClass="appointment-info" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label fx:id="lblDetalleCliente" styleClass="appointment-line" text="Cliente: —" wrapText="true" />
+                                    <Label fx:id="lblDetalleAuto" styleClass="appointment-line" text="Auto: —" wrapText="true" />
+                                    <Label fx:id="lblDetalleServicio" styleClass="appointment-line" text="Servicio programado: —" wrapText="true" />
+                                    <Label fx:id="lblDetalleDuracion" styleClass="appointment-line" text="Duración estimada: —" wrapText="true" />
+                                 </children>
+                              </VBox>
+                              <VBox prefWidth="250.0" spacing="1.0" styleClass="appointment-contact">
+                                 <children>
+                                    <Label fx:id="lblDetalleContacto" styleClass="appointment-line" text="Contacto: —" wrapText="true" />
+                                    <Label fx:id="lblDetalleNotas" styleClass="appointment-line" text="Notas: —" wrapText="true" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_RIGHT" spacing="8.0" styleClass="appointment-actions">
+                           <children>
+                              <Button fx:id="btnConfirmarEntrada" mnemonicParsing="false" styleClass="button-primary" text="Confirmar Entrada">
+                                 <tooltip>
+                                    <Tooltip text="Acción pendiente: requiere controller." />
+                                 </tooltip>
+                              </Button>
+                              <Button fx:id="btnReprogramar" mnemonicParsing="false" styleClass="button-secondary" text="Reprogramar">
+                                 <tooltip>
+                                    <Tooltip text="Acción pendiente: requiere controller." />
+                                 </tooltip>
+                              </Button>
+                              <Button fx:id="btnCancelarCita" mnemonicParsing="false" styleClass="button-secondary" text="Cancelar Cita">
+                                 <tooltip>
+                                    <Tooltip text="Acción pendiente: requiere controller." />
+                                 </tooltip>
+                              </Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

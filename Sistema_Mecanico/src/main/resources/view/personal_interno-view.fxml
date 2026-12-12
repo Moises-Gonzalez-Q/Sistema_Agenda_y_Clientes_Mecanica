@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="620.0" prefWidth="1030.0" styleClass="personal-root" stylesheets="@../styles/personal/personal_interno-view.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <BorderPane styleClass="view-header">
+         <padding>
+            <Insets bottom="10.0" left="18.0" right="18.0" top="10.0" />
+         </padding>
+         <left>
+            <VBox spacing="1.0">
+               <children>
+                  <Label styleClass="view-title" text="Personal Interno" />
+                  <Label styleClass="view-subtitle" text="Equipo  &gt;  Personal e Internos" />
+               </children>
+            </VBox>
+         </left>
+         <center>
+            <FlowPane alignment="CENTER_RIGHT" hgap="8.0" vgap="6.0">
+               <children>
+                  <TextField fx:id="tfBuscarPersonal" prefWidth="340.0" promptText="Buscar empleado por nombre, rol, especialidad..." styleClass="search-field" />
+                  <Button fx:id="btnRegistrarPersonal" mnemonicParsing="false" styleClass="button-primary" text="+  Registrar Personal">
+                     <tooltip>
+                        <Tooltip text="Acción pendiente: requiere controller." />
+                     </tooltip>
+                  </Button>
+                  <Button fx:id="btnAsignarTurnos" mnemonicParsing="false" styleClass="button-secondary" text="Asignar Turnos">
+                     <tooltip>
+                        <Tooltip text="Acción pendiente: requiere controller." />
+                     </tooltip>
+                  </Button>
+                  <Button fx:id="btnReporteProductividad" mnemonicParsing="false" styleClass="button-secondary" text="Reporte de Productividad">
+                     <tooltip>
+                        <Tooltip text="Acción pendiente: requiere controller." />
+                     </tooltip>
+                  </Button>
+               </children>
+            </FlowPane>
+         </center>
+      </BorderPane>
+   </top>
+   <center>
+      <VBox spacing="8.0" styleClass="view-content">
+         <padding>
+            <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+         </padding>
+         <children>
+            <Label styleClass="section-title" text="Vista Personal Interno" />
+
+            <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="stats-row">
+               <children>
+                  <VBox maxWidth="1.7976931348623157E308" minHeight="58.0" spacing="0.0" styleClass="stat-card" HBox.hgrow="ALWAYS">
+                     <padding>
+                        <Insets bottom="8.0" left="10.0" right="10.0" top="8.0" />
+                     </padding>
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                           <children>
+                              <Label styleClass="stat-icon" text="👥" />
+                              <VBox spacing="0.0">
+                                 <children>
+                                    <Label styleClass="stat-label" text="Total Personal" />
+                                    <Label fx:id="lblTotalPersonal" styleClass="stat-value" text="—" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <VBox maxWidth="1.7976931348623157E308" minHeight="58.0" spacing="0.0" styleClass="stat-card" HBox.hgrow="ALWAYS">
+                     <padding>
+                        <Insets bottom="8.0" left="10.0" right="10.0" top="8.0" />
+                     </padding>
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                           <children>
+                              <Label styleClass="stat-icon" text="🛠" />
+                              <VBox spacing="0.0">
+                                 <children>
+                                    <Label styleClass="stat-label" text="Técnicos Activos" />
+                                    <Label fx:id="lblTecnicosActivos" styleClass="stat-value" text="—" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <VBox maxWidth="1.7976931348623157E308" minHeight="58.0" spacing="0.0" styleClass="stat-card" HBox.hgrow="ALWAYS">
+                     <padding>
+                        <Insets bottom="8.0" left="10.0" right="10.0" top="8.0" />
+                     </padding>
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                           <children>
+                              <Label styleClass="stat-icon" text="⚙" />
+                              <VBox spacing="0.0">
+                                 <children>
+                                    <Label styleClass="stat-label" text="Administrativos" />
+                                    <Label fx:id="lblAdministrativos" styleClass="stat-value" text="—" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <VBox maxWidth="1.7976931348623157E308" minHeight="58.0" spacing="0.0" styleClass="stat-card" HBox.hgrow="ALWAYS">
+                     <padding>
+                        <Insets bottom="8.0" left="10.0" right="10.0" top="8.0" />
+                     </padding>
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                           <children>
+                              <Label styleClass="stat-icon" text="👤" />
+                              <VBox spacing="0.0">
+                                 <children>
+                                    <Label styleClass="stat-label" text="Supervisores" />
+                                    <Label fx:id="lblSupervisores" styleClass="stat-value" text="—" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="table-toolbar">
+               <children>
+                  <Label styleClass="toolbar-label" text="Vista:" />
+                  <TextField fx:id="tfFiltrarPersonal" prefWidth="340.0" promptText="Filtrar por nombre, rol o especialidad..." styleClass="table-filter" />
+               </children>
+            </HBox>
+
+            <TableView fx:id="tvPersonal" minHeight="120.0" minWidth="0.0" styleClass="data-table" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colIdEmpleado" prefWidth="90.0" minWidth="40.0" sortable="false" text="ID Empleado" />
+                  <TableColumn fx:id="colNombre" prefWidth="160.0" minWidth="40.0" sortable="false" text="Nombre" />
+                  <TableColumn fx:id="colRol" prefWidth="130.0" minWidth="40.0" sortable="false" text="Rol / Cargo" />
+                  <TableColumn fx:id="colEspecialidad" prefWidth="160.0" minWidth="40.0" sortable="false" text="Especialidad" />
+                  <TableColumn fx:id="colTurno" prefWidth="130.0" minWidth="40.0" sortable="false" text="Turno / Horario" />
+                  <TableColumn fx:id="colTelefono" prefWidth="110.0" minWidth="40.0" sortable="false" text="Teléfono" />
+                  <TableColumn fx:id="colEstado" prefWidth="100.0" minWidth="40.0" sortable="false" text="Estado" />
+                  <TableColumn fx:id="colOrdenActual" prefWidth="90.0" minWidth="40.0" sortable="false" text="Orden Actual" />
+               </columns>
+               <placeholder>
+                  <VBox alignment="CENTER" spacing="4.0">
+                     <children>
+                        <Label styleClass="placeholder-title" text="Sin empleados cargados" />
+                        <Label styleClass="placeholder-text" text="La tabla se llenará desde el controller/DAO." />
+                     </children>
+                  </VBox>
+               </placeholder>
+            </TableView>
+
+            <VBox fx:id="detalleEmpleado" minHeight="134.0" prefHeight="140.0" spacing="4.0" styleClass="detail-card">
+               <padding>
+                  <Insets bottom="8.0" left="14.0" right="14.0" top="8.0" />
+               </padding>
+               <children>
+                  <Label styleClass="detail-title" text="Ficha de Empleado Seleccionado" />
+                  <HBox alignment="CENTER_LEFT" spacing="12.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <StackPane minHeight="90.0" minWidth="90.0" prefHeight="90.0" prefWidth="90.0" styleClass="avatar-placeholder">
+                           <children>
+                              <Label styleClass="avatar-text" text="Foto" />
+                           </children>
+                        </StackPane>
+                        <VBox minWidth="0.0" spacing="3.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label fx:id="lblDetalleNombre" maxWidth="1.7976931348623157E308" styleClass="detail-name" text="Selecciona un empleado" wrapText="true" />
+                              <Label fx:id="lblDetalleRol" maxWidth="1.7976931348623157E308" styleClass="detail-role" text="—" wrapText="true" />
+                              <Label fx:id="lblDetalleEspecialidad" maxWidth="1.7976931348623157E308" styleClass="detail-line" text="Especialidad: —" wrapText="true" />
+                              <Label fx:id="lblDetalleBox" maxWidth="1.7976931348623157E308" styleClass="detail-line" text="Box asignado: —" wrapText="true" />
+                              <Label fx:id="lblDetalleOrdenes" maxWidth="1.7976931348623157E308" styleClass="detail-line" text="Órdenes asignadas: —" wrapText="true" />
+                           </children>
+                        </VBox>
+                        <VBox prefWidth="420.0" spacing="4.0" styleClass="detail-performance">
+                           <children>
+                              <Label styleClass="detail-subtitle" text="Órdenes de trabajo asignadas:" />
+                              <Label fx:id="lblDetalleOrdenesRendimiento" styleClass="detail-line" text="—" />
+                              <HBox alignment="CENTER_LEFT" spacing="6.0">
+                                 <children>
+                                    <Label styleClass="detail-subtitle" text="Calificación del rendimiento:" />
+                                    <Label fx:id="lblDetalleCalificacion" styleClass="detail-rating" text="—" />
+                                 </children>
+                              </HBox>
+                              <ProgressBar fx:id="pbRendimiento" maxWidth="1.7976931348623157E308" prefHeight="8.0" progress="0.0" />
+                              <FlowPane hgap="6.0" vgap="4.0">
+                                 <children>
+                                    <Button fx:id="btnEditarPerfil" mnemonicParsing="false" styleClass="button-primary" text="Editar Perfil">
+                                       <tooltip>
+                                          <Tooltip text="Acción pendiente: requiere controller." />
+                                       </tooltip>
+                                    </Button>
+                                    <Button fx:id="btnRegistrarAsistencia" mnemonicParsing="false" styleClass="button-primary" text="Registrar Asistencia">
+                                       <tooltip>
+                                          <Tooltip text="Acción pendiente: requiere controller." />
+                                       </tooltip>
+                                    </Button>
+                                    <Button fx:id="btnHistorialTrabajos" mnemonicParsing="false" styleClass="button-secondary" text="Historial de Trabajos">
+                                       <tooltip>
+                                          <Tooltip text="Acción pendiente: requiere controller." />
+                                       </tooltip>
+                                    </Button>
+                                 </children>
+                              </FlowPane>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
