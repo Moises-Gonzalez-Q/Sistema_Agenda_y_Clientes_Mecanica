@@ -30,6 +30,8 @@ import java.util.List;
  */
 public class SuscripcionJdbcDAO {
 
+    private final AuditoriaJdbcDAO auditoria = new AuditoriaJdbcDAO();
+
     private static final String SQL_SELECT_SUSCRIPCION =
             "SELECT s.id_suscripcion, s.id_empresa, s.fecha_inicio, s.fecha_fin, " +
             "s.monto_pactado, s.renovacion_automatica, s.creado_en, " +
@@ -191,8 +193,15 @@ public class SuscripcionJdbcDAO {
             conexion.setAutoCommit(false);
 
             try {
-                marcarVencidasDeEmpresa(conexion, idEmpresa);
-                marcarEmpresaImpagaSiCorresponde(conexion, idEmpresa);
+                int vencidas = marcarVencidasDeEmpresa(conexion, idEmpresa);
+                int impagas = marcarEmpresaImpagaSiCorresponde(conexion, idEmpresa);
+
+                if (vencidas > 0 || impagas > 0) {
+                    auditoria.registrar(conexion, AuditoriaJdbcDAO.ACCION_ACTUALIZAR,
+                            AuditoriaJdbcDAO.ENTIDAD_EMPRESA, idEmpresa,
+                            "Sincronización automática del estado de la suscripción");
+                }
+
                 EstadoEmpresaSesion estado = leerEstadoEmpresa(conexion, idEmpresa);
 
                 conexion.commit();
@@ -205,6 +214,14 @@ public class SuscripcionJdbcDAO {
                     e.addSuppressed(rollbackEx);
                 }
                 throw new RuntimeException("Error al sincronizar el estado de la empresa", e);
+
+            } catch (RuntimeException e) {
+                try {
+                    conexion.rollback();
+                } catch (SQLException rollbackEx) {
+                    e.addSuppressed(rollbackEx);
+                }
+                throw e;
 
             } finally {
                 try {
@@ -219,18 +236,18 @@ public class SuscripcionJdbcDAO {
         }
     }
 
-    private void marcarVencidasDeEmpresa(Connection conexion, long idEmpresa)
+    private int marcarVencidasDeEmpresa(Connection conexion, long idEmpresa)
             throws SQLException {
         try (PreparedStatement ps = conexion.prepareStatement(SQL_MARCAR_VENCIDAS_EMPRESA)) {
             ps.setLong(1, ESTADO_SUSCRIPCION_VENCIDA_ID);
             ps.setLong(2, idEmpresa);
             ps.setLong(3, ESTADO_SUSCRIPCION_ACTIVA_ID);
             ps.setInt(4, Suscripcion.DURACION_PRUEBA_MINUTOS);
-            ps.executeUpdate();
+            return ps.executeUpdate();
         }
     }
 
-    private void marcarEmpresaImpagaSiCorresponde(Connection conexion, long idEmpresa)
+    private int marcarEmpresaImpagaSiCorresponde(Connection conexion, long idEmpresa)
             throws SQLException {
         try (PreparedStatement ps = conexion.prepareStatement(SQL_MARCAR_EMPRESA_IMPAGA)) {
             ps.setLong(1, SesionUsuario.ESTADO_IMPAGO);
@@ -238,7 +255,7 @@ public class SuscripcionJdbcDAO {
             ps.setLong(3, SesionUsuario.ESTADO_ACTIVO);
             ps.setLong(4, ESTADO_SUSCRIPCION_ACTIVA_ID);
             ps.setInt(5, Suscripcion.DURACION_PRUEBA_MINUTOS);
-            ps.executeUpdate();
+            return ps.executeUpdate();
         }
     }
 
@@ -331,6 +348,10 @@ public class SuscripcionJdbcDAO {
 
                 insertarPago(conexion, pago);
                 actualizarEmpresaPago(conexion, pago);
+
+                auditoria.registrar(conexion, AuditoriaJdbcDAO.ACCION_PAGO,
+                        AuditoriaJdbcDAO.ENTIDAD_PAGO, pago.getIdPagoSuscripcion(),
+                        "Pago de suscripción registrado: " + pago.getReferencia());
 
                 conexion.commit();
                 return idSuscripcion;
@@ -438,23 +459,44 @@ public class SuscripcionJdbcDAO {
         }
         suscripcion.validar();
 
-        try (Connection conexion = ConexionBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(
-                     SQL_INSERTAR_SUSCRIPCION, Statement.RETURN_GENERATED_KEYS)) {
+        try (Connection conexion = ConexionBD.obtenerConexion()) {
+            boolean autoCommitOriginal = conexion.getAutoCommit();
+            conexion.setAutoCommit(false);
 
-            ps.setLong(1, suscripcion.getIdEmpresa());
-            ps.setLong(2, suscripcion.getPlan().getIdPlan());
-            ps.setLong(3, suscripcion.getEstado().getIdEstado());
-            ps.setDate(4, Date.valueOf(suscripcion.getFechaInicio()));
-            ps.setDate(5, Date.valueOf(suscripcion.getFechaFin()));
-            ps.setBigDecimal(6, suscripcion.getMontoPactado());
-            ps.setBoolean(7, suscripcion.isRenovacionAutomatica());
+            try {
+                long id;
+                try (PreparedStatement ps = conexion.prepareStatement(
+                        SQL_INSERTAR_SUSCRIPCION, Statement.RETURN_GENERATED_KEYS)) {
 
-            ps.executeUpdate();
-            long id = obtenerIdGenerado(ps, "suscripción");
-            suscripcion.setIdSuscripcion(id);
-            return id;
+                    ps.setLong(1, suscripcion.getIdEmpresa());
+                    ps.setLong(2, suscripcion.getPlan().getIdPlan());
+                    ps.setLong(3, suscripcion.getEstado().getIdEstado());
+                    ps.setDate(4, Date.valueOf(suscripcion.getFechaInicio()));
+                    ps.setDate(5, Date.valueOf(suscripcion.getFechaFin()));
+                    ps.setBigDecimal(6, suscripcion.getMontoPactado());
+                    ps.setBoolean(7, suscripcion.isRenovacionAutomatica());
 
+                    ps.executeUpdate();
+                    id = obtenerIdGenerado(ps, "suscripción");
+                }
+
+                auditoria.registrar(conexion, AuditoriaJdbcDAO.ACCION_CREAR,
+                        AuditoriaJdbcDAO.ENTIDAD_SUSCRIPCION, id,
+                        "Suscripción registrada");
+
+                conexion.commit();
+                suscripcion.setIdSuscripcion(id);
+                return id;
+
+            } catch (SQLException e) {
+                rollback(conexion, e);
+                throw new RuntimeException("Error al registrar la suscripción", e);
+            } catch (RuntimeException e) {
+                rollback(conexion, e);
+                throw e;
+            } finally {
+                restaurarAutoCommit(conexion, autoCommitOriginal);
+            }
         } catch (SQLException e) {
             throw new RuntimeException("Error al registrar la suscripción", e);
         }
@@ -497,6 +539,10 @@ public class SuscripcionJdbcDAO {
                     ps.executeUpdate();
                 }
 
+                auditoria.registrar(conexion, AuditoriaJdbcDAO.ACCION_PAGO,
+                        AuditoriaJdbcDAO.ENTIDAD_PAGO, idPago,
+                        "Pago de suscripción registrado");
+
                 conexion.commit();
                 pago.setIdPagoSuscripcion(idPago);
                 return idPago;
@@ -508,6 +554,13 @@ public class SuscripcionJdbcDAO {
                     e.addSuppressed(rollbackEx);
                 }
                 throw new RuntimeException("Error al registrar el pago de la suscripción", e);
+            } catch (RuntimeException e) {
+                try {
+                    conexion.rollback();
+                } catch (SQLException rollbackEx) {
+                    e.addSuppressed(rollbackEx);
+                }
+                throw e;
             } finally {
                 try {
                     conexion.setAutoCommit(autoCommitOriginal);
@@ -530,19 +583,44 @@ public class SuscripcionJdbcDAO {
         }
         suscripcion.validar();
 
-        try (Connection conexion = ConexionBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(SQL_ACTUALIZAR_SUSCRIPCION)) {
+        try (Connection conexion = ConexionBD.obtenerConexion()) {
+            boolean autoCommitOriginal = conexion.getAutoCommit();
+            conexion.setAutoCommit(false);
 
-            ps.setLong(1, suscripcion.getPlan().getIdPlan());
-            ps.setLong(2, suscripcion.getEstado().getIdEstado());
-            ps.setDate(3, Date.valueOf(suscripcion.getFechaInicio()));
-            ps.setDate(4, Date.valueOf(suscripcion.getFechaFin()));
-            ps.setBigDecimal(5, suscripcion.getMontoPactado());
-            ps.setBoolean(6, suscripcion.isRenovacionAutomatica());
-            ps.setLong(7, suscripcion.getIdSuscripcion());
+            try {
+                int filas;
+                try (PreparedStatement ps =
+                             conexion.prepareStatement(SQL_ACTUALIZAR_SUSCRIPCION)) {
 
-            return ps.executeUpdate() > 0;
+                    ps.setLong(1, suscripcion.getPlan().getIdPlan());
+                    ps.setLong(2, suscripcion.getEstado().getIdEstado());
+                    ps.setDate(3, Date.valueOf(suscripcion.getFechaInicio()));
+                    ps.setDate(4, Date.valueOf(suscripcion.getFechaFin()));
+                    ps.setBigDecimal(5, suscripcion.getMontoPactado());
+                    ps.setBoolean(6, suscripcion.isRenovacionAutomatica());
+                    ps.setLong(7, suscripcion.getIdSuscripcion());
 
+                    filas = ps.executeUpdate();
+                }
+
+                if (filas > 0) {
+                    auditoria.registrar(conexion, AuditoriaJdbcDAO.ACCION_ACTUALIZAR,
+                            AuditoriaJdbcDAO.ENTIDAD_SUSCRIPCION,
+                            suscripcion.getIdSuscripcion(), "Suscripción actualizada");
+                }
+
+                conexion.commit();
+                return filas > 0;
+
+            } catch (SQLException e) {
+                rollback(conexion, e);
+                throw new RuntimeException("Error al actualizar la suscripción", e);
+            } catch (RuntimeException e) {
+                rollback(conexion, e);
+                throw e;
+            } finally {
+                restaurarAutoCommit(conexion, autoCommitOriginal);
+            }
         } catch (SQLException e) {
             throw new RuntimeException("Error al actualizar la suscripción", e);
         }
@@ -553,13 +631,38 @@ public class SuscripcionJdbcDAO {
             throw new IllegalArgumentException("Los IDs de suscripción y estado deben ser mayores que cero.");
         }
 
-        try (Connection conexion = ConexionBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(SQL_ACTUALIZAR_ESTADO)) {
+        try (Connection conexion = ConexionBD.obtenerConexion()) {
+            boolean autoCommitOriginal = conexion.getAutoCommit();
+            conexion.setAutoCommit(false);
 
-            ps.setLong(1, idEstado);
-            ps.setLong(2, idSuscripcion);
-            return ps.executeUpdate() > 0;
+            try {
+                int filas;
+                try (PreparedStatement ps =
+                             conexion.prepareStatement(SQL_ACTUALIZAR_ESTADO)) {
+                    ps.setLong(1, idEstado);
+                    ps.setLong(2, idSuscripcion);
+                    filas = ps.executeUpdate();
+                }
 
+                if (filas > 0) {
+                    auditoria.registrar(conexion, AuditoriaJdbcDAO.ACCION_CAMBIAR_ESTADO,
+                            AuditoriaJdbcDAO.ENTIDAD_SUSCRIPCION, idSuscripcion,
+                            "Estado de suscripción actualizado");
+                }
+
+                conexion.commit();
+                return filas > 0;
+
+            } catch (SQLException e) {
+                rollback(conexion, e);
+                throw new RuntimeException(
+                        "Error al actualizar el estado de la suscripción", e);
+            } catch (RuntimeException e) {
+                rollback(conexion, e);
+                throw e;
+            } finally {
+                restaurarAutoCommit(conexion, autoCommitOriginal);
+            }
         } catch (SQLException e) {
             throw new RuntimeException("Error al actualizar el estado de la suscripción", e);
         }
@@ -652,6 +755,22 @@ public class SuscripcionJdbcDAO {
                 throw new SQLException("No se pudo obtener el ID generado de " + entidad + ".");
             }
             return keys.getLong(1);
+        }
+    }
+
+    private void rollback(Connection conexion, Exception causa) {
+        try {
+            conexion.rollback();
+        } catch (SQLException rollbackEx) {
+            causa.addSuppressed(rollbackEx);
+        }
+    }
+
+    private void restaurarAutoCommit(Connection conexion, boolean autoCommitOriginal) {
+        try {
+            conexion.setAutoCommit(autoCommitOriginal);
+        } catch (SQLException ignored) {
+            // La conexión se cierra igualmente al salir del try-with-resources.
         }
     }
 

@@ -80,7 +80,7 @@
                                     <SVGPath content="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.08 3.11H5.77L6.85 7zM19 17H5v-5h14v5z" styleClass="categoria-icono" />
                                  </graphic>
                               </Button>
-                              <Button fx:id="btnCatDiagnostico" alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="7.0" minHeight="44.0" mnemonicParsing="false" prefWidth="148.0" styleClass="categoria-button" text="Diagnóstico Computarizado" textAlignment="LEFT" wrapText="true">
+                              <Button fx:id="btnCatDiagnostico" alignment="CENTER_LEFT" contentDisplay="LEFT" graphicTextGap="7.0" minHeight="44.0" mnemonicParsing="false" prefWidth="148.0" styleClass="categoria-button" text="Diagnóstico Computacional" textAlignment="LEFT" wrapText="true">
                                  <graphic>
                                     <SVGPath content="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z" styleClass="categoria-icono" />
                                  </graphic>

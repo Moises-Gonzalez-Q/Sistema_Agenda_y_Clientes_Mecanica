@@ -15,6 +15,8 @@ import java.sql.Statement;
 public class SignUpJdbcDAO {
     private static final long ESTADO_EMPRESA_NUEVO = 1L;
 
+    private final AuditoriaJdbcDAO auditoria = new AuditoriaJdbcDAO();
+
 
     // TRUE = NOMBRE VÁLIDO (NO EXISTE EL NOMBRE EN LA DB)
     // FALSE = NOMBRE NO VÁLIDO (NOMBRE YA EXISTE EN LA DB)
@@ -68,7 +70,8 @@ public class SignUpJdbcDAO {
 
             try (PreparedStatement psEmpresa = conexion.prepareStatement(
                         sqlEmpresa, Statement.RETURN_GENERATED_KEYS);
-                 PreparedStatement psUsuario = conexion.prepareStatement(sqlUsuario)) {
+                 PreparedStatement psUsuario = conexion.prepareStatement(
+                        sqlUsuario, Statement.RETURN_GENERATED_KEYS)) {
                 //INSERSION DE EMPRESA
                 psEmpresa.setString(1, empresa.getNombreEmpresa());
                 psEmpresa.setString(2, empresa.getRazonSocial());
@@ -93,6 +96,29 @@ public class SignUpJdbcDAO {
                 psUsuario.setString(3, usuario.getCorreo());
                 psUsuario.setLong(4, idEmpresaGenerado);
                 psUsuario.executeUpdate();
+
+                //RECUPERAR ID GENERADO PARA USUARIO
+                long idUsuarioGenerado;
+
+                try (ResultSet rsKeys = psUsuario.getGeneratedKeys()) {
+                    if (!rsKeys.next()) {
+                        throw new SQLException("No se pudo obtener el ID generado del usuario");
+                    }
+                    idUsuarioGenerado = rsKeys.getLong(1);
+                }
+
+                //AUDITORIA DE LA EMPRESA Y DEL USUARIO EN LA MISMA TRANSACCION
+                auditoria.registrar(conexion, idEmpresaGenerado, idUsuarioGenerado,
+                        AuditoriaJdbcDAO.ACCION_CREAR,
+                        AuditoriaJdbcDAO.ENTIDAD_EMPRESA,
+                        idEmpresaGenerado,
+                        "Empresa registrada: " + empresa.getNombreEmpresa());
+
+                auditoria.registrar(conexion, idEmpresaGenerado, idUsuarioGenerado,
+                        AuditoriaJdbcDAO.ACCION_CREAR,
+                        AuditoriaJdbcDAO.ENTIDAD_USUARIO,
+                        idUsuarioGenerado,
+                        "Usuario administrador registrado: " + usuario.getNombreUsuario());
 
                 conexion.commit();
                 return true;

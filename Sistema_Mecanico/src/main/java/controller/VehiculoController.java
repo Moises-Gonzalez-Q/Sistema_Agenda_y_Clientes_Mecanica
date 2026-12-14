@@ -235,6 +235,48 @@ public class VehiculoController {
         cargarVehiculos();
     }
 
+    /**
+     * Selecciona en la tabla el vehículo indicado. Lo usa la vista de Clientes
+     * al presionar «Ver vehículos». La lista se consulta desde la base; aquí
+     * solo se busca el vehículo ya cargado y se limpian los filtros de la vista.
+     */
+    public void seleccionarVehiculo(long idVehiculo) {
+        if (idVehiculo <= 0) {
+            return;
+        }
+
+        Automovil seleccionado = buscarVehiculo(idVehiculo);
+        if (seleccionado == null) {
+            cargarVehiculos();
+            seleccionado = buscarVehiculo(idVehiculo);
+        }
+
+        if (seleccionado == null) {
+            mostrarAlerta(Alert.AlertType.INFORMATION, "Vehículo no encontrado",
+                    "No se encontró el vehículo en la lista de la empresa.");
+            return;
+        }
+
+        if (tfBuscarVehiculo != null) {
+            tfBuscarVehiculo.clear();
+        }
+        if (vehiculosFiltrados != null) {
+            vehiculosFiltrados.setPredicate(vehiculo -> true);
+        }
+
+        tvVehiculos.getSelectionModel().select(seleccionado);
+        tvVehiculos.scrollTo(seleccionado);
+    }
+
+    private Automovil buscarVehiculo(long idVehiculo) {
+        for (Automovil vehiculo : vehiculos) {
+            if (vehiculo.getIdVehiculo() == idVehiculo) {
+                return vehiculo;
+            }
+        }
+        return null;
+    }
+
     private void configurarColumnas() {
         colPatente.setCellValueFactory(new PropertyValueFactory<>("patente"));
         colMarca.setCellValueFactory(new PropertyValueFactory<>("nombreMarca"));
@@ -359,10 +401,9 @@ public class VehiculoController {
                 return;
             }
 
-            actualizandoComboCliente = true;
-            cbClienteExistente.setValue(null);
-            actualizandoComboCliente = false;
-
+            // No se limpia el valor seleccionado aquí: el texto del editor puede
+            // cambiar antes de que el ComboBox actualice su valor. La validación
+            // exige que el texto coincida con el cliente seleccionado.
             String busqueda = valor.toLowerCase();
             clientesFiltradosCombo.setPredicate(cliente -> busqueda.isEmpty()
                     || contiene(cliente.getNombre(), busqueda)
@@ -377,6 +418,28 @@ public class VehiculoController {
                 cbClienteExistente.getEditor().setText(textoCliente(seleccionado));
                 actualizandoComboCliente = false;
             }
+            actualizarEstadoBotonGuardar();
+        });
+
+        // Al escribir y presionar Enter se selecciona el primer cliente filtrado.
+        // Así el usuario no queda con texto escrito pero sin cliente seleccionado.
+        cbClienteExistente.getEditor().setOnAction(evento -> {
+            Cliente seleccionado = cbClienteExistente.getValue();
+            String texto = cbClienteExistente.getEditor().getText();
+
+            if (seleccionado != null && texto != null
+                    && textoCliente(seleccionado).equals(texto.trim())) {
+                return;
+            }
+            if (clientesFiltradosCombo.isEmpty()) {
+                return;
+            }
+
+            Cliente primero = clientesFiltradosCombo.get(0);
+            cbClienteExistente.setValue(primero);
+            actualizandoComboCliente = true;
+            cbClienteExistente.getEditor().setText(textoCliente(primero));
+            actualizandoComboCliente = false;
             actualizarEstadoBotonGuardar();
         });
     }
@@ -601,6 +664,9 @@ public class VehiculoController {
         if (estaVacio(tfPatente.getText())) {
             return "La patente es obligatoria.";
         }
+        if (tfPatente.getText().trim().length() > 15) {
+            return "La patente no puede superar los 15 caracteres.";
+        }
 
         Integer anio = obtenerAnio();
         int anioActual = LocalDate.now().getYear();
@@ -614,7 +680,7 @@ public class VehiculoController {
         }
 
         if (rbClienteExistente.isSelected()) {
-            if (cbClienteExistente.getValue() == null) {
+            if (!clienteSeleccionadoValido()) {
                 return "Selecciona un cliente de la lista.";
             }
         } else if (rbClienteNuevo.isSelected()) {
@@ -634,6 +700,16 @@ public class VehiculoController {
         }
 
         return null;
+    }
+
+    private boolean clienteSeleccionadoValido() {
+        Cliente seleccionado = cbClienteExistente.getValue();
+        if (seleccionado == null) {
+            return false;
+        }
+
+        String texto = cbClienteExistente.getEditor().getText();
+        return texto != null && textoCliente(seleccionado).equals(texto.trim());
     }
 
     private void guardarVehiculo() {

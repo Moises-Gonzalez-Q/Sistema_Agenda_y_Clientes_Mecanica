@@ -1,37 +1,66 @@
 package controller;
 
 import dao.ClienteJdbcDAO;
-import model.mainmodels.Cliente;
+import dao.MarcaJdbcDAO;
+import dao.ModeloJdbcDAO;
+import dao.TipoMarcaJdbcDAO;
+import dao.VehiculoJdbcDAO;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.Separator;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import model.login.GestorSesion;
-import model.mainmodels.Automovil;
 import model.login.SesionUsuario;
+import model.mainmodels.Automovil;
+import model.mainmodels.Cliente;
+import model.mainmodels.EstadoTaller;
+import model.mainmodels.Marca;
+import model.mainmodels.Modelo;
+import model.mainmodels.TipoMarca;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.LongConsumer;
 
 public class ClienteController {
 
     private final ClienteJdbcDAO clienteDAO = new ClienteJdbcDAO();
+    private final VehiculoJdbcDAO vehiculoDAO = new VehiculoJdbcDAO();
+    private final TipoMarcaJdbcDAO tipoMarcaDAO = new TipoMarcaJdbcDAO();
+    private final MarcaJdbcDAO marcaDAO = new MarcaJdbcDAO();
+    private final ModeloJdbcDAO modeloDAO = new ModeloJdbcDAO();
+
     private final ObservableList<Cliente> clientes = FXCollections.observableArrayList();
     private FilteredList<Cliente> clientesFiltrados;
+
+    /**
+     * Acción que usa la vista para abrir la vista de Vehículos con un vehículo
+     * concreto. La inyecta MainStageController; no transporta datos de negocio.
+     */
+    private LongConsumer alVerVehiculos;
 
     @FXML
     private TextField tfBuscar;
@@ -110,6 +139,10 @@ public class ClienteController {
         cargarClientes();
     }
 
+    public void setAlVerVehiculos(LongConsumer alVerVehiculos) {
+        this.alVerVehiculos = alVerVehiculos;
+    }
+
     private void configurarColumnas() {
         colId.setCellValueFactory(new PropertyValueFactory<>("idCliente"));
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
@@ -144,7 +177,7 @@ public class ClienteController {
 
         btnEditarCliente.setOnAction(event -> accionPendiente("Editar Cliente"));
         btnEliminarCliente.setOnAction(event -> accionPendiente("Eliminar Cliente"));
-        btnVerVehiculos.setOnAction(event -> mostrarVehiculosCliente());
+        btnVerVehiculos.setOnAction(event -> verVehiculosCliente());
         btnHistorial.setOnAction(event -> accionPendiente("Historial"));
     }
 
@@ -235,6 +268,10 @@ public class ClienteController {
         btnHistorial.setDisable(true);
     }
 
+    // ---------------------------------------------------------------------
+    // Alta conjunta cliente + vehículo
+    // ---------------------------------------------------------------------
+
     private void abrirFormularioNuevoCliente() {
         SesionUsuario sesion = GestorSesion.obtenerSesion();
 
@@ -244,69 +281,85 @@ public class ClienteController {
             return;
         }
 
+        FormularioClienteVehiculo formulario;
+        try {
+            formulario = new FormularioClienteVehiculo();
+        } catch (IllegalArgumentException e) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Catálogo incompleto", e.getMessage());
+            return;
+        } catch (RuntimeException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error al cargar catálogos",
+                    "No se pudieron cargar las marcas y modelos de vehículos.");
+            e.printStackTrace();
+            return;
+        }
+
         Dialog<ButtonType> dialogo = new Dialog<>();
-        dialogo.setTitle("Nuevo Cliente");
-        dialogo.setHeaderText("Registrar un nuevo cliente");
+        dialogo.setTitle("Nuevo Cliente y Vehículo");
+        dialogo.setHeaderText("Registrar un cliente con su vehículo");
         dialogo.initOwner(tvClientes.getScene().getWindow());
 
         ButtonType crear = new ButtonType("Crear", ButtonBar.ButtonData.OK_DONE);
         ButtonType cancelar = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
         dialogo.getDialogPane().getButtonTypes().addAll(crear, cancelar);
+        dialogo.getDialogPane().setContent(formulario.contenido());
+        dialogo.getDialogPane().setPrefWidth(720);
 
-        TextField nombre = new TextField();
-        nombre.setPromptText("Nombre completo");
-        TextField rut = new TextField();
-        rut.setPromptText("12.345.678-9");
-        TextField telefono = new TextField();
-        telefono.setPromptText("912345678");
-        TextField correo = new TextField();
-        correo.setPromptText("cliente@correo.cl");
-        TextField direccion = new TextField();
-        direccion.setPromptText("Calle, número, comuna");
-
-        GridPane formulario = new GridPane();
-        formulario.setHgap(10);
-        formulario.setVgap(8);
-        formulario.addRow(0, new Label("Nombre:"), nombre);
-        formulario.addRow(1, new Label("RUT:"), rut);
-        formulario.addRow(2, new Label("Teléfono:"), telefono);
-        formulario.addRow(3, new Label("Correo:"), correo);
-        formulario.addRow(4, new Label("Dirección:"), direccion);
-
-        dialogo.getDialogPane().setContent(formulario);
+        Button botonCrear = (Button) dialogo.getDialogPane().lookupButton(crear);
+        botonCrear.addEventFilter(ActionEvent.ACTION, evento -> {
+            String error = formulario.validar();
+            if (error != null) {
+                evento.consume();
+                mostrarAlerta(Alert.AlertType.WARNING, "Datos inválidos", error);
+            }
+        });
 
         Optional<ButtonType> resultado = dialogo.showAndWait();
-
         if (resultado.isEmpty() || resultado.get() != crear) {
             return;
         }
 
         try {
-            String correoValor = correo.getText().trim();
-            if (correoValor.isEmpty()) {
-                throw new IllegalArgumentException("El correo del cliente es obligatorio.");
-            }
+            Cliente cliente = formulario.construirCliente();
+            Automovil automovil = formulario.construirAutomovil();
+            formulario.validarMarcaModelo();
 
-            Integer telefonoValor = parsearTelefono(telefono.getText());
-            Cliente nuevo = new Cliente(
-                    nombre.getText().trim(),
-                    telefonoValor,
-                    correoValor,
-                    direccion.getText().trim(),
-                    rut.getText().trim()
-            );
+            ClienteJdbcDAO.RegistroClienteAutomovil registro =
+                    clienteDAO.registrarClienteConAutomovil(cliente, automovil, sesion);
 
-            long idCliente = clienteDAO.registrarCliente(nuevo, sesion);
-            mostrarAlerta(Alert.AlertType.INFORMATION, "Cliente creado",
-                    "El cliente se registró correctamente con ID " + idCliente + ".");
             cargarClientes();
+            seleccionarCliente(registro.getIdCliente());
 
+            mostrarAlerta(Alert.AlertType.INFORMATION, "Cliente y vehículo creados",
+                    "El cliente se registró con ID " + registro.getIdCliente()
+                            + " y el vehículo con ID " + registro.getIdAutomovil() + ".");
         } catch (IllegalArgumentException e) {
             mostrarAlerta(Alert.AlertType.WARNING, "Datos inválidos", e.getMessage());
         } catch (RuntimeException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error al registrar",
-                    "No se pudo registrar el cliente.");
+                    "No se pudo registrar el cliente y su vehículo.");
             e.printStackTrace();
+        }
+    }
+
+    private void seleccionarCliente(long idCliente) {
+        if (idCliente <= 0) {
+            return;
+        }
+
+        if (tfBuscar != null) {
+            tfBuscar.clear();
+        }
+        if (clientesFiltrados != null) {
+            clientesFiltrados.setPredicate(cliente -> true);
+        }
+
+        for (Cliente cliente : clientes) {
+            if (cliente.getIdCliente() == idCliente) {
+                tvClientes.getSelectionModel().select(cliente);
+                tvClientes.scrollTo(cliente);
+                return;
+            }
         }
     }
 
@@ -321,7 +374,22 @@ public class ClienteController {
         }
     }
 
-    private void mostrarVehiculosCliente() {
+    private static Integer parsearEntero(String texto) {
+        if (texto == null || texto.trim().isEmpty()) {
+            return null;
+        }
+        try {
+            return Integer.valueOf(texto.trim());
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    // ---------------------------------------------------------------------
+    // Ver vehículos del cliente y redirección a la vista de Vehículos
+    // ---------------------------------------------------------------------
+
+    private void verVehiculosCliente() {
         Cliente cliente = tvClientes.getSelectionModel().getSelectedItem();
 
         if (cliente == null) {
@@ -330,56 +398,62 @@ public class ClienteController {
             return;
         }
 
-        List<Automovil> automoviles = cliente.getAutomoviles();
+        List<Automovil> automoviles;
+        try {
+            automoviles = vehiculoDAO.listarPorCliente(cliente.getIdCliente());
+        } catch (RuntimeException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error al cargar vehículos",
+                    "No se pudieron cargar los vehículos del cliente.");
+            e.printStackTrace();
+            return;
+        }
 
-        if (automoviles == null || automoviles.isEmpty()) {
+        if (automoviles.isEmpty()) {
             mostrarAlerta(Alert.AlertType.INFORMATION, "Sin vehículos",
                     "El cliente " + cliente.getNombre() + " no tiene vehículos registrados.");
             return;
         }
 
-        TableView<Automovil> tabla = new TableView<>();
-        tabla.getItems().setAll(automoviles);
-        tabla.setPrefSize(640, 320);
+        Automovil seleccionado = automoviles.size() == 1
+                ? automoviles.get(0)
+                : elegirVehiculo(automoviles);
 
-        TableColumn<Automovil, String> colPatente = new TableColumn<>("Patente");
-        colPatente.setCellValueFactory(new PropertyValueFactory<>("patente"));
+        if (seleccionado == null) {
+            return;
+        }
 
-        TableColumn<Automovil, String> colMarca = new TableColumn<>("Marca");
-        colMarca.setCellValueFactory(new PropertyValueFactory<>("nombreMarca"));
+        if (alVerVehiculos != null) {
+            alVerVehiculos.accept(seleccionado.getIdVehiculo());
+        } else {
+            mostrarAlerta(Alert.AlertType.INFORMATION, "Vista de vehículos",
+                    "No se pudo abrir la vista de vehículos desde este contexto.");
+        }
+    }
 
-        TableColumn<Automovil, String> colModelo = new TableColumn<>("Modelo");
-        colModelo.setCellValueFactory(new PropertyValueFactory<>("nombreModelo"));
+    private Automovil elegirVehiculo(List<Automovil> automoviles) {
+        ComboBox<Automovil> combo = new ComboBox<>(
+                FXCollections.observableArrayList(automoviles));
+        combo.getSelectionModel().selectFirst();
+        combo.setMaxWidth(Double.MAX_VALUE);
 
-        TableColumn<Automovil, String> colAnio = new TableColumn<>("Año");
-        colAnio.setCellValueFactory(dato -> new ReadOnlyStringWrapper(
-                dato.getValue().getAnioFabricacion() == null
-                        ? "—" : dato.getValue().getAnioFabricacion().toString()));
-
-        TableColumn<Automovil, Integer> colKilometraje = new TableColumn<>("Kilometraje");
-        colKilometraje.setCellValueFactory(new PropertyValueFactory<>("kilometraje"));
-
-        TableColumn<Automovil, String> colTipo = new TableColumn<>("Tipo");
-        colTipo.setCellValueFactory(dato -> new ReadOnlyStringWrapper(
-                dato.getValue().isEsAutomovil() ? "Automóvil" : "Otro"));
-
-        tabla.getColumns().add(colPatente);
-        tabla.getColumns().add(colMarca);
-        tabla.getColumns().add(colModelo);
-        tabla.getColumns().add(colAnio);
-        tabla.getColumns().add(colKilometraje);
-        tabla.getColumns().add(colTipo);
-
-        VBox contenido = new VBox(8, new Label("Cliente: " + cliente.getNombre()), tabla);
+        VBox contenido = new VBox(8.0,
+                new Label("Selecciona el vehículo que quieres ver:"), combo);
 
         Dialog<ButtonType> dialogo = new Dialog<>();
-        dialogo.setTitle("Vehículos del Cliente");
-        dialogo.setHeaderText("Vehículos asociados a " + cliente.getNombre());
+        dialogo.setTitle("Seleccionar Vehículo");
+        dialogo.setHeaderText("El cliente tiene varios vehículos");
         dialogo.initOwner(tvClientes.getScene().getWindow());
         dialogo.getDialogPane().setContent(contenido);
-        dialogo.getDialogPane().getButtonTypes().add(
-                new ButtonType("Cerrar", ButtonBar.ButtonData.CANCEL_CLOSE));
-        dialogo.showAndWait();
+
+        ButtonType ver = new ButtonType("Ver", ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancelar = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
+        dialogo.getDialogPane().getButtonTypes().addAll(ver, cancelar);
+
+        Optional<ButtonType> resultado = dialogo.showAndWait();
+        if (resultado.isPresent() && resultado.get() == ver) {
+            return combo.getValue();
+        }
+        return null;
     }
 
     private void accionPendiente(String accion) {
@@ -396,5 +470,344 @@ public class ClienteController {
         alerta.setHeaderText(null);
         alerta.setContentText(mensaje);
         alerta.showAndWait();
+    }
+
+    // ---------------------------------------------------------------------
+    // Formulario conjunto de cliente + vehículo
+    // ---------------------------------------------------------------------
+
+    private final class FormularioClienteVehiculo {
+
+        private final TextField nombre = new TextField();
+        private final TextField rut = new TextField();
+        private final TextField telefono = new TextField();
+        private final TextField correo = new TextField();
+        private final TextField direccion = new TextField();
+
+        private final ToggleGroup tgTipoVehiculo = new ToggleGroup();
+        private final RadioButton rbAutomovil = new RadioButton("Automóvil");
+        private final RadioButton rbMoto = new RadioButton("Moto");
+        private final ComboBox<Marca> cbMarca = new ComboBox<>();
+        private final ComboBox<Modelo> cbModelo = new ComboBox<>();
+        private final TextField tfPatente = new TextField();
+        private final ComboBox<Integer> cbAnio = new ComboBox<>();
+        private final TextField tfKilometraje = new TextField();
+        private final ToggleGroup tgTransmision = new ToggleGroup();
+        private final RadioButton rbManual = new RadioButton("Manual");
+        private final RadioButton rbAutomatico = new RadioButton("Automático");
+        private final ToggleGroup tgCombustible = new ToggleGroup();
+        private final RadioButton rbCombustion = new RadioButton("Combustión");
+        private final RadioButton rbElectrico = new RadioButton("Eléctrico");
+
+        private final ObservableList<Marca> marcas = FXCollections.observableArrayList();
+        private final ObservableList<Modelo> modelos = FXCollections.observableArrayList();
+
+        private TipoMarca tipoAutomovil;
+        private TipoMarca tipoMoto;
+        private TipoMarca tipoAmbos;
+
+        private FormularioClienteVehiculo() {
+            tipoAutomovil = tipoMarcaDAO.buscarPorCodigo(TipoMarca.CODIGO_AUTOMOVIL);
+            tipoMoto = tipoMarcaDAO.buscarPorCodigo(TipoMarca.CODIGO_MOTO);
+            tipoAmbos = tipoMarcaDAO.buscarPorCodigo(TipoMarca.CODIGO_AMBOS);
+
+            if (tipoAutomovil == null || tipoMoto == null || tipoAmbos == null) {
+                throw new IllegalArgumentException(
+                        "El catálogo de tipos de marca está incompleto "
+                                + "(AUTOMOVIL, MOTO, AMBOS).");
+            }
+
+            configurarControles();
+            cargarAnios();
+            cargarMarcas();
+        }
+
+        private void configurarControles() {
+            nombre.setPromptText("Nombre completo");
+            rut.setPromptText("12.345.678-9");
+            telefono.setPromptText("912345678");
+            correo.setPromptText("cliente@correo.cl");
+            direccion.setPromptText("Calle, número, comuna");
+
+            rbAutomovil.setToggleGroup(tgTipoVehiculo);
+            rbMoto.setToggleGroup(tgTipoVehiculo);
+            rbAutomovil.setSelected(true);
+
+            rbManual.setToggleGroup(tgTransmision);
+            rbAutomatico.setToggleGroup(tgTransmision);
+            rbManual.setSelected(true);
+
+            rbCombustion.setToggleGroup(tgCombustible);
+            rbElectrico.setToggleGroup(tgCombustible);
+            rbCombustion.setSelected(true);
+
+            cbMarca.setItems(marcas);
+            cbMarca.setPromptText("Selecciona la marca");
+            cbModelo.setItems(modelos);
+            cbModelo.setPromptText("Selecciona el modelo");
+            cbModelo.setDisable(true);
+
+            cbAnio.setPromptText("Año");
+            tfPatente.setPromptText("Ej. ABCD12");
+            tfKilometraje.setPromptText("Ej. 45000");
+
+            rbAutomovil.selectedProperty().addListener(
+                    (observable, anterior, seleccionado) -> {
+                        if (Boolean.TRUE.equals(seleccionado)) {
+                            cargarMarcas();
+                        }
+                    });
+            rbMoto.selectedProperty().addListener(
+                    (observable, anterior, seleccionado) -> {
+                        if (Boolean.TRUE.equals(seleccionado)) {
+                            cargarMarcas();
+                        }
+                    });
+            cbMarca.valueProperty().addListener(
+                    (observable, anterior, seleccionada) -> cargarModelos());
+        }
+
+        private void cargarAnios() {
+            ObservableList<Integer> anios = FXCollections.observableArrayList();
+            int anioActual = LocalDate.now().getYear();
+            for (int anio = anioActual; anio >= 1900; anio--) {
+                anios.add(anio);
+            }
+            cbAnio.setItems(anios);
+        }
+
+        private void cargarMarcas() {
+            if (tipoAutomovil == null || tipoMoto == null || tipoAmbos == null) {
+                return;
+            }
+
+            long idTipo = rbMoto.isSelected()
+                    ? tipoMoto.getIdTipoMarca()
+                    : tipoAutomovil.getIdTipoMarca();
+
+            try {
+                marcas.setAll(marcaDAO.listarPorTipo(
+                        idTipo, tipoAmbos.getIdTipoMarca()));
+            } catch (RuntimeException e) {
+                marcas.clear();
+                mostrarAlerta(Alert.AlertType.ERROR, "Error al cargar marcas",
+                        "No se pudieron cargar las marcas de vehículos.");
+                e.printStackTrace();
+            }
+
+            cbMarca.getSelectionModel().clearSelection();
+            cbMarca.setDisable(marcas.isEmpty());
+
+            modelos.clear();
+            cbModelo.getSelectionModel().clearSelection();
+            cbModelo.setDisable(true);
+        }
+
+        private void cargarModelos() {
+            Marca marca = cbMarca.getValue();
+
+            if (marca == null) {
+                modelos.clear();
+                cbModelo.getSelectionModel().clearSelection();
+                cbModelo.setDisable(true);
+                return;
+            }
+
+            try {
+                modelos.setAll(modeloDAO.listarPorMarca(
+                        marca.getIdMarca(), rbAutomovil.isSelected()));
+            } catch (RuntimeException e) {
+                modelos.clear();
+                mostrarAlerta(Alert.AlertType.ERROR, "Error al cargar modelos",
+                        "No se pudieron cargar los modelos de la marca.");
+                e.printStackTrace();
+            }
+
+            cbModelo.getSelectionModel().clearSelection();
+            cbModelo.setDisable(modelos.isEmpty());
+        }
+
+        private VBox contenido() {
+            VBox raiz = new VBox(10.0);
+            raiz.setPrefWidth(680.0);
+
+            Label tituloCliente = new Label("Datos del cliente");
+            GridPane clienteGrid = crearGrid();
+            clienteGrid.addRow(0, new Label("Nombre:"), nombre);
+            clienteGrid.addRow(1, new Label("RUT:"), rut);
+            clienteGrid.addRow(2, new Label("Teléfono:"), telefono);
+            clienteGrid.addRow(3, new Label("Correo:"), correo);
+            clienteGrid.addRow(4, new Label("Dirección:"), direccion);
+
+            Label tituloVehiculo = new Label("Datos del vehículo");
+            GridPane vehiculoGrid = crearGrid();
+
+            HBox tipoVehiculo = new HBox(12.0, rbAutomovil, rbMoto);
+            HBox transmision = new HBox(12.0, rbManual, rbAutomatico);
+            HBox combustible = new HBox(12.0, rbCombustion, rbElectrico);
+
+            int fila = 0;
+            vehiculoGrid.addRow(fila++, new Label("Tipo:"), tipoVehiculo);
+            vehiculoGrid.addRow(fila++, new Label("Marca:"), cbMarca);
+            vehiculoGrid.addRow(fila++, new Label("Modelo:"), cbModelo);
+            vehiculoGrid.addRow(fila++, new Label("Patente:"), tfPatente);
+            vehiculoGrid.addRow(fila++, new Label("Año:"), cbAnio);
+            vehiculoGrid.addRow(fila++, new Label("Kilometraje:"), tfKilometraje);
+            vehiculoGrid.addRow(fila++, new Label("Transmisión:"), transmision);
+            vehiculoGrid.addRow(fila, new Label("Combustible:"), combustible);
+
+            for (var control : List.of(nombre, rut, telefono, correo, direccion,
+                    cbMarca, cbModelo, tfPatente, cbAnio, tfKilometraje)) {
+                control.setMaxWidth(Double.MAX_VALUE);
+                GridPane.setHgrow(control, Priority.ALWAYS);
+            }
+
+            raiz.getChildren().addAll(
+                    tituloCliente, clienteGrid, new Separator(),
+                    tituloVehiculo, vehiculoGrid);
+
+            return raiz;
+        }
+
+        private GridPane crearGrid() {
+            GridPane grid = new GridPane();
+            grid.setHgap(10.0);
+            grid.setVgap(8.0);
+
+            ColumnConstraints etiquetas = new ColumnConstraints();
+            ColumnConstraints controles = new ColumnConstraints();
+            controles.setHgrow(Priority.ALWAYS);
+            grid.getColumnConstraints().addAll(etiquetas, controles);
+
+            return grid;
+        }
+
+        private String validar() {
+            String nombreValor = nombre.getText() == null
+                    ? ""
+                    : nombre.getText().trim();
+            if (nombreValor.isEmpty()) {
+                return "El nombre del cliente es obligatorio.";
+            }
+            if (nombreValor.length() > 100) {
+                return "El nombre del cliente no puede superar los 100 caracteres.";
+            }
+
+            String rutValor = rut.getText() == null ? "" : rut.getText().trim();
+            if (rutValor.isEmpty()) {
+                return "El RUT del cliente es obligatorio.";
+            }
+            if (rutValor.length() > 15) {
+                return "El RUT del cliente no puede superar los 15 caracteres.";
+            }
+
+            Integer telefonoValor;
+            try {
+                telefonoValor = parsearTelefono(telefono.getText());
+            } catch (IllegalArgumentException e) {
+                return e.getMessage();
+            }
+            if (telefonoValor <= 0) {
+                return "El teléfono del cliente debe ser mayor que cero.";
+            }
+
+            String correoValor = correo.getText() == null
+                    ? ""
+                    : correo.getText().trim();
+            if (correoValor.isEmpty()) {
+                return "El correo del cliente es obligatorio.";
+            }
+            if (correoValor.length() > 150) {
+                return "El correo del cliente no puede superar los 150 caracteres.";
+            }
+
+            String direccionValor = direccion.getText() == null
+                    ? ""
+                    : direccion.getText().trim();
+            if (direccionValor.length() > 200) {
+                return "La dirección del cliente no puede superar los 200 caracteres.";
+            }
+
+            if (cbMarca.getValue() == null) {
+                return "Selecciona la marca del vehículo.";
+            }
+            if (cbModelo.getValue() == null) {
+                return "Selecciona el modelo del vehículo.";
+            }
+
+            String patente = tfPatente.getText() == null
+                    ? ""
+                    : tfPatente.getText().trim();
+            if (patente.isEmpty()) {
+                return "La patente del vehículo es obligatoria.";
+            }
+            if (patente.length() > 15) {
+                return "La patente del vehículo no puede superar los 15 caracteres.";
+            }
+
+            if (cbAnio.getValue() == null) {
+                return "Selecciona el año de fabricación del vehículo.";
+            }
+            int anioActual = LocalDate.now().getYear();
+            if (cbAnio.getValue() < 1900 || cbAnio.getValue() > anioActual) {
+                return "El año de fabricación debe estar entre 1900 y "
+                        + anioActual + ".";
+            }
+
+            Integer kilometraje = parsearEntero(tfKilometraje.getText());
+            if (kilometraje == null || kilometraje < 0) {
+                return "El kilometraje debe ser un número mayor o igual a 0.";
+            }
+
+            if (tgTipoVehiculo.getSelectedToggle() == null) {
+                return "Selecciona el tipo de vehículo.";
+            }
+            if (tgTransmision.getSelectedToggle() == null) {
+                return "Selecciona la transmisión del vehículo.";
+            }
+            if (tgCombustible.getSelectedToggle() == null) {
+                return "Selecciona el combustible del vehículo.";
+            }
+
+            return null;
+        }
+
+        private Cliente construirCliente() {
+            return new Cliente(
+                    nombre.getText().trim(),
+                    parsearTelefono(telefono.getText()),
+                    correo.getText().trim(),
+                    direccion.getText().trim(),
+                    rut.getText().trim());
+        }
+
+        private Automovil construirAutomovil() {
+            Automovil automovil = new Automovil();
+            automovil.setIdMarca(cbMarca.getValue().getIdMarca());
+            automovil.setIdModelo(cbModelo.getValue().getIdModelo());
+            automovil.setPatente(tfPatente.getText());
+            automovil.setPatente(automovil.patenteNormalizada());
+            automovil.setKilometraje(parsearEntero(tfKilometraje.getText()));
+            automovil.setAnioFabricacion(LocalDate.of(cbAnio.getValue(), 1, 1));
+            automovil.setEsAutomovil(rbAutomovil.isSelected());
+            automovil.setEsManual(rbManual.isSelected());
+            automovil.setEsACombustion(rbCombustion.isSelected());
+            automovil.setEstadoTaller(EstadoTaller.EN_ESPERA);
+            automovil.setActivo(true);
+            return automovil;
+        }
+
+        private void validarMarcaModelo() {
+            long idTipo = rbMoto.isSelected()
+                    ? tipoMoto.getIdTipoMarca()
+                    : tipoAutomovil.getIdTipoMarca();
+
+            vehiculoDAO.validarMarcaModelo(
+                    cbMarca.getValue().getIdMarca(),
+                    cbModelo.getValue().getIdModelo(),
+                    rbAutomovil.isSelected(),
+                    idTipo,
+                    tipoAmbos.getIdTipoMarca());
+        }
     }
 }

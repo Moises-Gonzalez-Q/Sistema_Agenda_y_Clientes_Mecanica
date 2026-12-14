@@ -45,6 +45,7 @@ public class ClienteJdbcDAO {
             "WHERE c.id_cliente = ? AND c.id_empresa = ? AND c.activo = true";
 
     private final VehiculoJdbcDAO vehiculoJdbcDAO = new VehiculoJdbcDAO();
+    private final AuditoriaJdbcDAO auditoria = new AuditoriaJdbcDAO();
 
     // ---------------------------------------------------------------------
     // Registro de cliente
@@ -54,7 +55,32 @@ public class ClienteJdbcDAO {
         validarIdEmpresa(idEmpresa);
 
         try (Connection conexion = ConexionBD.obtenerConexion()) {
-            return insertarCliente(conexion, cliente, idEmpresa);
+            boolean autoCommitOriginal = conexion.getAutoCommit();
+            conexion.setAutoCommit(false);
+
+            try {
+                long idCliente = insertarCliente(conexion, cliente, idEmpresa);
+
+                auditoria.registrar(conexion, AuditoriaJdbcDAO.ACCION_CREAR,
+                        AuditoriaJdbcDAO.ENTIDAD_CLIENTE, idCliente,
+                        "Cliente creado: " + cliente.getNombre());
+
+                conexion.commit();
+                return idCliente;
+
+            } catch (SQLException e) {
+                rollback(conexion, e);
+                throw new RuntimeException("Error al registrar el cliente", e);
+            } catch (RuntimeException e) {
+                rollback(conexion, e);
+                throw e;
+            } finally {
+                try {
+                    conexion.setAutoCommit(autoCommitOriginal);
+                } catch (SQLException ignored) {
+                    // La conexión se cierra igualmente.
+                }
+            }
         } catch (SQLException e) {
             throw new RuntimeException("Error al registrar el cliente", e);
         }
@@ -195,6 +221,13 @@ public class ClienteJdbcDAO {
             try {
                 long idCliente = insertarCliente(conexion, cliente, idEmpresa);
                 long idAutomovil = vehiculoJdbcDAO.insertar(conexion, automovil, idCliente);
+
+                auditoria.registrar(conexion, AuditoriaJdbcDAO.ACCION_CREAR,
+                        AuditoriaJdbcDAO.ENTIDAD_CLIENTE, idCliente,
+                        "Cliente creado: " + cliente.getNombre());
+                auditoria.registrar(conexion, AuditoriaJdbcDAO.ACCION_CREAR,
+                        AuditoriaJdbcDAO.ENTIDAD_VEHICULO, idAutomovil,
+                        "Vehículo creado: " + automovil.patenteNormalizada());
 
                 conexion.commit();
                 return new RegistroClienteAutomovil(idCliente, idAutomovil);

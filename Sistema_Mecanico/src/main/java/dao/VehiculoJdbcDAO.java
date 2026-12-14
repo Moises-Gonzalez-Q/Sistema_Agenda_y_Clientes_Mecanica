@@ -23,6 +23,8 @@ import java.util.List;
  */
 public class VehiculoJdbcDAO {
 
+    private final AuditoriaJdbcDAO auditoria = new AuditoriaJdbcDAO();
+
     private static final String SQL_INSERTAR =
             "INSERT INTO vehiculo(id_marca, id_cliente, kilometraje, es_a_combustion, " +
             "es_manual, patente, anio_fabricacion, id_modelo, es_automovil, " +
@@ -73,7 +75,28 @@ public class VehiculoJdbcDAO {
         validarAutomovil(automovil);
 
         try (Connection conexion = ConexionBD.obtenerConexion()) {
-            return insertar(conexion, automovil, idCliente);
+            boolean autoCommitOriginal = conexion.getAutoCommit();
+            conexion.setAutoCommit(false);
+
+            try {
+                long idVehiculo = insertar(conexion, automovil, idCliente);
+
+                auditoria.registrar(conexion, AuditoriaJdbcDAO.ACCION_CREAR,
+                        AuditoriaJdbcDAO.ENTIDAD_VEHICULO, idVehiculo,
+                        "Vehículo creado: " + automovil.patenteNormalizada());
+
+                conexion.commit();
+                return idVehiculo;
+
+            } catch (SQLException e) {
+                rollback(conexion, e);
+                throw new RuntimeException("Error al registrar el automóvil", e);
+            } catch (RuntimeException e) {
+                rollback(conexion, e);
+                throw e;
+            } finally {
+                restaurarAutoCommit(conexion, autoCommitOriginal);
+            }
         } catch (SQLException e) {
             throw new RuntimeException("Error al registrar el automóvil", e);
         }
@@ -138,14 +161,37 @@ public class VehiculoJdbcDAO {
         validarIdCliente(automovil.getIdCliente());
 
         try (Connection conexion = ConexionBD.obtenerConexion()) {
-            validarPatenteUnica(conexion, automovil, automovil.getIdVehiculo());
+            boolean autoCommitOriginal = conexion.getAutoCommit();
+            conexion.setAutoCommit(false);
 
-            try (PreparedStatement ps = conexion.prepareStatement(SQL_ACTUALIZAR)) {
-                setDatos(ps, automovil, automovil.getIdCliente(), 1);
-                ps.setLong(12, automovil.getIdVehiculo());
-                return ps.executeUpdate() > 0;
+            try {
+                validarPatenteUnica(conexion, automovil, automovil.getIdVehiculo());
+
+                int filas;
+                try (PreparedStatement ps = conexion.prepareStatement(SQL_ACTUALIZAR)) {
+                    setDatos(ps, automovil, automovil.getIdCliente(), 1);
+                    ps.setLong(12, automovil.getIdVehiculo());
+                    filas = ps.executeUpdate();
+                }
+
+                if (filas > 0) {
+                    auditoria.registrar(conexion, AuditoriaJdbcDAO.ACCION_ACTUALIZAR,
+                            AuditoriaJdbcDAO.ENTIDAD_VEHICULO, automovil.getIdVehiculo(),
+                            "Vehículo actualizado: " + automovil.patenteNormalizada());
+                }
+
+                conexion.commit();
+                return filas > 0;
+
+            } catch (SQLException e) {
+                rollback(conexion, e);
+                throw new RuntimeException("Error al actualizar el automóvil", e);
+            } catch (RuntimeException e) {
+                rollback(conexion, e);
+                throw e;
+            } finally {
+                restaurarAutoCommit(conexion, autoCommitOriginal);
             }
-
         } catch (SQLException e) {
             throw new RuntimeException("Error al actualizar el automóvil", e);
         }
@@ -156,12 +202,35 @@ public class VehiculoJdbcDAO {
             throw new IllegalArgumentException("El id_vehiculo debe ser mayor que cero.");
         }
 
-        try (Connection conexion = ConexionBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(SQL_ELIMINAR)) {
+        try (Connection conexion = ConexionBD.obtenerConexion()) {
+            boolean autoCommitOriginal = conexion.getAutoCommit();
+            conexion.setAutoCommit(false);
 
-            ps.setLong(1, idVehiculo);
-            return ps.executeUpdate() > 0;
+            try {
+                int filas;
+                try (PreparedStatement ps = conexion.prepareStatement(SQL_ELIMINAR)) {
+                    ps.setLong(1, idVehiculo);
+                    filas = ps.executeUpdate();
+                }
 
+                if (filas > 0) {
+                    auditoria.registrar(conexion, AuditoriaJdbcDAO.ACCION_ELIMINAR,
+                            AuditoriaJdbcDAO.ENTIDAD_VEHICULO, idVehiculo,
+                            "Vehículo dado de baja");
+                }
+
+                conexion.commit();
+                return filas > 0;
+
+            } catch (SQLException e) {
+                rollback(conexion, e);
+                throw new RuntimeException("Error al eliminar el automóvil", e);
+            } catch (RuntimeException e) {
+                rollback(conexion, e);
+                throw e;
+            } finally {
+                restaurarAutoCommit(conexion, autoCommitOriginal);
+            }
         } catch (SQLException e) {
             throw new RuntimeException("Error al eliminar el automóvil", e);
         }
@@ -312,6 +381,22 @@ public class VehiculoJdbcDAO {
                 throw new SQLException("No se pudo obtener el ID generado del automóvil.");
             }
             return keys.getLong(1);
+        }
+    }
+
+    private void rollback(Connection conexion, Exception causa) {
+        try {
+            conexion.rollback();
+        } catch (SQLException rollbackEx) {
+            causa.addSuppressed(rollbackEx);
+        }
+    }
+
+    private void restaurarAutoCommit(Connection conexion, boolean autoCommitOriginal) {
+        try {
+            conexion.setAutoCommit(autoCommitOriginal);
+        } catch (SQLException ignored) {
+            // La conexión se cierra igualmente al salir del try-with-resources.
         }
     }
 

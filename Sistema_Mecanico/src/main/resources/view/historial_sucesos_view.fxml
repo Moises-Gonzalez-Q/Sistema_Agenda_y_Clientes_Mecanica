@@ -82,6 +82,9 @@
                                     <ToggleButton fx:id="tbFacturacion" mnemonicParsing="false" styleClass="history-filter-category" text="Facturación" />
                                     <ToggleButton fx:id="tbAutenticacion" mnemonicParsing="false" styleClass="history-filter-category" text="Autenticación" />
                                     <ToggleButton fx:id="tbServicios" mnemonicParsing="false" styleClass="history-filter-category" text="Servicios" />
+                                    <ToggleButton fx:id="tbAgenda" mnemonicParsing="false" styleClass="history-filter-category" text="Agenda" />
+                                    <ToggleButton fx:id="tbPersonal" mnemonicParsing="false" styleClass="history-filter-category" text="Personal" />
+                                    <ToggleButton fx:id="tbSuscripcion" mnemonicParsing="false" styleClass="history-filter-category" text="Suscripción" />
                                  </children>
                               </HBox>
                            </children>
@@ -95,12 +98,12 @@
                            <children>
                               <TableView fx:id="tvHistorial" styleClass="history-table" VBox.vgrow="ALWAYS">
                                  <columns>
-                                    <TableColumn prefWidth="146.0" text="Timestamp / Fecha y Hora" />
-                                    <TableColumn prefWidth="90.0" text="Nivel" />
-                                    <TableColumn prefWidth="108.0" text="Usuario / Operador" />
-                                    <TableColumn prefWidth="94.0" text="Módulo / Suceso" />
-                                    <TableColumn prefWidth="178.0" text="Descripción detallada del evento" />
-                                    <TableColumn prefWidth="130.0" text="Dirección IP / Terminal" />
+                                    <TableColumn fx:id="colTimestamp" prefWidth="146.0" text="Timestamp / Fecha y Hora" />
+                                    <TableColumn fx:id="colNivel" prefWidth="90.0" text="Nivel" />
+                                    <TableColumn fx:id="colUsuario" prefWidth="108.0" text="Usuario / Operador" />
+                                    <TableColumn fx:id="colModulo" prefWidth="94.0" text="Módulo / Suceso" />
+                                    <TableColumn fx:id="colDescripcion" prefWidth="178.0" text="Descripción detallada del evento" />
+                                    <TableColumn fx:id="colAccion" prefWidth="100.0" text="Acción" />
                                  </columns>
                                  <placeholder>
                                     <Label styleClass="history-table-placeholder" text="No hay sucesos registrados" />
@@ -114,7 +117,6 @@
                               <HBox alignment="CENTER_LEFT" spacing="8.0">
                                  <children>
                                     <Label maxWidth="1.7976931348623157E308" minWidth="0.0" styleClass="history-detail-title" text="Detalle del Evento Seleccionado" wrapText="true" HBox.hgrow="ALWAYS" />
-                                    <Button mnemonicParsing="false" styleClass="history-detail-arrow" text="›" />
                                  </children>
                               </HBox>
                               <GridPane hgap="6.0" maxWidth="1.7976931348623157E308" vgap="5.0">
@@ -125,18 +127,18 @@
                                  <children>
                                     <Label styleClass="history-detail-label" text="Fecha:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
                                     <Label fx:id="lblDetalleFecha" maxWidth="1.7976931348623157E308" styleClass="history-detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                                    <Label styleClass="history-detail-label" text="Nivel:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                    <Label fx:id="lblDetalleNivel" maxWidth="1.7976931348623157E308" styleClass="history-detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                                    <Label styleClass="history-detail-label" text="Mensaje:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                                    <Label fx:id="lblDetalleMensaje" maxWidth="1.7976931348623157E308" styleClass="history-detail-value" text="Selecciona un suceso para ver el detalle." wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                                    <Label styleClass="history-detail-label" text="Metadatos:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                                    <Label fx:id="lblDetalleMetadatos" maxWidth="1.7976931348623157E308" styleClass="history-detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                                    <Label styleClass="history-detail-label" text="Dato afectado:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
-                                    <Label fx:id="lblDetalleDatoAfectado" maxWidth="1.7976931348623157E308" styleClass="history-detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                                    <Label styleClass="history-detail-label" text="ID afectado:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
-                                    <Label fx:id="lblDetalleIdAfectado" maxWidth="1.7976931348623157E308" styleClass="history-detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                                    <Label styleClass="history-detail-label" text="User Agent:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
-                                    <Label fx:id="lblDetalleUserAgent" maxWidth="1.7976931348623157E308" styleClass="history-detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                    <Label styleClass="history-detail-label" text="Usuario:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                    <Label fx:id="lblDetalleUsuario" maxWidth="1.7976931348623157E308" styleClass="history-detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <Label styleClass="history-detail-label" text="Acción:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                    <Label fx:id="lblDetalleAccion" maxWidth="1.7976931348623157E308" styleClass="history-detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    <Label styleClass="history-detail-label" text="Nivel:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                    <Label fx:id="lblDetalleNivel" maxWidth="1.7976931348623157E308" styleClass="history-detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <Label styleClass="history-detail-label" text="Mensaje:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                    <Label fx:id="lblDetalleMensaje" maxWidth="1.7976931348623157E308" styleClass="history-detail-value" text="Selecciona un suceso para ver el detalle." wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                    <Label styleClass="history-detail-label" text="Dato afectado:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                                    <Label fx:id="lblDetalleDatoAfectado" maxWidth="1.7976931348623157E308" styleClass="history-detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                    <Label styleClass="history-detail-label" text="ID afectado:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                                    <Label fx:id="lblDetalleIdAfectado" maxWidth="1.7976931348623157E308" styleClass="history-detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                                  </children>
                               </GridPane>
                               <Region />

@@ -43,8 +43,6 @@
                      <children>
                         <ComboBox fx:id="cbPeriodo" prefWidth="235.0" promptText="Este Mes (Septiembre 2026)" styleClass="finance-period-combo" />
                         <Button fx:id="btnRegistrarIngresoGasto" mnemonicParsing="false" styleClass="finance-primary-button" text="Registrar Ingreso / Gasto" />
-                        <Button fx:id="btnExportar" mnemonicParsing="false" styleClass="finance-secondary-button" text="Exportar PDF / Excel" />
-                        <Button fx:id="btnReporteFiscal" mnemonicParsing="false" styleClass="finance-secondary-button" text="Reporte Fiscal" />
                      </children>
                   </FlowPane>
                </children>
@@ -71,7 +69,7 @@
                                  <children>
                                     <Label styleClass="finance-kpi-title" text="Ingresos Totales" />
                                     <Region HBox.hgrow="ALWAYS" />
-                                    <Label styleClass="finance-badge-positive" text="+12%" />
+                                    <Label fx:id="lblBadgeIngresos" styleClass="finance-badge-positive" text="+12%" />
                                  </children>
                               </HBox>
                               <Label fx:id="lblIngresosTotales" styleClass="finance-kpi-value" text="\$24,850.00" />
@@ -92,7 +90,7 @@
                                  <children>
                                     <Label styleClass="finance-kpi-title" text="Gastos / Costos" />
                                     <Region HBox.hgrow="ALWAYS" />
-                                    <Label styleClass="finance-badge-negative" text="-4%" />
+                                    <Label fx:id="lblBadgeGastos" styleClass="finance-badge-negative" text="-4%" />
                                  </children>
                               </HBox>
                               <Label fx:id="lblGastosCostos" styleClass="finance-kpi-value" text="\$9,320.00" />
@@ -113,7 +111,7 @@
                                  <children>
                                     <Label styleClass="finance-kpi-title" text="Ganancia Neta" />
                                     <Region HBox.hgrow="ALWAYS" />
-                                    <Label styleClass="finance-badge-neutral" text="Positivo" />
+                                    <Label fx:id="lblBadgeGanancia" styleClass="finance-badge-neutral" text="Positivo" />
                                  </children>
                               </HBox>
                               <Label fx:id="lblGananciaNeta" styleClass="finance-kpi-value" text="\$15,530.00" />
@@ -134,7 +132,7 @@
                                  <children>
                                     <Label styleClass="finance-kpi-title" text="Facturas Pendientes" />
                                     <Region HBox.hgrow="ALWAYS" />
-                                    <Label styleClass="finance-badge-warning" text="Pendiente" />
+                                    <Label fx:id="lblBadgePendientes" styleClass="finance-badge-warning" text="Pendiente" />
                                  </children>
                               </HBox>
                               <Label fx:id="lblFacturasPendientes" styleClass="finance-kpi-value" text="\$2,180.00" />
@@ -176,11 +174,6 @@
                               <StackPane VBox.vgrow="ALWAYS">
                                  <children>
                                     <PieChart fx:id="chartCategorias" animated="false" labelsVisible="false" legendVisible="true" styleClass="finance-pie-chart" />
-                                    <Button maxHeight="36.0" maxWidth="36.0" minHeight="36.0" minWidth="36.0" mnemonicParsing="false" prefHeight="36.0" prefWidth="36.0" styleClass="finance-pie-arrow" text="›" StackPane.alignment="CENTER_RIGHT">
-                                       <StackPane.margin>
-                                          <Insets right="10.0" />
-                                       </StackPane.margin>
-                                    </Button>
                                  </children>
                               </StackPane>
                            </children>
@@ -198,13 +191,13 @@
                               <Label styleClass="finance-card-title" text="Últimas Transacciones y Facturación" />
                               <TableView fx:id="tvTransacciones" prefHeight="150.0" styleClass="finance-table" VBox.vgrow="ALWAYS">
                                  <columns>
-                                    <TableColumn prefWidth="75.0" text="N° Factura" />
-                                    <TableColumn prefWidth="80.0" text="Fecha" />
-                                    <TableColumn prefWidth="130.0" text="Cliente" />
-                                    <TableColumn prefWidth="155.0" text="Concepto / Servicio" />
-                                    <TableColumn prefWidth="70.0" text="Monto" />
-                                    <TableColumn prefWidth="115.0" text="Método de Pago" />
-                                    <TableColumn prefWidth="75.0" text="Estado" />
+                                    <TableColumn fx:id="colFactura" prefWidth="75.0" text="N° Factura" />
+                                    <TableColumn fx:id="colFecha" prefWidth="80.0" text="Fecha" />
+                                    <TableColumn fx:id="colCliente" prefWidth="130.0" text="Cliente" />
+                                    <TableColumn fx:id="colConcepto" prefWidth="155.0" text="Concepto / Servicio" />
+                                    <TableColumn fx:id="colMonto" prefWidth="70.0" text="Monto" />
+                                    <TableColumn fx:id="colMetodo" prefWidth="115.0" text="Método de Pago" />
+                                    <TableColumn fx:id="colEstado" prefWidth="75.0" text="Estado" />
                                  </columns>
                                  <placeholder>
                                     <Label styleClass="finance-table-placeholder" text="Sin transacciones registradas" />

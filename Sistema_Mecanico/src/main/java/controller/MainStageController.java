@@ -83,8 +83,8 @@ public class  MainStageController {
         }
 
         btnGeneral.setOnAction(event -> mostrarVista(VISTA_GENERAL, "General"));
-        btnClientes.setOnAction(event -> mostrarVista(VISTA_CLIENTES, "Clientes"));
-        btnVehiculos.setOnAction(event -> mostrarVista(VISTA_VEHICULOS, "Vehículos"));
+        btnClientes.setOnAction(event -> mostrarClientes());
+        btnVehiculos.setOnAction(event -> mostrarVehiculos());
         btnServicios.setOnAction(event -> mostrarVista(VISTA_SERVICIOS, "Servicios"));
         btnPersonalInterno.setOnAction(event ->
                 mostrarVista(VISTA_PERSONAL_INTERNO, "Personal interno"));
@@ -124,6 +124,59 @@ public class  MainStageController {
             spContenido.getChildren().setAll(vista);
         } catch (IOException e) {
             mostrarError("No se pudo cargar la vista de " + nombre + ".");
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Carga Clientes e inyecta la acción que abre Vehículos con un vehículo
+     * concreto. Así la selección no se guarda en variables estáticas: el ID
+     * viaja como argumento y la vista de Vehículos vuelve a consultar la BD.
+     */
+    private void mostrarClientes() {
+        URL vistaUrl = getClass().getResource(VISTA_CLIENTES);
+
+        if (vistaUrl == null) {
+            mostrarError("No se encontró la vista de Clientes.");
+            return;
+        }
+
+        try {
+            FXMLLoader cargador = new FXMLLoader(vistaUrl);
+            Parent vista = cargador.load();
+            ClienteController controller = cargador.getController();
+            controller.setAlVerVehiculos(idVehiculo -> mostrarVehiculos(idVehiculo));
+            spContenido.getChildren().setAll(vista);
+        } catch (IOException | RuntimeException e) {
+            mostrarError("No se pudo cargar la vista de Clientes.");
+            e.printStackTrace();
+        }
+    }
+
+    private void mostrarVehiculos() {
+        mostrarVista(VISTA_VEHICULOS, "Vehículos");
+    }
+
+    private void mostrarVehiculos(long idVehiculo) {
+        URL vistaUrl = getClass().getResource(VISTA_VEHICULOS);
+
+        if (vistaUrl == null) {
+            mostrarError("No se encontró la vista de Vehículos.");
+            return;
+        }
+
+        try {
+            FXMLLoader cargador = new FXMLLoader(vistaUrl);
+            Parent vista = cargador.load();
+            VehiculoController controller = cargador.getController();
+
+            if (idVehiculo > 0) {
+                controller.seleccionarVehiculo(idVehiculo);
+            }
+
+            spContenido.getChildren().setAll(vista);
+        } catch (IOException | RuntimeException e) {
+            mostrarError("No se pudo cargar la vista de Vehículos.");
             e.printStackTrace();
         }
     }

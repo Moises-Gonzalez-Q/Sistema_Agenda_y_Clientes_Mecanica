@@ -1,46 +1,67 @@
 package controller;
 
+import dao.AdminJdbcDAO;
+import javafx.beans.property.ReadOnlyStringWrapper;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TabPane;
+import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
-import javafx.scene.control.ToggleButton;
-import javafx.scene.control.Tooltip;
+import model.login.GestorSesion;
+import model.login.SesionUsuario;
+import model.mainmodels.RolUsuario;
+import model.mainmodels.Usuario;
 
-import java.util.List;
+import java.time.OffsetDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 /**
  * Controller de la vista de Administración.
  *
- * <p>Todavía no existe un DAO de administración ni un modelo de roles y
- * permisos. Por eso esta entrega deja la vista operativa sin inventar datos:
- * la tabla de usuarios se mantiene vacía y las acciones de alta, baja,
- * restablecimiento de contraseña y respaldo muestran el aviso de "Acción
- * pendiente". El interruptor de mantenimiento se revierte para no simular un
- * cambio real de estado.</p>
+ * <p>La tabla de usuarios ya se alimenta desde {@link AdminJdbcDAO} con los
+ * campos reales de la tabla {@code usuario}: nombre_usuario, correo, rol,
+ * creado_en y activo. Las acciones de alta, edición, restablecimiento y baja
+ * quedan pendientes de la siguiente etapa.</p>
  */
 public class AdminController {
 
+    private static final DateTimeFormatter FORMATO_FECHA_HORA =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
     private static final String TITULO_PENDIENTE = "Acción pendiente";
     private static final String MENSAJE_PENDIENTE =
-            "Esta acción se habilitará cuando el módulo de administración esté "
-                    + "conectado a la base de datos.";
+            "La tabla ya está conectada a la base de datos. Las acciones de "
+                    + "alta, edición, restablecimiento y baja se habilitarán en "
+                    + "la siguiente etapa.";
+
+    private final AdminJdbcDAO adminDAO = new AdminJdbcDAO();
+    private final ObservableList<Usuario> usuarios = FXCollections.observableArrayList();
 
     @FXML
-    private TabPane tpAdmin;
+    private TableView<Usuario> tvUsuarios;
 
     @FXML
-    private TableView<?> tvUsuarios;
+    private TableColumn<Usuario, String> colUsuario;
+
+    @FXML
+    private TableColumn<Usuario, String> colCorreo;
+
+    @FXML
+    private TableColumn<Usuario, String> colRol;
+
+    @FXML
+    private TableColumn<Usuario, String> colCreado;
+
+    @FXML
+    private TableColumn<Usuario, String> colEstado;
 
     @FXML
     private Button btnAgregarUsuario;
 
     @FXML
-    private Button btnEditarPermisos;
+    private Button btnEditarUsuario;
 
     @FXML
     private Button btnRestablecerContrasena;
@@ -49,93 +70,89 @@ public class AdminController {
     private Button btnDarDeBaja;
 
     @FXML
-    private CheckBox cbPermisoClientes;
-
-    @FXML
-    private CheckBox cbPermisoVehiculos;
-
-    @FXML
-    private CheckBox cbPermisoServicios;
-
-    @FXML
-    private CheckBox cbPermisoFinanzas;
-
-    @FXML
-    private CheckBox cbPermisoConfigSistema;
-
-    @FXML
-    private CheckBox cbPermisoCitas;
-
-    @FXML
-    private Label lblEstadoConexion;
-
-    @FXML
-    private Button btnCrearRespaldo;
-
-    @FXML
-    private ToggleButton tbModoMantenimiento;
-
-    @FXML
-    private TextField tfServidorNotificaciones;
-
-    @FXML
     private void initialize() {
         configurarTabla();
         configurarAcciones();
-        configurarParametros();
+        cargarUsuarios();
     }
 
     private void configurarTabla() {
-        // Sin DAO de administración todavía no hay usuarios que mostrar.
-        tvUsuarios.getItems().clear();
+        colUsuario.setCellValueFactory(dato ->
+                new ReadOnlyStringWrapper(
+                        valorOTexto(dato.getValue().getNombreUsuario(), "—")));
+        colCorreo.setCellValueFactory(dato ->
+                new ReadOnlyStringWrapper(
+                        valorOTexto(dato.getValue().getCorreo(), "—")));
+        colRol.setCellValueFactory(dato ->
+                new ReadOnlyStringWrapper(
+                        formatearRol(dato.getValue().getRol())));
+        colCreado.setCellValueFactory(dato ->
+                new ReadOnlyStringWrapper(
+                        formatearFecha(dato.getValue().getCreadoEn())));
+        colEstado.setCellValueFactory(dato ->
+                new ReadOnlyStringWrapper(
+                        dato.getValue().isActivo() ? "Activo" : "Inactivo"));
+
+        tvUsuarios.setItems(usuarios);
     }
 
     private void configurarAcciones() {
         btnAgregarUsuario.setOnAction(evento ->
                 mostrarPendiente("Crear un nuevo usuario del sistema."));
-        btnEditarPermisos.setOnAction(evento ->
-                mostrarPendiente("Guardar los permisos configurados ("
-                        + contarPermisosActivos() + " de 6 módulos habilitados)."));
+        btnEditarUsuario.setOnAction(evento ->
+                mostrarPendiente("Editar el usuario seleccionado."));
         btnRestablecerContrasena.setOnAction(evento ->
                 mostrarPendiente("Restablecer la contraseña del usuario seleccionado."));
         btnDarDeBaja.setOnAction(evento ->
                 mostrarPendiente("Dar de baja al usuario seleccionado."));
-        btnCrearRespaldo.setOnAction(evento ->
-                mostrarPendiente("Crear un respaldo de la base de datos."));
-
-        tbModoMantenimiento.setOnAction(evento -> {
-            boolean activado = tbModoMantenimiento.isSelected();
-            tbModoMantenimiento.setSelected(false);
-            if (activado) {
-                mostrarPendiente("Activar el modo de mantenimiento.");
-            }
-        });
-
-        tfServidorNotificaciones.setOnAction(evento ->
-                mostrarPendiente("Guardar la configuración del servidor de notificaciones."));
     }
 
-    private void configurarParametros() {
-        tpAdmin.getSelectionModel().selectFirst();
-        lblEstadoConexion.setTooltip(new Tooltip(
-                "Estado mostrado por la vista; la verificación contra la base de datos "
-                        + "se habilitará con el DAO de administración."));
-    }
-
-    private int contarPermisosActivos() {
-        int activos = 0;
-        for (CheckBox permiso : List.of(
-                cbPermisoClientes,
-                cbPermisoVehiculos,
-                cbPermisoServicios,
-                cbPermisoFinanzas,
-                cbPermisoConfigSistema,
-                cbPermisoCitas)) {
-            if (permiso.isSelected()) {
-                activos++;
-            }
+    private void cargarUsuarios() {
+        SesionUsuario sesion = GestorSesion.obtenerSesion();
+        if (sesion == null) {
+            usuarios.clear();
+            mostrarAlerta(Alert.AlertType.WARNING, "Sesión requerida",
+                    "No hay una sesión activa. Inicia sesión nuevamente.");
+            return;
         }
-        return activos;
+
+        try {
+            usuarios.setAll(adminDAO.listarUsuarios(sesion.getIdEmpresa()));
+        } catch (RuntimeException e) {
+            usuarios.clear();
+            mostrarAlerta(Alert.AlertType.ERROR, "Error al cargar usuarios",
+                    "No se pudieron cargar los usuarios de la empresa.");
+            e.printStackTrace();
+        }
+    }
+
+    private static String formatearRol(String rol) {
+        String normalizado = RolUsuario.normalizar(rol);
+        if (normalizado == null) {
+            return "—";
+        }
+
+        return switch (normalizado) {
+            case RolUsuario.ADMIN -> "Administrador";
+            case RolUsuario.OPERADOR -> "Operador";
+            default -> capitalizar(normalizado);
+        };
+    }
+
+    private static String formatearFecha(OffsetDateTime fecha) {
+        return fecha == null ? "—" : FORMATO_FECHA_HORA.format(fecha);
+    }
+
+    private static String capitalizar(String texto) {
+        if (texto == null || texto.isBlank()) {
+            return "—";
+        }
+        String limpio = texto.trim();
+        return Character.toUpperCase(limpio.charAt(0)) + limpio.substring(1);
+    }
+
+    private static String valorOTexto(String valor, String defecto) {
+        return valor == null || valor.isBlank() ? defecto : valor;
     }
 
     private void mostrarPendiente(String detalle) {
@@ -143,6 +160,14 @@ public class AdminController {
         alerta.setTitle(TITULO_PENDIENTE);
         alerta.setHeaderText(TITULO_PENDIENTE);
         alerta.setContentText(detalle + "\n\n" + MENSAJE_PENDIENTE);
+        alerta.showAndWait();
+    }
+
+    private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
+        Alert alerta = new Alert(tipo);
+        alerta.setTitle(titulo);
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensaje);
         alerta.showAndWait();
     }
 }
