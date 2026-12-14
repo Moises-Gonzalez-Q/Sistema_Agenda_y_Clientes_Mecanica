@@ -4,9 +4,9 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.layout.BorderPane?>
@@ -15,9 +15,10 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="540.0" minWidth="760.0" prefHeight="620.0" prefWidth="1030.0" styleClass="history-root" stylesheets="@../styles/historial/historial_sucesos-view.css" fx:controller="controller.HistorialSucesosController" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="540.0" minWidth="760.0" prefHeight="620.0" prefWidth="1030.0" styleClass="history-root" stylesheets="@../styles/historial/historial_sucesos-view.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.HistorialSucesosController">
    <top>
       <VBox styleClass="history-header-wrap">
          <children>
@@ -30,7 +31,6 @@
                   <VBox spacing="2.0" GridPane.columnIndex="0">
                      <children>
                         <Label styleClass="history-title" text="Historial de Sucesos y Auditoría" />
-                        <Label styleClass="history-subtitle" text="Sistema  &gt;  Registro de Actividad" />
                      </children>
                   </VBox>
                   <FlowPane alignment="CENTER_RIGHT" hgap="8.0" styleClass="history-header-actions" vgap="8.0" GridPane.columnIndex="1">
@@ -44,6 +44,9 @@
                <padding>
                   <Insets bottom="14.0" left="20.0" right="20.0" top="16.0" />
                </padding>
+               <rowConstraints>
+                  <RowConstraints />
+               </rowConstraints>
             </GridPane>
             <Separator styleClass="history-header-separator" />
          </children>
@@ -139,6 +142,15 @@
                                     <Label styleClass="history-detail-label" text="ID afectado:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
                                     <Label fx:id="lblDetalleIdAfectado" maxWidth="1.7976931348623157E308" styleClass="history-detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                                  </children>
+                                 <rowConstraints>
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                 </rowConstraints>
                               </GridPane>
                               <Region />
                               <Hyperlink fx:id="hlVerRegistroCompleto" styleClass="history-detail-link" text="Ver registro completo" />

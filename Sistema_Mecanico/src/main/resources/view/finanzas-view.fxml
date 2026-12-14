@@ -20,10 +20,11 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="540.0" minWidth="760.0" prefHeight="620.0" prefWidth="1030.0" styleClass="finance-root" stylesheets="@../styles/finanzas/finanzas-view.css" fx:controller="controller.FinanzasController" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="540.0" minWidth="760.0" prefHeight="620.0" prefWidth="1030.0" styleClass="finance-root" stylesheets="@../styles/finanzas/finanzas-view.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.FinanzasController">
    <top>
       <VBox styleClass="finance-header-wrap">
          <children>
@@ -36,7 +37,6 @@
                   <VBox spacing="2.0" GridPane.columnIndex="0">
                      <children>
                         <Label styleClass="finance-title" text="Finanzas y Facturación" />
-                        <Label styleClass="finance-subtitle" text="Finanzas  &gt;  Balance General" />
                      </children>
                   </VBox>
                   <FlowPane alignment="CENTER_RIGHT" hgap="10.0" styleClass="finance-header-actions" vgap="8.0" GridPane.columnIndex="1">
@@ -49,6 +49,9 @@
                <padding>
                   <Insets bottom="14.0" left="20.0" right="20.0" top="16.0" />
                </padding>
+               <rowConstraints>
+                  <RowConstraints />
+               </rowConstraints>
             </GridPane>
             <Separator styleClass="finance-header-separator" />
          </children>

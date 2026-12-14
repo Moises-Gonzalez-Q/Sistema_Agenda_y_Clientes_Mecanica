@@ -14,14 +14,13 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="540.0" minWidth="760.0" prefHeight="620.0" prefWidth="1030.0" styleClass="admin-root" stylesheets="@../styles/admin/admin-view.css" fx:controller="controller.AdminController" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="540.0" minWidth="760.0" prefHeight="620.0" prefWidth="1030.0" styleClass="admin-root" stylesheets="@../styles/admin/admin-view.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.AdminController">
    <top>
       <VBox styleClass="admin-header-wrap">
          <children>
             <VBox spacing="2.0" styleClass="admin-header">
                <children>
                   <Label styleClass="admin-title" text="Panel de Administración" />
-                  <Label styleClass="admin-subtitle" text="Configuración  &gt;  Administración del Sistema" />
                </children>
                <padding>
                   <Insets bottom="14.0" left="20.0" right="20.0" top="16.0" />

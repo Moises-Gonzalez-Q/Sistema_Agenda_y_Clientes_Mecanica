@@ -12,19 +12,17 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-
-<BorderPane fx:id="bpSuscripcion" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="1000.0" fx:controller="controller.SuscripcionController" styleClass="view-root" stylesheets="@../styles/comun/vistas-formularios.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane fx:id="bpSuscripcion" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="1000.0" styleClass="view-root" stylesheets="@../styles/comun/vistas-formularios.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.SuscripcionController">
    <top>
       <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="view-header">
          <children>
             <VBox spacing="2.0">
                <children>
-                  <Label text="Suscripción y Licencia" styleClass="page-title" />
-                  <Label text="Sistema  &gt;  Suscripción" styleClass="view-subtitle" />
+                  <Label styleClass="page-title" text="Suscripción y Licencia" />
                </children>
             </VBox>
             <Region HBox.hgrow="ALWAYS" />
-            <Label fx:id="lblEstadoSuscripcion" text="Estado: —" styleClass="subscription-status-badge" />
+            <Label fx:id="lblEstadoSuscripcion" styleClass="subscription-status-badge" text="Estado: —" />
          </children>
       </HBox>
    </top>
@@ -33,17 +31,17 @@
          <content>
             <VBox spacing="16.0" styleClass="subscription-content">
                <children>
-                  <Label text="Vista Suscripción" styleClass="section-title" />
+                  <Label styleClass="section-title" text="Vista Suscripción" />
 
                   <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="subscription-hero">
                      <children>
                         <VBox spacing="3.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label text="Tu Suscripción Actual" styleClass="subscription-hero-title" />
-                              <Label fx:id="lblPlanActual" text="Plan Actual: —" styleClass="subscription-hero-text" />
-                              <Label fx:id="lblProximoPago" text="Próximo Pago: —" styleClass="subscription-hero-text" />
-                              <Label fx:id="lblMetodoPago" text="Método de Pago: —" styleClass="subscription-hero-text" />
-                              <Label fx:id="lblDiasRestantes" text="Días restantes: —" styleClass="subscription-hero-text" />
+                              <Label styleClass="subscription-hero-title" text="Tu Suscripción Actual" />
+                              <Label fx:id="lblPlanActual" styleClass="subscription-hero-text" text="Plan Actual: —" />
+                              <Label fx:id="lblProximoPago" styleClass="subscription-hero-text" text="Próximo Pago: —" />
+                              <Label fx:id="lblMetodoPago" styleClass="subscription-hero-text" text="Método de Pago: —" />
+                              <Label fx:id="lblDiasRestantes" styleClass="subscription-hero-text" text="Días restantes: —" />
                               <HBox spacing="8.0" styleClass="subscription-hero-actions">
                                  <children>
                                     <Button fx:id="btnPagarSuscripcion" mnemonicParsing="false" styleClass="hero-button-primary" text="Pagar Suscripción" />
@@ -57,7 +55,7 @@
                            <children>
                               <ProgressIndicator fx:id="piSuscripcion" prefHeight="66.0" prefWidth="66.0" progress="0.0" styleClass="subscription-progress-indicator" />
                               <ProgressBar fx:id="pbSuscripcion" prefHeight="8.0" prefWidth="300.0" progress="0.0" styleClass="subscription-progress-bar" />
-                              <Label fx:id="lblMetricas" text="Usuarios: —  |  Facturas este mes: 0" styleClass="subscription-metrics" wrapText="true" />
+                              <Label fx:id="lblMetricas" styleClass="subscription-metrics" text="Usuarios: —  |  Facturas este mes: 0" wrapText="true" />
                            </children>
                         </VBox>
                      </children>
@@ -67,7 +65,7 @@
 
                   <VBox spacing="8.0" styleClass="card">
                      <children>
-                        <Label text="Historial de Facturas de Suscripción" styleClass="subsection-title" />
+                        <Label styleClass="subsection-title" text="Historial de Facturas de Suscripción" />
                         <TableView fx:id="tvFacturas" prefHeight="190.0" styleClass="view-table">
                            <columns>
                               <TableColumn fx:id="colFecha" prefWidth="90.0" text="Fecha" />
@@ -79,8 +77,8 @@
                            <placeholder>
                               <VBox alignment="CENTER" spacing="4.0">
                                  <children>
-                                    <Label text="Sin facturas registradas" styleClass="table-placeholder-title" />
-                                    <Label text="Las facturas aparecerán aquí al cargar la vista." styleClass="table-placeholder-hint" />
+                                    <Label styleClass="table-placeholder-title" text="Sin facturas registradas" />
+                                    <Label styleClass="table-placeholder-hint" text="Las facturas aparecerán aquí al cargar la vista." />
                                  </children>
                               </VBox>
                            </placeholder>

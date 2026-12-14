@@ -12,8 +12,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-
-<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="620.0" prefWidth="1030.0" fx:controller="controller.PersonalInternoController" styleClass="personal-root" stylesheets="@../styles/personal/personal_interno-view.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="620.0" prefWidth="1030.0" styleClass="personal-root" stylesheets="@../styles/personal/personal_interno-view.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.PersonalInternoController">
    <top>
       <BorderPane styleClass="view-header">
          <padding>
@@ -23,7 +22,6 @@
             <VBox spacing="1.0">
                <children>
                   <Label styleClass="view-title" text="Personal Interno" />
-                  <Label styleClass="view-subtitle" text="Equipo  &gt;  Personal e Internos" />
                </children>
             </VBox>
          </left>
@@ -132,14 +130,14 @@
 
             <TableView fx:id="tvPersonal" minHeight="120.0" minWidth="0.0" styleClass="data-table" VBox.vgrow="ALWAYS">
                <columns>
-                  <TableColumn fx:id="colIdEmpleado" prefWidth="90.0" minWidth="40.0" sortable="false" text="ID Empleado" />
-                  <TableColumn fx:id="colNombre" prefWidth="160.0" minWidth="40.0" sortable="false" text="Nombre" />
-                  <TableColumn fx:id="colRol" prefWidth="130.0" minWidth="40.0" sortable="false" text="Rol / Cargo" />
-                  <TableColumn fx:id="colEspecialidad" prefWidth="160.0" minWidth="40.0" sortable="false" text="Especialidad" />
-                  <TableColumn fx:id="colTurno" prefWidth="130.0" minWidth="40.0" sortable="false" text="Turno / Horario" />
-                  <TableColumn fx:id="colTelefono" prefWidth="110.0" minWidth="40.0" sortable="false" text="Teléfono" />
-                  <TableColumn fx:id="colEstado" prefWidth="100.0" minWidth="40.0" sortable="false" text="Estado" />
-                  <TableColumn fx:id="colOrdenActual" prefWidth="90.0" minWidth="40.0" sortable="false" text="Orden Actual" />
+                  <TableColumn fx:id="colIdEmpleado" minWidth="40.0" prefWidth="90.0" sortable="false" text="ID Empleado" />
+                  <TableColumn fx:id="colNombre" minWidth="40.0" prefWidth="160.0" sortable="false" text="Nombre" />
+                  <TableColumn fx:id="colRol" minWidth="40.0" prefWidth="130.0" sortable="false" text="Rol / Cargo" />
+                  <TableColumn fx:id="colEspecialidad" minWidth="40.0" prefWidth="160.0" sortable="false" text="Especialidad" />
+                  <TableColumn fx:id="colTurno" minWidth="40.0" prefWidth="130.0" sortable="false" text="Turno / Horario" />
+                  <TableColumn fx:id="colTelefono" minWidth="40.0" prefWidth="110.0" sortable="false" text="Teléfono" />
+                  <TableColumn fx:id="colEstado" minWidth="40.0" prefWidth="100.0" sortable="false" text="Estado" />
+                  <TableColumn fx:id="colOrdenActual" minWidth="40.0" prefWidth="90.0" sortable="false" text="Orden Actual" />
                </columns>
                <placeholder>
                   <VBox alignment="CENTER" spacing="4.0">

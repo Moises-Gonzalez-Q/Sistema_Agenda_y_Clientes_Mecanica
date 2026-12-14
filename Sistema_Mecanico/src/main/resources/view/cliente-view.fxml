@@ -11,17 +11,16 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-
-<BorderPane fx:id="bpClientes" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="1000.0" fx:controller="controller.ClienteController" styleClass="view-root" stylesheets="@../styles/comun/vistas-formularios.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane fx:id="bpClientes" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="1000.0" styleClass="view-root" stylesheets="@../styles/comun/vistas-formularios.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ClienteController">
    <top>
       <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="view-header">
          <children>
             <VBox spacing="2.0">
                <children>
-                  <Label text="Módulo de Clientes" styleClass="page-title" />
-                  <Label text="Clientes  &gt;  Gestión de Clientes" styleClass="view-subtitle" />
+                  <Label styleClass="page-title" text="Módulo de Clientes" />
                </children>
             </VBox>
             <Region HBox.hgrow="ALWAYS" />
@@ -35,7 +34,7 @@
          <children>
             <VBox spacing="10.0" styleClass="view-card" VBox.vgrow="ALWAYS">
                <children>
-                  <Label text="Vista Clientes" styleClass="section-title" />
+                  <Label styleClass="section-title" text="Vista Clientes" />
                   <HBox spacing="16.0" VBox.vgrow="ALWAYS">
                      <children>
                         <VBox spacing="10.0" HBox.hgrow="ALWAYS">
@@ -54,8 +53,8 @@
                                  <placeholder>
                                     <VBox alignment="CENTER" spacing="4.0">
                                        <children>
-                                          <Label text="Sin clientes registrados" styleClass="table-placeholder-title" />
-                                          <Label text="Los clientes aparecerán aquí al cargar la vista." styleClass="table-placeholder-hint" />
+                                          <Label styleClass="table-placeholder-title" text="Sin clientes registrados" />
+                                          <Label styleClass="table-placeholder-hint" text="Los clientes aparecerán aquí al cargar la vista." />
                                        </children>
                                     </VBox>
                                  </placeholder>
@@ -63,35 +62,42 @@
                               <HBox alignment="CENTER_LEFT" spacing="4.0">
                                  <children>
                                     <Region HBox.hgrow="ALWAYS" />
-                                    <Label fx:id="lblTotalRegistros" text="Registros totales: 0" styleClass="records-label" />
+                                    <Label fx:id="lblTotalRegistros" styleClass="records-label" text="Registros totales: 0" />
                                  </children>
                               </HBox>
                            </children>
                         </VBox>
                         <VBox minWidth="240.0" prefWidth="260.0" spacing="10.0" styleClass="detail-panel">
                            <children>
-                              <Label text="Detalles del Cliente Seleccionado" wrapText="true" styleClass="detail-title" />
+                              <Label styleClass="detail-title" text="Detalles del Cliente Seleccionado" wrapText="true" />
                               <GridPane hgap="8.0" vgap="8.0">
                                  <columnConstraints>
                                     <ColumnConstraints minWidth="84.0" prefWidth="90.0" />
                                     <ColumnConstraints hgrow="ALWAYS" />
                                  </columnConstraints>
                                  <children>
-                                    <Label text="Nombre" styleClass="detail-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                                    <Label fx:id="lblDetalleNombre" maxWidth="1.7976931348623157E308" text="—" wrapText="true" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                                    <Label text="DNI / RUT" styleClass="detail-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                    <Label fx:id="lblDetalleRut" maxWidth="1.7976931348623157E308" text="—" wrapText="true" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                                    <Label text="Teléfono" styleClass="detail-label" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                                    <Label fx:id="lblDetalleTelefono" maxWidth="1.7976931348623157E308" text="—" wrapText="true" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                                    <Label text="Dirección" styleClass="detail-label" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                                    <Label fx:id="lblDetalleDireccion" maxWidth="1.7976931348623157E308" text="—" wrapText="true" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                                    <Label text="Fecha registro" styleClass="detail-label" GridPane.columnIndex="0" GridPane.rowIndex="4" />
-                                    <Label fx:id="lblDetalleFechaRegistro" maxWidth="1.7976931348623157E308" text="—" wrapText="true" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                    <Label styleClass="detail-label" text="Nombre" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <Label fx:id="lblDetalleNombre" maxWidth="1.7976931348623157E308" styleClass="detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    <Label styleClass="detail-label" text="DNI / RUT" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                    <Label fx:id="lblDetalleRut" maxWidth="1.7976931348623157E308" styleClass="detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <Label styleClass="detail-label" text="Teléfono" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                    <Label fx:id="lblDetalleTelefono" maxWidth="1.7976931348623157E308" styleClass="detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    <Label styleClass="detail-label" text="Dirección" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                    <Label fx:id="lblDetalleDireccion" maxWidth="1.7976931348623157E308" styleClass="detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <Label styleClass="detail-label" text="Fecha registro" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                    <Label fx:id="lblDetalleFechaRegistro" maxWidth="1.7976931348623157E308" styleClass="detail-value" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                                  </children>
+                                 <rowConstraints>
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                 </rowConstraints>
                               </GridPane>
                               <Separator />
-                              <Label text="Historial de Visitas" styleClass="detail-title" />
-                              <Label fx:id="lblDetalleHistorial" text="Selecciona un cliente para ver su historial." wrapText="true" styleClass="detail-hint" />
+                              <Label styleClass="detail-title" text="Historial de Visitas" />
+                              <Label fx:id="lblDetalleHistorial" styleClass="detail-hint" text="Selecciona un cliente para ver su historial." wrapText="true" />
                               <Region VBox.vgrow="ALWAYS" />
                               <GridPane hgap="8.0" vgap="8.0">
                                  <columnConstraints>
@@ -104,6 +110,10 @@
                                     <Button fx:id="btnVerVehiculos" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="button-secondary-xs" text="Ver Vehículos" GridPane.columnIndex="0" GridPane.rowIndex="1" />
                                     <Button fx:id="btnHistorial" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="button-secondary-xs" text="Historial" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                                  </children>
+                                 <rowConstraints>
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                 </rowConstraints>
                               </GridPane>
                            </children>
                         </VBox>

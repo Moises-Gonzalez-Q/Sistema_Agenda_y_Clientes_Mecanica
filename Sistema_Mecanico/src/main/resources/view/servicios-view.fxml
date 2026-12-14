@@ -14,15 +14,13 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-
-<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="620.0" prefWidth="1030.0" fx:controller="controller.ServiciosController" styleClass="servicios-root" stylesheets="@../styles/servicios/servicios-view.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="620.0" prefWidth="1030.0" styleClass="servicios-root" stylesheets="@../styles/servicios/servicios-view.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ServiciosController">
    <top>
       <BorderPane styleClass="servicios-header">
          <left>
             <VBox spacing="1.0">
                <children>
                   <Label styleClass="servicios-titulo" text="Catálogo y Órdenes de Servicios" />
-                  <Label styleClass="servicios-subtitulo" text="Servicios  &gt;  Gestión de Catálogo y Trabajos" />
                </children>
             </VBox>
          </left>

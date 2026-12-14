@@ -12,8 +12,7 @@
 <?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
 
-
-<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="620.0" prefWidth="1030.0" fx:controller="controller.AgendaController" styleClass="agenda-root" stylesheets="@../styles/agenda/agenda-view.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="620.0" prefWidth="1030.0" styleClass="agenda-root" stylesheets="@../styles/agenda/agenda-view.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.AgendaController">
    <fx:define>
       <ToggleGroup fx:id="tgVistaAgenda" />
    </fx:define>
@@ -23,7 +22,6 @@
             <VBox spacing="1.0">
                <children>
                   <Label styleClass="view-title" text="Agenda de Citas y Turnos" />
-                  <Label styleClass="view-subtitle" text="Agenda  &gt;  Calendario de Taller" />
                </children>
             </VBox>
          </left>
@@ -32,7 +30,10 @@
                <children>
                   <HBox alignment="CENTER_LEFT" spacing="0.0" styleClass="segmented-control">
                      <children>
-                        <ToggleButton fx:id="btnVistaSemana" mnemonicParsing="false" selected="true" styleClass="view-tab" text="Grilla" toggleGroup="$tgVistaAgenda" />
+                        <ToggleButton fx:id="btnVistaSemana" mnemonicParsing="false" selected="true" styleClass="view-tab" text="Grilla">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="tgVistaAgenda" />
+                           </toggleGroup></ToggleButton>
                         <ToggleButton fx:id="btnVistaLista" mnemonicParsing="false" styleClass="view-tab" text="Lista" toggleGroup="$tgVistaAgenda" />
                      </children>
                   </HBox>
@@ -47,7 +48,7 @@
                         <Label fx:id="lblPeriodo" styleClass="period-label" text="Septiembre 2026" />
                      </children>
                   </HBox>
-                  <Button fx:id="btnNuevaCita" mnemonicParsing="false" styleClass="button-primary" text="+  Nueva Cita / Turno">
+                  <Button fx:id="btnNuevaCita" mnemonicParsing="false" styleClass="button-primary" text="+  Nueva Cita ">
                   </Button>
                </children>
             </FlowPane>

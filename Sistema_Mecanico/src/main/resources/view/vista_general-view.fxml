@@ -16,15 +16,13 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="540.0" minWidth="760.0" prefHeight="620.0" prefWidth="1030.0" styleClass="general-root" stylesheets="@../styles/general/vista_general-view.css" fx:controller="controller.VistaGeneralController" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="540.0" minWidth="760.0" prefHeight="620.0" prefWidth="1030.0" styleClass="general-root" stylesheets="@../styles/general/vista_general-view.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.VistaGeneralController">
    <top>
       <VBox styleClass="general-topbar-wrap">
          <children>
             <HBox alignment="CENTER_LEFT" spacing="6.0" styleClass="general-topbar">
                <children>
-                  <Label styleClass="general-breadcrumb" text="Panel Principal" />
-                  <Label styleClass="general-breadcrumb-separator" text="›" />
-                  <Label styleClass="general-breadcrumb-current" text="Vista General" />
+                  <Label styleClass="general-title" text="Vista General" />
                   <Region HBox.hgrow="ALWAYS" />
                   <Button fx:id="btnNotificaciones" mnemonicParsing="false" styleClass="general-notification-button" text="🔔" />
                   <Label fx:id="lblUsuarioGeneral" styleClass="general-user-label" text="—" />
@@ -42,7 +40,6 @@
          <content>
             <VBox maxWidth="1.7976931348623157E308" spacing="12.0" styleClass="general-content">
                <children>
-                  <Label styleClass="general-title" text="Vista General" />
 
                   <HBox prefHeight="70.0" spacing="12.0" styleClass="general-kpi-row">
                      <children>
@@ -194,7 +191,7 @@
                                            <Label fx:id="lblCita3Estado" styleClass="general-status-ready" text="—" />
                                         </children>
                                      </HBox>
-                                     <Label fx:id="lblSinCitas" styleClass="general-appointment-subtitle" text="Sin citas próximas" visible="false" managed="false" />
+                                     <Label fx:id="lblSinCitas" managed="false" styleClass="general-appointment-subtitle" text="Sin citas próximas" visible="false" />
                                   </children>
                                </VBox>
                            </children>
