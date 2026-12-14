@@ -47,6 +47,9 @@ import java.util.function.LongConsumer;
 
 public class ClienteController {
 
+    private static final java.time.format.DateTimeFormatter FORMATO_FECHA =
+            java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
     private final ClienteJdbcDAO clienteDAO = new ClienteJdbcDAO();
     private final VehiculoJdbcDAO vehiculoDAO = new VehiculoJdbcDAO();
     private final TipoMarcaJdbcDAO tipoMarcaDAO = new TipoMarcaJdbcDAO();
@@ -67,9 +70,6 @@ public class ClienteController {
 
     @FXML
     private Button btnNuevoCliente;
-
-    @FXML
-    private Button btnExportar;
 
     @FXML
     private TableView<Cliente> tvClientes;
@@ -152,8 +152,10 @@ public class ClienteController {
         colVehiculos.setCellValueFactory(dato ->
                 new ReadOnlyIntegerWrapper(dato.getValue().getAutomoviles().size()).asObject());
 
-        // La última visita no tiene columna; el estado sí viene de cliente.activo.
-        colUltimaVisita.setCellValueFactory(dato -> new ReadOnlyStringWrapper("—"));
+        colUltimaVisita.setCellValueFactory(dato -> new ReadOnlyStringWrapper(
+                dato.getValue().getUltimaVisita() == null
+                        ? "—"
+                        : FORMATO_FECHA.format(dato.getValue().getUltimaVisita())));
         colEstado.setCellValueFactory(dato -> new ReadOnlyStringWrapper(
                 dato.getValue().isActivo() ? "Activo" : "Inactivo"));
     }
@@ -173,7 +175,6 @@ public class ClienteController {
 
     private void configurarAcciones() {
         btnNuevoCliente.setOnAction(event -> abrirFormularioNuevoCliente());
-        btnExportar.setOnAction(event -> accionPendiente("Exportar Excel"));
 
         btnEditarCliente.setOnAction(event -> accionPendiente("Editar Cliente"));
         btnEliminarCliente.setOnAction(event -> accionPendiente("Eliminar Cliente"));
@@ -249,7 +250,9 @@ public class ClienteController {
                 ? "—" : String.valueOf(cliente.getNumeroTelefono()));
         lblDetalleDireccion.setText(cliente.getDireccion() == null
                 ? "—" : cliente.getDireccion());
-        lblDetalleFechaRegistro.setText("—");
+        lblDetalleFechaRegistro.setText(cliente.getCreadoEn() == null
+                ? "—"
+                : FORMATO_FECHA.format(cliente.getCreadoEn().toLocalDate()));
         lblDetalleHistorial.setText("Sin historial registrado.");
         habilitarAccionesDetalle();
     }

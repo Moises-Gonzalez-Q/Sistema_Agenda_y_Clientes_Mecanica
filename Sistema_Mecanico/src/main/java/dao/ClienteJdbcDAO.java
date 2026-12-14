@@ -35,12 +35,22 @@ public class ClienteJdbcDAO {
 
     private static final String SQL_LISTAR_CLIENTES =
             "SELECT c.id_cliente, c.id_empresa, c.nombre, c.numero_telefono, c.correo, " +
-            "c.direccion, c.rut, c.activo " +
+            "c.direccion, c.rut, c.activo, " +
+            "       c.creado_en, " +
+            "       (SELECT max(ot.fecha_ingreso) " +
+            "          FROM vehiculo v " +
+            "          INNER JOIN orden_trabajo ot ON ot.id_vehiculo = v.id_vehiculo " +
+            "         WHERE v.id_cliente = c.id_cliente) AS ultima_visita " +
             "FROM cliente c WHERE c.id_empresa = ? AND c.activo = true ORDER BY c.nombre";
 
     private static final String SQL_BUSCAR_CLIENTE_ACTIVO =
             "SELECT c.id_cliente, c.id_empresa, c.nombre, c.numero_telefono, c.correo, " +
-            "c.direccion, c.rut, c.activo " +
+            "c.direccion, c.rut, c.activo, " +
+            "       c.creado_en, " +
+            "       (SELECT max(ot.fecha_ingreso) " +
+            "          FROM vehiculo v " +
+            "          INNER JOIN orden_trabajo ot ON ot.id_vehiculo = v.id_vehiculo " +
+            "         WHERE v.id_cliente = c.id_cliente) AS ultima_visita " +
             "FROM cliente c " +
             "WHERE c.id_cliente = ? AND c.id_empresa = ? AND c.activo = true";
 
@@ -198,6 +208,10 @@ public class ClienteJdbcDAO {
         cliente.setDireccion(rs.getString("direccion"));
         cliente.setRut(rs.getString("rut"));
         cliente.setActivo(rs.getBoolean("activo"));
+
+        java.sql.Date ultimaVisita = rs.getDate("ultima_visita");
+        cliente.setUltimaVisita(ultimaVisita == null ? null : ultimaVisita.toLocalDate());
+        cliente.setCreadoEn(rs.getObject("creado_en", java.time.OffsetDateTime.class));
         return cliente;
     }
 

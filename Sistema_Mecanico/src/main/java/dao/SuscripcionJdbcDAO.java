@@ -2,7 +2,6 @@ package dao;
 
 import config.ConexionBD;
 import model.login.EstadoEmpresaSesion;
-import model.login.SesionUsuario;
 import model.mainmodels.EstadoSuscripcion;
 import model.mainmodels.MetodoPago;
 import model.mainmodels.PagoSuscripcion;
@@ -71,8 +70,7 @@ public class SuscripcionJdbcDAO {
 
     private static final String SQL_MARCAR_VENCIDAS_EMPRESA =
             "UPDATE suscripcion SET id_estado = ? " +
-            "WHERE id_empresa = ? AND id_estado = ? " +
-            "AND creado_en + (? * INTERVAL '1 minute') <= now()";
+            "WHERE id_empresa = ? AND id_estado = ? AND fecha_fin < CURRENT_DATE";
 
     private static final String SQL_MARCAR_EMPRESA_IMPAGA =
             "UPDATE empresa e SET estado_empresa = ? " +
@@ -81,22 +79,20 @@ public class SuscripcionJdbcDAO {
             "  SELECT 1 FROM suscripcion s " +
             "  WHERE s.id_empresa = e.id_empresa " +
             "    AND s.id_estado = ? " +
-            "    AND s.creado_en + (? * INTERVAL '1 minute') > now() " +
+            "    AND s.fecha_fin >= CURRENT_DATE " +
             ")";
 
     private static final String SQL_SELECT_ESTADO_EMPRESA =
             "SELECT id_empresa, estado_empresa, fecha_ultimo_pago, hora_ultimo_pago " +
             "FROM empresa WHERE id_empresa = ?";
 
-    private static final String PLAN_PRUEBA = "Plan Prueba 30 minutos";
-    private static final BigDecimal PRECIO_PRUEBA = new BigDecimal("9990.00");
-    private static final long ESTADO_SUSCRIPCION_ACTIVA_ID = 2L;
-    private static final long ESTADO_SUSCRIPCION_VENCIDA_ID = 3L;
-
     private static final String SQL_LISTAR_PLANES =
             "SELECT id_plan, nombre_plan, descripcion AS plan_descripcion, precio, moneda, " +
             "duracion_dias, activo, creado_en AS plan_creado_en " +
-            "FROM plan_suscripcion ORDER BY precio, id_plan";
+            "FROM plan_suscripcion WHERE activo = true ORDER BY precio, id_plan";
+
+    private static final String SQL_CONTAR_USUARIOS_EMPRESA =
+            "SELECT count(*) FROM usuario WHERE id_empresa = ? AND activo = true";
 
     private static final String SQL_LISTAR_ESTADOS =
             "SELECT id_estado, nombre_estado, descripcion AS estado_descripcion " +
@@ -238,23 +234,28 @@ public class SuscripcionJdbcDAO {
 
     private int marcarVencidasDeEmpresa(Connection conexion, long idEmpresa)
             throws SQLException {
+        long idVencida = buscarIdEstadoSuscripcion(conexion, "vencida");
+        long idActiva = buscarIdEstadoSuscripcion(conexion, "activa");
+
         try (PreparedStatement ps = conexion.prepareStatement(SQL_MARCAR_VENCIDAS_EMPRESA)) {
-            ps.setLong(1, ESTADO_SUSCRIPCION_VENCIDA_ID);
+            ps.setLong(1, idVencida);
             ps.setLong(2, idEmpresa);
-            ps.setLong(3, ESTADO_SUSCRIPCION_ACTIVA_ID);
-            ps.setInt(4, Suscripcion.DURACION_PRUEBA_MINUTOS);
+            ps.setLong(3, idActiva);
             return ps.executeUpdate();
         }
     }
 
     private int marcarEmpresaImpagaSiCorresponde(Connection conexion, long idEmpresa)
             throws SQLException {
+        long idImpago = buscarIdEstadoEmpresa(conexion, "impago");
+        long idActivo = buscarIdEstadoEmpresa(conexion, "activo");
+        long idActivaSuscripcion = buscarIdEstadoSuscripcion(conexion, "activa");
+
         try (PreparedStatement ps = conexion.prepareStatement(SQL_MARCAR_EMPRESA_IMPAGA)) {
-            ps.setLong(1, SesionUsuario.ESTADO_IMPAGO);
+            ps.setLong(1, idImpago);
             ps.setLong(2, idEmpresa);
-            ps.setLong(3, SesionUsuario.ESTADO_ACTIVO);
-            ps.setLong(4, ESTADO_SUSCRIPCION_ACTIVA_ID);
-            ps.setInt(5, Suscripcion.DURACION_PRUEBA_MINUTOS);
+            ps.setLong(3, idActivo);
+            ps.setLong(4, idActivaSuscripcion);
             return ps.executeUpdate();
         }
     }
@@ -284,9 +285,9 @@ public class SuscripcionJdbcDAO {
     }
 
     /**
-     * Pago ficticio para un usuario nuevo o para renovar una suscripción vencida.
-     * Inserta plan/estado/método de prueba si no existen y guarda suscripción,
-     * pago y actualización de empresa en una sola transacción.
+     * Pago de prueba para un usuario nuevo o para renovar una suscripción vencida.
+     * Usa el plan activo, el estado y el método "Pago Ficticio" que ya existen
+     * en la base; no crea ni modifica catálogos.
      */
     public long pagarSuscripcionPrueba(long idEmpresa) {
         if (idEmpresa <= 0) {
@@ -298,10 +299,15 @@ public class SuscripcionJdbcDAO {
             conexion.setAutoCommit(false);
 
             try {
-                long idPlan = obtenerOCrearPlanPrueba(conexion);
-                long idEstado = obtenerOCrearEstadoActivo(conexion);
-                long idEstadoVencida = obtenerOCrearEstadoVencida(conexion);
-                long idMetodo = obtenerOCrearMetodoPrueba(conexion);
+                PlanSuscripcion plan = buscarPlanActivo(conexion);
+                if (plan == null || plan.getPrecio() == null) {
+                    throw new IllegalStateException(
+                            "No hay un plan de suscripción activo configurado en la base de datos.");
+                }
+
+                long idEstado = buscarIdEstadoSuscripcion(conexion, "activa");
+                long idEstadoVencida = buscarIdEstadoSuscripcion(conexion, "vencida");
+                MetodoPago metodo = buscarMetodoPago(conexion, "Pago Ficticio");
 
                 // Libera el índice único de suscripción activa antes de crear una nueva.
                 try (PreparedStatement ps = conexion.prepareStatement(
@@ -313,12 +319,6 @@ public class SuscripcionJdbcDAO {
                     ps.executeUpdate();
                 }
 
-                PlanSuscripcion plan = new PlanSuscripcion();
-                plan.setIdPlan(idPlan);
-                plan.setPrecio(PRECIO_PRUEBA);
-                plan.setMoneda("CLP");
-                plan.setDuracionDias(1);
-
                 EstadoSuscripcion estado = new EstadoSuscripcion();
                 estado.setIdEstado(idEstado);
                 estado.setNombreEstado("activa");
@@ -328,26 +328,24 @@ public class SuscripcionJdbcDAO {
                 suscripcion.setPlan(plan);
                 suscripcion.setEstado(estado);
                 suscripcion.setFechaInicio(LocalDate.now());
-                suscripcion.setFechaFin(LocalDate.now().plusDays(1));
-                suscripcion.setMontoPactado(PRECIO_PRUEBA);
+                suscripcion.setFechaFin(LocalDate.now()
+                        .plusDays(Math.max(1, plan.getDuracionDias())));
+                suscripcion.setMontoPactado(plan.getPrecio());
                 suscripcion.setRenovacionAutomatica(false);
 
                 long idSuscripcion = insertarSuscripcion(conexion, suscripcion);
 
-                MetodoPago metodo = new MetodoPago();
-                metodo.setIdMetodoPago(idMetodo);
-                metodo.setNombreMetodo("Pago Ficticio");
-
                 PagoSuscripcion pago = new PagoSuscripcion();
                 pago.setIdSuscripcion(idSuscripcion);
                 pago.setMetodoPago(metodo);
-                pago.setMonto(PRECIO_PRUEBA);
+                pago.setMonto(plan.getPrecio());
                 pago.setFechaPago(LocalDate.now());
                 pago.setHoraPago(OffsetDateTime.now());
                 pago.setReferencia("PAGO-PRUEBA-" + System.currentTimeMillis());
 
                 insertarPago(conexion, pago);
-                actualizarEmpresaPago(conexion, pago);
+                actualizarEmpresaPago(conexion, pago,
+                        buscarIdEstadoEmpresa(conexion, "activo"));
 
                 auditoria.registrar(conexion, AuditoriaJdbcDAO.ACCION_PAGO,
                         AuditoriaJdbcDAO.ENTIDAD_PAGO, pago.getIdPagoSuscripcion(),
@@ -411,6 +409,25 @@ public class SuscripcionJdbcDAO {
         }
 
         return planes;
+    }
+
+    public long contarUsuariosEmpresa(long idEmpresa) {
+        if (idEmpresa <= 0) {
+            throw new IllegalArgumentException("El id_empresa debe ser mayor que cero.");
+        }
+
+        try (Connection conexion = ConexionBD.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(SQL_CONTAR_USUARIOS_EMPRESA)) {
+
+            ps.setLong(1, idEmpresa);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getLong(1) : 0L;
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al contar los usuarios de la empresa", e);
+        }
     }
 
     public List<EstadoSuscripcion> listarEstados() {
@@ -532,7 +549,7 @@ public class SuscripcionJdbcDAO {
                 try (PreparedStatement ps = conexion.prepareStatement(
                         SQL_ACTUALIZAR_EMPRESA_PAGO)) {
 
-                    ps.setLong(1, SesionUsuario.ESTADO_ACTIVO);
+                    ps.setLong(1, buscarIdEstadoEmpresa(conexion, "activo"));
                     ps.setDate(2, Date.valueOf(pago.getFechaPago()));
                     ps.setObject(3, pago.getHoraPago());
                     ps.setLong(4, pago.getIdSuscripcion());
@@ -816,10 +833,11 @@ public class SuscripcionJdbcDAO {
         }
     }
 
-    private void actualizarEmpresaPago(Connection conexion, PagoSuscripcion pago)
+    private void actualizarEmpresaPago(Connection conexion, PagoSuscripcion pago,
+                                       long idEstadoActivo)
             throws SQLException {
         try (PreparedStatement ps = conexion.prepareStatement(SQL_ACTUALIZAR_EMPRESA_PAGO)) {
-            ps.setLong(1, SesionUsuario.ESTADO_ACTIVO);
+            ps.setLong(1, idEstadoActivo);
             ps.setDate(2, Date.valueOf(pago.getFechaPago()));
             ps.setObject(3, pago.getHoraPago());
             ps.setLong(4, pago.getIdSuscripcion());
@@ -827,72 +845,66 @@ public class SuscripcionJdbcDAO {
         }
     }
 
-    private long obtenerOCrearPlanPrueba(Connection conexion) throws SQLException {
-        String sql = "INSERT INTO plan_suscripcion(nombre_plan, descripcion, precio, moneda, " +
-                "duracion_dias, activo) VALUES (?, ?, ?, 'CLP', 1, true) " +
-                "ON CONFLICT (nombre_plan) DO UPDATE SET descripcion = EXCLUDED.descripcion, " +
-                "precio = EXCLUDED.precio, duracion_dias = EXCLUDED.duracion_dias, activo = true " +
-                "RETURNING id_plan";
-
-        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
-            ps.setString(1, PLAN_PRUEBA);
-            ps.setString(2, "Plan de prueba con duración configurable de 30 minutos.");
-            ps.setBigDecimal(3, PRECIO_PRUEBA);
-            try (ResultSet rs = ps.executeQuery()) {
-                rs.next();
-                return rs.getLong("id_plan");
-            }
+    private PlanSuscripcion buscarPlanActivo(Connection conexion) throws SQLException {
+        try (PreparedStatement ps = conexion.prepareStatement(
+                SQL_LISTAR_PLANES + " LIMIT 1");
+             ResultSet rs = ps.executeQuery()) {
+            return rs.next() ? mapearPlan(rs) : null;
         }
     }
 
-    private long obtenerOCrearEstadoActivo(Connection conexion) throws SQLException {
-        String sql = "INSERT INTO estado_suscripcion(id_estado, nombre_estado, descripcion) " +
-                "VALUES (?, 'activa', 'Suscripción vigente') " +
-                "ON CONFLICT (id_estado) DO UPDATE SET nombre_estado = EXCLUDED.nombre_estado, " +
-                "descripcion = EXCLUDED.descripcion RETURNING id_estado";
-
-        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
-            ps.setLong(1, ESTADO_SUSCRIPCION_ACTIVA_ID);
+    private long buscarIdEstadoSuscripcion(Connection conexion, String nombre)
+            throws SQLException {
+        try (PreparedStatement ps = conexion.prepareStatement(
+                "SELECT id_estado FROM estado_suscripcion " +
+                "WHERE lower(trim(nombre_estado)) = lower(trim(?)) " +
+                "ORDER BY id_estado LIMIT 1")) {
+            ps.setString(1, nombre);
             try (ResultSet rs = ps.executeQuery()) {
-                rs.next();
+                if (!rs.next()) {
+                    throw new IllegalStateException(
+                            "El catálogo estado_suscripcion no tiene el estado: " + nombre);
+                }
                 return rs.getLong("id_estado");
             }
         }
     }
 
-    private long obtenerOCrearEstadoVencida(Connection conexion) throws SQLException {
-        String sql = "INSERT INTO estado_suscripcion(id_estado, nombre_estado, descripcion) " +
-                "VALUES (?, 'vencida', 'Suscripción vencida') " +
-                "ON CONFLICT (id_estado) DO UPDATE SET nombre_estado = EXCLUDED.nombre_estado, " +
-                "descripcion = EXCLUDED.descripcion RETURNING id_estado";
-
-        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
-            ps.setLong(1, ESTADO_SUSCRIPCION_VENCIDA_ID);
+    private long buscarIdEstadoEmpresa(Connection conexion, String nombre)
+            throws SQLException {
+        try (PreparedStatement ps = conexion.prepareStatement(
+                "SELECT id_estado FROM estado_empresa " +
+                "WHERE lower(trim(nombre_estado)) = lower(trim(?)) " +
+                "ORDER BY id_estado LIMIT 1")) {
+            ps.setString(1, nombre);
             try (ResultSet rs = ps.executeQuery()) {
-                rs.next();
+                if (!rs.next()) {
+                    throw new IllegalStateException(
+                            "El catálogo estado_empresa no tiene el estado: " + nombre);
+                }
                 return rs.getLong("id_estado");
             }
         }
     }
 
-    private long obtenerOCrearMetodoPrueba(Connection conexion) throws SQLException {
+    private MetodoPago buscarMetodoPago(Connection conexion, String nombre)
+            throws SQLException {
         try (PreparedStatement ps = conexion.prepareStatement(
-                "SELECT id_metodo_pago FROM metodo_de_pago " +
-                "WHERE LOWER(nombre_metodo) = LOWER(?) ORDER BY id_metodo_pago LIMIT 1")) {
-            ps.setString(1, "Pago Ficticio");
+                "SELECT id_metodo_pago, nombre_metodo, descripcion " +
+                "FROM metodo_de_pago " +
+                "WHERE lower(trim(nombre_metodo)) = lower(trim(?)) " +
+                "ORDER BY id_metodo_pago LIMIT 1")) {
+            ps.setString(1, nombre);
             try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) return rs.getLong("id_metodo_pago");
-            }
-        }
-
-        try (PreparedStatement ps = conexion.prepareStatement(
-                "INSERT INTO metodo_de_pago(nombre_metodo, descripcion) " +
-                "VALUES (?, ?) RETURNING id_metodo_pago")) {
-            ps.setString(1, "Pago Ficticio");
-            ps.setString(2, "Método usado para el pago de prueba.");
-            try (ResultSet rs = ps.executeQuery()) {
-                rs.next();
-                return rs.getLong("id_metodo_pago");
+                if (!rs.next()) {
+                    throw new IllegalStateException(
+                            "El catálogo metodo_de_pago no tiene el método: " + nombre);
+                }
+                MetodoPago metodo = new MetodoPago();
+                metodo.setIdMetodoPago(rs.getLong("id_metodo_pago"));
+                metodo.setNombreMetodo(rs.getString("nombre_metodo"));
+                metodo.setDescripcion(rs.getString("descripcion"));
+                return metodo;
             }
         }
     }

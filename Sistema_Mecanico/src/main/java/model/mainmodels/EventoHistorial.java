@@ -10,9 +10,6 @@ import java.time.OffsetDateTime;
  * {@code nombreUsuario}, {@code nombreAccion} y {@code nivel} son de apoyo y se
  * completan con JOIN o con la deducción del nivel.</p>
  *
- * <p>Los campos {@code ipTerminal}, {@code userAgent} y {@code metadatos} no
- * existen todavía como columnas en la tabla; quedan a la espera de una
- * migración y el DAO los deja en {@code null}.</p>
  */
 public class EventoHistorial {
 
@@ -30,11 +27,6 @@ public class EventoHistorial {
     private String nombreAccion;
     private String nivel;
 
-    // Sin columna en la tabla; el DAO los deja null hasta que exista migración.
-    private String ipTerminal;
-    private String userAgent;
-    private String metadatos;
-
     public EventoHistorial() {
     }
 
@@ -50,9 +42,6 @@ public class EventoHistorial {
     public String getNombreUsuario() { return nombreUsuario; }
     public String getNombreAccion() { return nombreAccion; }
     public String getNivel() { return nivel; }
-    public String getIpTerminal() { return ipTerminal; }
-    public String getUserAgent() { return userAgent; }
-    public String getMetadatos() { return metadatos; }
 
     public void setIdEventoHistorial(long idEventoHistorial) {
         this.idEventoHistorial = idEventoHistorial;
@@ -72,9 +61,6 @@ public class EventoHistorial {
         this.nombreAccion = nombreAccion;
     }
     public void setNivel(String nivel) { this.nivel = nivel; }
-    public void setIpTerminal(String ipTerminal) { this.ipTerminal = ipTerminal; }
-    public void setUserAgent(String userAgent) { this.userAgent = userAgent; }
-    public void setMetadatos(String metadatos) { this.metadatos = metadatos; }
 
     @Override
     public String toString() {

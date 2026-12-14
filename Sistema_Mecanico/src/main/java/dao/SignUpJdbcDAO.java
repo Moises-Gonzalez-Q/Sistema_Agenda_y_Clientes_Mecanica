@@ -10,12 +10,13 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import security.PasswordHasher;
+import model.mainmodels.RolUsuario;
 import java.sql.Statement;
 
 public class SignUpJdbcDAO {
-    private static final long ESTADO_EMPRESA_NUEVO = 1L;
 
     private final AuditoriaJdbcDAO auditoria = new AuditoriaJdbcDAO();
+    private final EstadoEmpresaJdbcDAO estadoEmpresaDAO = new EstadoEmpresaJdbcDAO();
 
 
     // TRUE = NOMBRE VÁLIDO (NO EXISTE EL NOMBRE EN LA DB)
@@ -57,9 +58,10 @@ public class SignUpJdbcDAO {
 
         String sqlUsuario =
                 "INSERT INTO usuario(nombre_usuario, passwd, correo, id_empresa, rol) " +
-                        "VALUES (?, ?, ?, ?, 'admin')";
+                        "VALUES (?, ?, ?, ?, ?)";
 
         String hash = PasswordHasher.hash(usuario.getPasswd());
+        long idEstadoNuevo = estadoEmpresaDAO.buscarIdPorNombre("nuevo");
 
 
         try (Connection conexion = ConexionBD.obtenerConexion()) {
@@ -76,7 +78,7 @@ public class SignUpJdbcDAO {
                 psEmpresa.setString(1, empresa.getNombreEmpresa());
                 psEmpresa.setString(2, empresa.getRazonSocial());
                 psEmpresa.setString(3, empresa.getCorreo());
-                psEmpresa.setLong(4,ESTADO_EMPRESA_NUEVO);
+                psEmpresa.setLong(4, idEstadoNuevo);
                 psEmpresa.executeUpdate();
 
 
@@ -95,6 +97,7 @@ public class SignUpJdbcDAO {
                 psUsuario.setString(2, hash);
                 psUsuario.setString(3, usuario.getCorreo());
                 psUsuario.setLong(4, idEmpresaGenerado);
+                psUsuario.setString(5, RolUsuario.ADMIN);
                 psUsuario.executeUpdate();
 
                 //RECUPERAR ID GENERADO PARA USUARIO

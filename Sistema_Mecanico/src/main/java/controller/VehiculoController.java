@@ -36,8 +36,12 @@ import model.mainmodels.Modelo;
 import model.mainmodels.TipoMarca;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class VehiculoController {
+
+    private static final DateTimeFormatter FORMATO_FECHA =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     private final VehiculoJdbcDAO vehiculoDAO = new VehiculoJdbcDAO();
     private final ClienteJdbcDAO clienteDAO = new ClienteJdbcDAO();
@@ -68,9 +72,6 @@ public class VehiculoController {
     private Button btnHistorialTecnico;
 
     @FXML
-    private Button btnImprimirFicha;
-
-    @FXML
     private Label lblTotalVehiculos;
 
     @FXML
@@ -81,6 +82,9 @@ public class VehiculoController {
 
     @FXML
     private Label lblEnEspera;
+
+    @FXML
+    private Label lblTotalRegistros;
 
     @FXML
     private TableView<Automovil> tvVehiculos;
@@ -111,21 +115,6 @@ public class VehiculoController {
 
     @FXML
     private Label lblFichaPatente;
-
-    @FXML
-    private Label lblFichaVin;
-
-    @FXML
-    private Label lblFichaMotor;
-
-    @FXML
-    private Label lblFichaChasis;
-
-    @FXML
-    private Label lblFichaSeguro;
-
-    @FXML
-    private Label lblFichaFechaCompra;
 
     @FXML
     private Label lblFichaUltimoServicio;
@@ -309,7 +298,6 @@ public class VehiculoController {
     private void configurarAcciones() {
         btnRegistrarVehiculo.setOnAction(event -> abrirFormularioRegistroVehiculo());
         btnHistorialTecnico.setOnAction(event -> accionPendiente("Historial Técnico"));
-        btnImprimirFicha.setOnAction(event -> accionPendiente("Imprimir Ficha"));
 
         btnVerOrdenTrabajo.setOnAction(event -> accionPendiente("Ver Orden de Trabajo"));
         btnRegistrarDiagnostico.setOnAction(event -> accionPendiente("Registrar Diagnóstico"));
@@ -889,6 +877,8 @@ public class VehiculoController {
                     || contiene(vehiculo.getNombreModelo(), busqueda)
                     || contiene(vehiculo.getNombreCliente(), busqueda);
         });
+
+        actualizarTotalRegistros();
     }
 
     private boolean contiene(String valor, String busqueda) {
@@ -911,30 +901,41 @@ public class VehiculoController {
         lblEnTaller.setText(String.valueOf(enTaller));
         lblListosEntrega.setText(String.valueOf(listos));
         lblEnEspera.setText(String.valueOf(enEspera));
+        actualizarTotalRegistros();
+    }
+
+    private void actualizarTotalRegistros() {
+        if (lblTotalRegistros != null && vehiculosFiltrados != null) {
+            lblTotalRegistros.setText(
+                    "Total registros: " + vehiculosFiltrados.size());
+        }
     }
 
     private void mostrarFicha(Automovil automovil) {
         if (automovil == null) {
             lblFichaPatente.setText("—");
-            lblFichaVin.setText("—");
-            lblFichaMotor.setText("—");
-            lblFichaChasis.setText("—");
-            lblFichaSeguro.setText("—");
-            lblFichaFechaCompra.setText("—");
             lblFichaUltimoServicio.setText("—");
             deshabilitarAccionesFicha();
             return;
         }
 
         lblFichaPatente.setText(automovil.getPatente());
-        lblFichaVin.setText("—");
-        lblFichaMotor.setText("—");
-        lblFichaChasis.setText("—");
-        lblFichaSeguro.setText("—");
-        lblFichaFechaCompra.setText(automovil.getAnioFabricacion() == null
-                ? "—" : String.valueOf(automovil.getAnioFabricacion().getYear()));
-        lblFichaUltimoServicio.setText("—");
+        lblFichaUltimoServicio.setText(ultimoServicio(automovil.getIdVehiculo()));
         habilitarAccionesFicha();
+    }
+
+    private String ultimoServicio(long idVehiculo) {
+        SesionUsuario sesion = GestorSesion.obtenerSesion();
+        if (sesion == null || idVehiculo <= 0) {
+            return "—";
+        }
+
+        try {
+            LocalDate fecha = vehiculoDAO.ultimoServicio(idVehiculo, sesion.getIdEmpresa());
+            return fecha == null ? "—" : FORMATO_FECHA.format(fecha);
+        } catch (RuntimeException e) {
+            return "—";
+        }
     }
 
     private void habilitarAccionesFicha() {

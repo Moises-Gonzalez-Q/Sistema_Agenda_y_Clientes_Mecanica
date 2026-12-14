@@ -27,7 +27,6 @@
             <Region HBox.hgrow="ALWAYS" />
             <TextField fx:id="tfBuscar" prefWidth="280.0" promptText="Buscar por nombre, DNI, teléfono..." styleClass="search-field" />
             <Button fx:id="btnNuevoCliente" mnemonicParsing="false" styleClass="button-primary" text="+  Nuevo Cliente" />
-            <Button fx:id="btnExportar" mnemonicParsing="false" styleClass="button-secondary" text="Exportar Excel" />
          </children>
       </HBox>
    </top>
@@ -63,17 +62,6 @@
                               </TableView>
                               <HBox alignment="CENTER_LEFT" spacing="4.0">
                                  <children>
-                                    <Button mnemonicParsing="false" styleClass="pagination-button" text="«" />
-                                    <Button mnemonicParsing="false" styleClass="pagination-button" text="‹" />
-                                    <Button mnemonicParsing="false" styleClass="pagination-active" text="1" />
-                                    <Button mnemonicParsing="false" styleClass="pagination-button" text="2" />
-                                    <Button mnemonicParsing="false" styleClass="pagination-button" text="3" />
-                                    <Button mnemonicParsing="false" styleClass="pagination-button" text="4" />
-                                    <Button mnemonicParsing="false" styleClass="pagination-button" text="5" />
-                                    <Button mnemonicParsing="false" styleClass="pagination-button" text="6" />
-                                    <Button mnemonicParsing="false" styleClass="pagination-button" text="8" />
-                                    <Button mnemonicParsing="false" styleClass="pagination-button" text="›" />
-                                    <Button mnemonicParsing="false" styleClass="pagination-button" text="»" />
                                     <Region HBox.hgrow="ALWAYS" />
                                     <Label fx:id="lblTotalRegistros" text="Registros totales: 0" styleClass="records-label" />
                                  </children>

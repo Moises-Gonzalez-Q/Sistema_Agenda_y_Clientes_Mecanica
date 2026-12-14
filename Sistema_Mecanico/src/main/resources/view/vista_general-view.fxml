@@ -27,7 +27,7 @@
                   <Label styleClass="general-breadcrumb-current" text="Vista General" />
                   <Region HBox.hgrow="ALWAYS" />
                   <Button fx:id="btnNotificaciones" mnemonicParsing="false" styleClass="general-notification-button" text="🔔" />
-                  <Label fx:id="lblUsuarioGeneral" styleClass="general-user-label" text="Admin - Juan Pérez" />
+                  <Label fx:id="lblUsuarioGeneral" styleClass="general-user-label" text="—" />
                </children>
                <padding>
                   <Insets bottom="10.0" left="16.0" right="16.0" top="10.0" />
@@ -58,7 +58,7 @@
                                     <VBox spacing="2.0">
                                        <children>
                                           <Label styleClass="general-kpi-title" text="Clientes Activos" />
-                                          <Label fx:id="lblClientesActivos" styleClass="general-kpi-value" text="142" />
+                                          <Label fx:id="lblClientesActivos" styleClass="general-kpi-value" text="0" />
                                        </children>
                                     </VBox>
                                  </children>
@@ -80,7 +80,7 @@
                                     <VBox spacing="2.0">
                                        <children>
                                           <Label styleClass="general-kpi-title" text="Vehículos en Taller" />
-                                          <Label fx:id="lblVehiculosTaller" styleClass="general-kpi-value" text="28" />
+                                          <Label fx:id="lblVehiculosTaller" styleClass="general-kpi-value" text="0" />
                                        </children>
                                     </VBox>
                                  </children>
@@ -102,7 +102,7 @@
                                     <VBox spacing="2.0">
                                        <children>
                                           <Label styleClass="general-kpi-title" text="Servicios Hoy" />
-                                          <Label fx:id="lblServiciosHoy" styleClass="general-kpi-value" text="12" />
+                                          <Label fx:id="lblServiciosHoy" styleClass="general-kpi-value" text="0" />
                                        </children>
                                     </VBox>
                                  </children>
@@ -124,7 +124,7 @@
                                     <VBox spacing="2.0">
                                        <children>
                                           <Label styleClass="general-kpi-title" text="Ingresos del Mes" />
-                                          <Label fx:id="lblIngresosMes" styleClass="general-kpi-value" text="\$15,420" />
+                                          <Label fx:id="lblIngresosMes" styleClass="general-kpi-value" text="\$0" />
                                        </children>
                                     </VBox>
                                  </children>
@@ -159,43 +159,44 @@
                         <VBox maxWidth="1.7976931348623157E308" prefWidth="500.0" spacing="8.0" styleClass="general-card" HBox.hgrow="ALWAYS">
                            <children>
                               <Label styleClass="general-card-title" text="Próximas Citas" />
-                              <VBox spacing="6.0" styleClass="general-appointments">
-                                 <children>
-                                    <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="general-appointment-row">
-                                       <children>
-                                          <VBox spacing="2.0" HBox.hgrow="ALWAYS">
-                                             <children>
-                                                <Label styleClass="general-appointment-title" text="Próxima cita 1" />
-                                                <Label styleClass="general-appointment-subtitle" text="Admin - Juan Pérez" />
-                                             </children>
-                                          </VBox>
-                                          <Label styleClass="general-status-waiting" text="En Espera" />
-                                       </children>
-                                    </HBox>
-                                    <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="general-appointment-row">
-                                       <children>
-                                          <VBox spacing="2.0" HBox.hgrow="ALWAYS">
-                                             <children>
-                                                <Label styleClass="general-appointment-title" text="Próxima cita 2" />
-                                                <Label styleClass="general-appointment-subtitle" text="Admin - Juan Pérez" />
-                                             </children>
-                                          </VBox>
-                                          <Label styleClass="general-status-diagnostic" text="En Diagnóstico" />
-                                       </children>
-                                    </HBox>
-                                    <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="general-appointment-row">
-                                       <children>
-                                          <VBox spacing="2.0" HBox.hgrow="ALWAYS">
-                                             <children>
-                                                <Label styleClass="general-appointment-title" text="Próxima cita 3" />
-                                                <Label styleClass="general-appointment-subtitle" text="Admin - Juan Pérez" />
-                                             </children>
-                                          </VBox>
-                                          <Label styleClass="general-status-ready" text="Listo" />
-                                       </children>
-                                    </HBox>
-                                 </children>
-                              </VBox>
+                               <VBox spacing="6.0" styleClass="general-appointments">
+                                  <children>
+                                     <HBox fx:id="vbCita1" alignment="CENTER_LEFT" spacing="8.0" styleClass="general-appointment-row">
+                                        <children>
+                                           <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                                              <children>
+                                                 <Label fx:id="lblCita1Titulo" styleClass="general-appointment-title" text="—" />
+                                                 <Label fx:id="lblCita1Sub" styleClass="general-appointment-subtitle" text="—" />
+                                              </children>
+                                           </VBox>
+                                           <Label fx:id="lblCita1Estado" styleClass="general-status-waiting" text="—" />
+                                        </children>
+                                     </HBox>
+                                     <HBox fx:id="vbCita2" alignment="CENTER_LEFT" spacing="8.0" styleClass="general-appointment-row">
+                                        <children>
+                                           <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                                              <children>
+                                                 <Label fx:id="lblCita2Titulo" styleClass="general-appointment-title" text="—" />
+                                                 <Label fx:id="lblCita2Sub" styleClass="general-appointment-subtitle" text="—" />
+                                              </children>
+                                           </VBox>
+                                           <Label fx:id="lblCita2Estado" styleClass="general-status-diagnostic" text="—" />
+                                        </children>
+                                     </HBox>
+                                     <HBox fx:id="vbCita3" alignment="CENTER_LEFT" spacing="8.0" styleClass="general-appointment-row">
+                                        <children>
+                                           <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                                              <children>
+                                                 <Label fx:id="lblCita3Titulo" styleClass="general-appointment-title" text="—" />
+                                                 <Label fx:id="lblCita3Sub" styleClass="general-appointment-subtitle" text="—" />
+                                              </children>
+                                           </VBox>
+                                           <Label fx:id="lblCita3Estado" styleClass="general-status-ready" text="—" />
+                                        </children>
+                                     </HBox>
+                                     <Label fx:id="lblSinCitas" styleClass="general-appointment-subtitle" text="Sin citas próximas" visible="false" managed="false" />
+                                  </children>
+                               </VBox>
                            </children>
                            <padding>
                               <Insets bottom="12.0" left="14.0" right="14.0" top="12.0" />

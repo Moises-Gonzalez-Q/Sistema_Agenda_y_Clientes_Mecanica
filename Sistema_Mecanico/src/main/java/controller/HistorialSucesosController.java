@@ -19,17 +19,12 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
-import javafx.stage.FileChooser;
 import javafx.util.Duration;
 import model.login.GestorSesion;
 import model.login.SesionUsuario;
 import model.mainmodels.EventoHistorial;
 import model.mainmodels.NivelEvento;
 
-import java.io.BufferedWriter;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.OffsetDateTime;
@@ -88,9 +83,6 @@ public class HistorialSucesosController {
 
     @FXML
     private TextField tfRangoFechas;
-
-    @FXML
-    private Button btnExportarLog;
 
     @FXML
     private Button btnLimpiarFiltros;
@@ -256,7 +248,6 @@ public class HistorialSucesosController {
     }
 
     private void configurarAcciones() {
-        btnExportarLog.setOnAction(evento -> exportarCsv());
         btnLimpiarFiltros.setOnAction(evento -> limpiarFiltros());
         hlVerRegistroCompleto.setOnAction(evento -> verRegistroCompleto());
     }
@@ -489,60 +480,6 @@ public class HistorialSucesosController {
     // ---------------------------------------------------------------------
     // Exportación y registro completo
     // ---------------------------------------------------------------------
-
-    private void exportarCsv() {
-        if (eventos.isEmpty()) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Sin sucesos",
-                    "No hay sucesos para exportar con los filtros actuales.");
-            return;
-        }
-
-        FileChooser selector = new FileChooser();
-        selector.setTitle("Exportar historial de sucesos");
-        selector.getExtensionFilters().add(
-                new FileChooser.ExtensionFilter("Archivo CSV", "*.csv"));
-        selector.setInitialFileName("historial_sucesos.csv");
-
-        java.io.File archivo = tvHistorial.getScene() == null
-                ? selector.showSaveDialog(null)
-                : selector.showSaveDialog(
-                        tvHistorial.getScene().getWindow());
-
-        if (archivo == null) {
-            return;
-        }
-
-        try (BufferedWriter escritor = Files.newBufferedWriter(
-                archivo.toPath(), StandardCharsets.UTF_8)) {
-            escritor.write("Fecha y hora,Nivel,Usuario,Accion,Entidad,"
-                    + "ID afectado,Detalle");
-            escritor.newLine();
-
-            for (EventoHistorial evento : eventos) {
-                escritor.write(csv(formatearFechaHora(evento.getFechaHora())));
-                escritor.write(",");
-                escritor.write(csv(evento.getNivel()));
-                escritor.write(",");
-                escritor.write(csv(evento.getNombreUsuario()));
-                escritor.write(",");
-                escritor.write(csv(formatearAccion(evento.getNombreAccion())));
-                escritor.write(",");
-                escritor.write(csv(formatearEntidad(evento.getEntidad())));
-                escritor.write(",");
-                escritor.write(csv(String.valueOf(evento.getIdEntidad())));
-                escritor.write(",");
-                escritor.write(csv(evento.getDetalle()));
-                escritor.newLine();
-            }
-
-            mostrarAlerta(Alert.AlertType.INFORMATION, "Exportación completa",
-                    "El historial se exportó correctamente.");
-        } catch (IOException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error al exportar",
-                    "No se pudo escribir el archivo CSV.");
-            e.printStackTrace();
-        }
-    }
 
     private void verRegistroCompleto() {
         if (eventoSeleccionado == null) {

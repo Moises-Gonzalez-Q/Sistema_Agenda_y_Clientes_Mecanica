@@ -168,7 +168,6 @@
             <TextField fx:id="tfBuscarVehiculo" prefWidth="280.0" promptText="Buscar por Patente, Marca, Modelo, Cliente..." styleClass="search-field" />
             <Button fx:id="btnRegistrarVehiculo" mnemonicParsing="false" styleClass="button-primary" text="+  Registrar Vehículo" />
             <Button fx:id="btnHistorialTecnico" mnemonicParsing="false" styleClass="button-secondary" text="Historial Técnico" />
-            <Button fx:id="btnImprimirFicha" mnemonicParsing="false" styleClass="button-secondary" text="Imprimir Ficha" />
          </children>
       </HBox>
    </top>
@@ -188,7 +187,7 @@
                         <VBox spacing="1.0">
                            <children>
                               <Label text="Total Vehículos" styleClass="vehicle-stat-label" />
-                              <Label fx:id="lblTotalVehiculos" text="184" styleClass="vehicle-stat-value" />
+                              <Label fx:id="lblTotalVehiculos" text="0" styleClass="vehicle-stat-value" />
                            </children>
                         </VBox>
                      </children>
@@ -199,7 +198,7 @@
                         <VBox spacing="1.0">
                            <children>
                               <Label text="En Taller" styleClass="vehicle-stat-label" />
-                              <Label fx:id="lblEnTaller" text="22" styleClass="vehicle-stat-value" />
+                              <Label fx:id="lblEnTaller" text="0" styleClass="vehicle-stat-value" />
                            </children>
                         </VBox>
                      </children>
@@ -210,7 +209,7 @@
                         <VBox spacing="1.0">
                            <children>
                               <Label text="Listos para Entrega" styleClass="vehicle-stat-label" />
-                              <Label fx:id="lblListosEntrega" text="7" styleClass="vehicle-stat-value" />
+                              <Label fx:id="lblListosEntrega" text="0" styleClass="vehicle-stat-value" />
                            </children>
                         </VBox>
                      </children>
@@ -221,7 +220,7 @@
                         <VBox spacing="1.0">
                            <children>
                               <Label text="En Espera" styleClass="vehicle-stat-label" />
-                              <Label fx:id="lblEnEspera" text="11" styleClass="vehicle-stat-value" />
+                              <Label fx:id="lblEnEspera" text="0" styleClass="vehicle-stat-value" />
                            </children>
                         </VBox>
                      </children>
@@ -253,15 +252,8 @@
                         </TableView>
                         <HBox alignment="CENTER_LEFT" spacing="4.0">
                            <children>
-                              <Label text="Total registros" styleClass="records-label" />
+                              <Label fx:id="lblTotalRegistros" text="Total registros: 0" styleClass="records-label" />
                               <Region HBox.hgrow="ALWAYS" />
-                              <Button mnemonicParsing="false" styleClass="pagination-button" text="«" />
-                              <Button mnemonicParsing="false" styleClass="pagination-button" text="‹" />
-                              <Button mnemonicParsing="false" styleClass="pagination-active" text="1" />
-                              <Button mnemonicParsing="false" styleClass="pagination-button" text="2" />
-                              <Label text="de 2" styleClass="text-muted-xs" />
-                              <Button mnemonicParsing="false" styleClass="pagination-button" text="›" />
-                              <Button mnemonicParsing="false" styleClass="pagination-button" text="»" />
                            </children>
                         </HBox>
                      </children>
@@ -284,18 +276,8 @@
                               <ColumnConstraints hgrow="ALWAYS" />
                            </columnConstraints>
                            <children>
-                              <Label text="VIN:" styleClass="detail-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                              <Label fx:id="lblFichaVin" maxWidth="1.7976931348623157E308" text="—" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                              <Label text="Motor:" styleClass="detail-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                              <Label fx:id="lblFichaMotor" maxWidth="1.7976931348623157E308" text="—" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                              <Label text="Chasis:" styleClass="detail-label" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                              <Label fx:id="lblFichaChasis" maxWidth="1.7976931348623157E308" text="—" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                              <Label text="Seguro:" styleClass="detail-label" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                              <Label fx:id="lblFichaSeguro" maxWidth="1.7976931348623157E308" text="—" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                              <Label text="Fecha compra:" styleClass="detail-label" GridPane.columnIndex="0" GridPane.rowIndex="4" />
-                              <Label fx:id="lblFichaFechaCompra" maxWidth="1.7976931348623157E308" text="—" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                               <Label text="Último servicio:" styleClass="detail-label" GridPane.columnIndex="0" GridPane.rowIndex="5" />
-                              <Label fx:id="lblFichaUltimoServicio" maxWidth="1.7976931348623157E308" text="—" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                              <Label fx:id="lblFichaUltimoServicio" maxWidth="1.7976931348623157E308" text="—" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="0" />
                            </children>
                         </GridPane>
                         <Region VBox.vgrow="ALWAYS" />

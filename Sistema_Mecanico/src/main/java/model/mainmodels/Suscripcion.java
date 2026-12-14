@@ -8,9 +8,6 @@ import java.util.List;
 
 public class Suscripcion {
 
-    /** Duración del período de prueba. Cambiar este valor para producción. */
-    public static final int DURACION_PRUEBA_MINUTOS = 30;
-
     private long idSuscripcion;
     private long idEmpresa;
     private PlanSuscripcion plan;
@@ -65,8 +62,12 @@ public class Suscripcion {
         return Math.max(dias, 0);
     }
 
+    /** Fin del período según {@code fecha_fin}; no depende de una duración fija. */
     public OffsetDateTime getFechaHoraFin() {
-        return creadoEn == null ? null : creadoEn.plusMinutes(DURACION_PRUEBA_MINUTOS);
+        return fechaFin == null
+                ? null
+                : fechaFin.plusDays(1).atStartOfDay()
+                    .atOffset(java.time.ZoneOffset.UTC);
     }
 
     public long getMinutosRestantes() {
@@ -77,12 +78,12 @@ public class Suscripcion {
     }
 
     public boolean estaVigente() {
-        if (estado == null || !estado.esActiva() || creadoEn == null) {
+        if (estado == null || !estado.esActiva()
+                || fechaInicio == null || fechaFin == null) {
             return false;
         }
-        OffsetDateTime ahora = OffsetDateTime.now();
-        OffsetDateTime fin = getFechaHoraFin();
-        return !ahora.isBefore(creadoEn) && ahora.isBefore(fin);
+        LocalDate hoy = LocalDate.now();
+        return !hoy.isBefore(fechaInicio) && !hoy.isAfter(fechaFin);
     }
 
     public boolean estaActiva() {
@@ -122,12 +123,12 @@ public class Suscripcion {
     }
 
     public double getProgresoPeriodo() {
-        if (creadoEn == null) return 0;
-        OffsetDateTime ahora = OffsetDateTime.now();
-        OffsetDateTime fin = getFechaHoraFin();
-        long total = java.time.Duration.between(creadoEn, fin).toMillis();
-        long transcurrido = java.time.Duration.between(creadoEn, ahora).toMillis();
-        double progreso = total <= 0 ? 0 : (double) transcurrido / total;
+        if (fechaInicio == null || fechaFin == null) return 0;
+        long total = java.time.temporal.ChronoUnit.DAYS.between(fechaInicio, fechaFin);
+        if (total <= 0) return estaVigente() ? 1 : 0;
+        long transcurrido = java.time.temporal.ChronoUnit.DAYS.between(
+                fechaInicio, LocalDate.now());
+        double progreso = (double) transcurrido / total;
         return Math.max(0, Math.min(1, progreso));
     }
 

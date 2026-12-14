@@ -5,11 +5,6 @@ import java.time.OffsetDateTime;
 
 public class SesionUsuario {
 
-    // Constantes alineadas con la tabla estado_empresa en PostgreSQL
-    public static final long ESTADO_NUEVO = 1L;
-    public static final long ESTADO_ACTIVO = 2L;
-    public static final long ESTADO_IMPAGO = 3L;
-
     private final long idUsuario;
     private final String nombreUsuario;
     private final long idEmpresa;
@@ -40,21 +35,13 @@ public class SesionUsuario {
     public LocalDate getFechaUltimoPago() { return fechaUltimoPago; }
     public OffsetDateTime getHoraUltimoPago() { return horaUltimoPago; }
 
-    public boolean esEmpresaNueva() {
-        return this.estadoEmpresa == ESTADO_NUEVO;
-    }
-
-    public boolean esEmpresaActiva() {
-        return this.estadoEmpresa == ESTADO_ACTIVO;
-    }
-
-    public boolean esEmpresaImpaga() {
-        return this.estadoEmpresa == ESTADO_IMPAGO;
-    }
-
-    // Las empresas en estado nuevo, activo o impago pueden ingresar al sistema.
+    /**
+     * Las empresas con un estado configurado en el catálogo pueden ingresar.
+     * El catálogo {@code estado_empresa} es la fuente de verdad; el valor 0
+     * significa que la empresa no tiene estado asignado.
+     */
     public boolean tieneAccesoAlSistema() {
-        return esEmpresaNueva() || esEmpresaActiva() || esEmpresaImpaga();
+        return this.estadoEmpresa > 0;
     }
 
     /**
@@ -68,8 +55,4 @@ public class SesionUsuario {
         this.horaUltimoPago = horaUltimoPago;
     }
 
-    // Actualiza el estado en memoria después de confirmar el pago en la BD.
-    public void registrarPagoEnSesion(LocalDate fechaPago, OffsetDateTime horaPago) {
-        refrescar(ESTADO_ACTIVO, fechaPago, horaPago);
-    }
 }

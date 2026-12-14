@@ -24,7 +24,7 @@
                </children>
             </VBox>
             <Region HBox.hgrow="ALWAYS" />
-            <Label fx:id="lblEstadoSuscripcion" text="Estado: ACTIVO - Plan Premium" styleClass="subscription-status-badge" />
+            <Label fx:id="lblEstadoSuscripcion" text="Estado: —" styleClass="subscription-status-badge" />
          </children>
       </HBox>
    </top>
@@ -40,87 +40,30 @@
                         <VBox spacing="3.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label text="Tu Suscripción Actual" styleClass="subscription-hero-title" />
-                              <Label fx:id="lblPlanActual" text="Plan Actual: Premium Taller Pro" styleClass="subscription-hero-text" />
-                              <Label fx:id="lblProximoPago" text="Próximo Pago: 15 de Octubre, 2026 (&#36;49.90 / mes)" styleClass="subscription-hero-text" />
-                              <Label fx:id="lblMetodoPago" text="Método de Pago: Visa terminada en **** 4321" styleClass="subscription-hero-text" />
-                              <Label fx:id="lblDiasRestantes" text="Días restantes: 35 días" styleClass="subscription-hero-text" />
+                              <Label fx:id="lblPlanActual" text="Plan Actual: —" styleClass="subscription-hero-text" />
+                              <Label fx:id="lblProximoPago" text="Próximo Pago: —" styleClass="subscription-hero-text" />
+                              <Label fx:id="lblMetodoPago" text="Método de Pago: —" styleClass="subscription-hero-text" />
+                              <Label fx:id="lblDiasRestantes" text="Días restantes: —" styleClass="subscription-hero-text" />
                               <HBox spacing="8.0" styleClass="subscription-hero-actions">
                                  <children>
                                     <Button fx:id="btnPagarSuscripcion" mnemonicParsing="false" styleClass="hero-button-primary" text="Pagar Suscripción" />
                                     <Button fx:id="btnActualizarPlan" mnemonicParsing="false" styleClass="hero-button-light" text="Actualizar Plan" />
                                     <Button fx:id="btnCambiarMetodoPago" mnemonicParsing="false" styleClass="hero-button-ghost" text="Cambiar Método de Pago" />
-                                    <Button fx:id="btnDescargarFacturas" mnemonicParsing="false" styleClass="hero-button-ghost" text="Descargar Facturas" />
                                  </children>
                               </HBox>
                            </children>
                         </VBox>
                         <VBox alignment="CENTER_RIGHT" prefWidth="320.0" spacing="8.0">
                            <children>
-                              <ProgressIndicator fx:id="piSuscripcion" prefHeight="66.0" prefWidth="66.0" progress="0.53" styleClass="subscription-progress-indicator" />
-                              <ProgressBar fx:id="pbSuscripcion" prefHeight="8.0" prefWidth="300.0" progress="0.53" styleClass="subscription-progress-bar" />
-                              <Label fx:id="lblMetricas" text="Usuarios: 8/15  |  Sucursales: 1/3  |  Facturas este mes: 342/1000" styleClass="subscription-metrics" wrapText="true" />
+                              <ProgressIndicator fx:id="piSuscripcion" prefHeight="66.0" prefWidth="66.0" progress="0.0" styleClass="subscription-progress-indicator" />
+                              <ProgressBar fx:id="pbSuscripcion" prefHeight="8.0" prefWidth="300.0" progress="0.0" styleClass="subscription-progress-bar" />
+                              <Label fx:id="lblMetricas" text="Usuarios: —  |  Facturas este mes: 0" styleClass="subscription-metrics" wrapText="true" />
                            </children>
                         </VBox>
                      </children>
                   </HBox>
 
-                  <HBox spacing="16.0" styleClass="subscription-plans-row">
-                     <children>
-                        <VBox maxHeight="1.7976931348623157E308" spacing="6.0" styleClass="card" HBox.hgrow="ALWAYS">
-                           <children>
-                              <Label text="Plan Básico" styleClass="subscription-plan-title" />
-                              <Label text="✓  1 usuario" styleClass="subscription-plan-feature" />
-                              <Label text="✓  50 vehículos" styleClass="subscription-plan-feature" />
-                              <Region VBox.vgrow="ALWAYS" />
-                              <HBox alignment="BASELINE_LEFT" spacing="2.0">
-                                 <children>
-                                    <Label text=" &#36;19.90" styleClass="subscription-plan-price" />
-                                    <Label text="/mes" styleClass="subscription-plan-period" />
-                                 </children>
-                              </HBox>
-                           </children>
-                        </VBox>
-
-                        <VBox maxHeight="1.7976931348623157E308" spacing="6.0" styleClass="subscription-plan-card-active" HBox.hgrow="ALWAYS">
-                           <children>
-                              <HBox alignment="CENTER_LEFT" spacing="8.0">
-                                 <children>
-                                    <Label text="Plan Premium" styleClass="subscription-plan-title" />
-                                    <Region HBox.hgrow="ALWAYS" />
-                                    <Label fx:id="lblBadgePlanActual" text="TU PLAN ACTUAL" styleClass="subscription-plan-badge" />
-                                 </children>
-                              </HBox>
-                              <Label text="✓  Hasta 15 usuarios" styleClass="subscription-plan-feature" />
-                              <Label text="✓  Vehículos ilimitados" styleClass="subscription-plan-feature" />
-                              <Label text="✓  Reportes avanzados" styleClass="subscription-plan-feature" />
-                              <Region VBox.vgrow="ALWAYS" />
-                              <HBox alignment="BASELINE_LEFT" spacing="2.0">
-                                 <children>
-                                    <Label text=" &#36;49.90" styleClass="subscription-plan-price" />
-                                    <Label text="/mes" styleClass="subscription-plan-period" />
-                                 </children>
-                              </HBox>
-                           </children>
-                        </VBox>
-
-                        <VBox maxHeight="1.7976931348623157E308" spacing="6.0" styleClass="card" HBox.hgrow="ALWAYS">
-                           <children>
-                              <Label text="Plan Enterprise" styleClass="subscription-plan-title" />
-                              <Label text="✓  Usuarios ilimitados" styleClass="subscription-plan-feature" />
-                              <Label text="✓  Multi-sucursal" styleClass="subscription-plan-feature" />
-                              <Label text="✓  API" styleClass="subscription-plan-feature" />
-                              <Label text="✓  Soporte 24/7" styleClass="subscription-plan-feature" />
-                              <Region VBox.vgrow="ALWAYS" />
-                              <HBox alignment="BASELINE_LEFT" spacing="2.0">
-                                 <children>
-                                    <Label text=" &#36;99.90" styleClass="subscription-plan-price" />
-                                    <Label text="/mes" styleClass="subscription-plan-period" />
-                                 </children>
-                              </HBox>
-                           </children>
-                        </VBox>
-                     </children>
-                  </HBox>
+                  <HBox fx:id="hbPlanes" spacing="16.0" styleClass="subscription-plans-row" />
 
                   <VBox spacing="8.0" styleClass="card">
                      <children>
@@ -132,7 +75,6 @@
                               <TableColumn fx:id="colPlan" prefWidth="170.0" text="Plan" />
                               <TableColumn fx:id="colMonto" prefWidth="90.0" text="Monto" />
                               <TableColumn fx:id="colEstado" prefWidth="90.0" text="Estado" />
-                              <TableColumn fx:id="colAcciones" prefWidth="120.0" text="Acciones" />
                            </columns>
                            <placeholder>
                               <VBox alignment="CENTER" spacing="4.0">

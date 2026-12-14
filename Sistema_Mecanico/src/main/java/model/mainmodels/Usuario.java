@@ -8,8 +8,7 @@ import java.time.OffsetDateTime;
  * <p>El {@code id_usuario} lo genera la base de datos y la contraseña no forma
  * parte del objeto: se entrega por separado al DAO para no transportar hashes.
  * Los campos {@code nombreEmpresa} y {@code estadoEmpresa} se completan con
- * JOIN. {@code ultimoAcceso} todavía no existe como columna en la tabla y queda
- * en {@code null}.</p>
+ * JOIN.</p>
  */
 public class Usuario {
 
@@ -24,7 +23,6 @@ public class Usuario {
     // Datos de apoyo para la vista (solo lectura, se completan con JOIN).
     private String nombreEmpresa;
     private String estadoEmpresa;
-    private OffsetDateTime ultimoAcceso;
 
     public Usuario() {
     }
@@ -39,7 +37,6 @@ public class Usuario {
 
     public String getNombreEmpresa() { return nombreEmpresa; }
     public String getEstadoEmpresa() { return estadoEmpresa; }
-    public OffsetDateTime getUltimoAcceso() { return ultimoAcceso; }
 
     public void setIdUsuario(long idUsuario) { this.idUsuario = idUsuario; }
     public void setNombreUsuario(String nombreUsuario) {
@@ -56,9 +53,6 @@ public class Usuario {
     }
     public void setEstadoEmpresa(String estadoEmpresa) {
         this.estadoEmpresa = estadoEmpresa;
-    }
-    public void setUltimoAcceso(OffsetDateTime ultimoAcceso) {
-        this.ultimoAcceso = ultimoAcceso;
     }
 
     /**

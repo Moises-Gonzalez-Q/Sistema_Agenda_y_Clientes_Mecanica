@@ -1,5 +1,7 @@
 package model.mainmodels;
 
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,6 +15,8 @@ public class Cliente {
     private String direccion;
     private String rut;
     private boolean activo = true;
+    private LocalDate ultimaVisita;
+    private OffsetDateTime creadoEn;
     private List<Automovil> automoviles = new ArrayList<>();
 
     public Cliente() {
@@ -35,6 +39,8 @@ public class Cliente {
     public String getDireccion() { return direccion; }
     public String getRut() { return rut; }
     public boolean isActivo() { return activo; }
+    public LocalDate getUltimaVisita() { return ultimaVisita; }
+    public OffsetDateTime getCreadoEn() { return creadoEn; }
     public List<Automovil> getAutomoviles() { return automoviles; }
     public int getVehiculosAsociados() { return automoviles.size(); }
 
@@ -46,6 +52,8 @@ public class Cliente {
     public void setDireccion(String direccion) { this.direccion = direccion; }
     public void setRut(String rut) { this.rut = rut; }
     public void setActivo(boolean activo) { this.activo = activo; }
+    public void setUltimaVisita(LocalDate ultimaVisita) { this.ultimaVisita = ultimaVisita; }
+    public void setCreadoEn(OffsetDateTime creadoEn) { this.creadoEn = creadoEn; }
     public void setAutomoviles(List<Automovil> automoviles) {
         this.automoviles = automoviles == null ? new ArrayList<>() : automoviles;
     }

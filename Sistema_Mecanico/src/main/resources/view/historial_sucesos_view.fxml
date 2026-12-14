@@ -37,7 +37,6 @@
                      <children>
                         <TextField fx:id="tfFiltroSucesos" prefWidth="135.0" promptText="Filtrar sucesos..." styleClass="history-search-field" />
                         <TextField fx:id="tfRangoFechas" prefWidth="255.0" promptText="Desde: DD/MM/AAAA - Hasta: DD/MM/AAAA" styleClass="history-date-range-field" />
-                        <Button fx:id="btnExportarLog" mnemonicParsing="false" prefWidth="125.0" styleClass="history-secondary-button" text="Exportar Log (CSV)" />
                         <Button fx:id="btnLimpiarFiltros" mnemonicParsing="false" prefWidth="100.0" styleClass="history-secondary-button" text="Limpiar Filtros" />
                      </children>
                   </FlowPane>

@@ -20,7 +20,7 @@ public class EstadoSuscripcion {
     public boolean esActiva() {
         if (nombreEstado == null) return false;
         String normalizado = nombreEstado.trim().toLowerCase();
-        return normalizado.contains("activ") || normalizado.contains("vigente");
+        return "activa".equals(normalizado) || "vigente".equals(normalizado);
     }
 
     @Override

@@ -20,7 +20,7 @@ import java.util.Locale;
  * insertan los DAOs de cada módulo dentro de sus transacciones, no esta vista.
  * Por eso este DAO solo expone consultas y filtros.</p>
  *
- * <p>La tabla no tiene columna de nivel ni de IP, User-Agent o metadatos. El
+ * <p>La tabla no tiene columna de nivel. El
  * nivel se deduce del nombre de la acción ({@link NivelEvento}) y se filtra en
  * memoria; los otros tres campos quedan en {@code null} hasta que se agreguen
  * al esquema.</p>

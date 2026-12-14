@@ -11,6 +11,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Types;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -59,6 +60,13 @@ public class VehiculoJdbcDAO {
 
     private static final String SQL_ELIMINAR =
             "UPDATE vehiculo SET activo = false WHERE id_vehiculo = ? AND activo = true";
+
+    private static final String SQL_ULTIMO_SERVICIO =
+            "SELECT max(ot.fecha_ingreso) " +
+            "FROM orden_trabajo ot " +
+            "INNER JOIN vehiculo v ON v.id_vehiculo = ot.id_vehiculo " +
+            "INNER JOIN cliente c ON c.id_cliente = v.id_cliente " +
+            "WHERE ot.id_vehiculo = ? AND c.id_empresa = ?";
 
     private static final String SQL_VALIDAR_MARCA_MODELO =
             "SELECT 1 FROM marca m " +
@@ -121,6 +129,33 @@ public class VehiculoJdbcDAO {
 
         List<Automovil> automoviles = consultar(SQL_BUSCAR_POR_ID, idVehiculo);
         return automoviles.isEmpty() ? null : automoviles.get(0);
+    }
+
+    public LocalDate ultimoServicio(long idVehiculo, long idEmpresa) {
+        if (idVehiculo <= 0) {
+            throw new IllegalArgumentException("El id_vehiculo debe ser mayor que cero.");
+        }
+        if (idEmpresa <= 0) {
+            throw new IllegalArgumentException("El id_empresa debe ser mayor que cero.");
+        }
+
+        try (Connection conexion = ConexionBD.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(SQL_ULTIMO_SERVICIO)) {
+
+            ps.setLong(1, idVehiculo);
+            ps.setLong(2, idEmpresa);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    return null;
+                }
+                Date fecha = rs.getDate(1);
+                return fecha == null ? null : fecha.toLocalDate();
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al consultar el último servicio", e);
+        }
     }
 
     public void validarMarcaModelo(long idMarca, long idModelo, boolean esAutomovil,
