@@ -311,8 +311,26 @@ public class VehiculoController {
 
         configurarComboClientes();
 
+        // El año es un ComboBox editable: sin converter, al escribir el valor
+        // llega como String y provoca ClassCastException al tratarlo como Integer.
+        cbAnioFabricacion.setConverter(new StringConverter<Integer>() {
+            @Override
+            public String toString(Integer anio) {
+                return anio == null ? "" : anio.toString();
+            }
+
+            @Override
+            public Integer fromString(String texto) {
+                return parsearEntero(texto);
+            }
+        });
+
         btnCancelarRegistroVehiculo.setOnAction(evento -> cerrarFormularioRegistroVehiculo());
-        btnGuardarVehiculo.setOnAction(evento -> guardarVehiculo());
+        btnGuardarVehiculo.setOnAction(evento -> {
+            // Revalida con el texto actual antes de intentar guardar.
+            actualizarEstadoBotonGuardar();
+            guardarVehiculo();
+        });
 
         rbClienteExistente.selectedProperty().addListener(
                 (observable, anterior, seleccionado) -> actualizarSeleccionCliente());
@@ -339,6 +357,12 @@ public class VehiculoController {
                 (observable, anterior, texto) -> actualizarEstadoBotonGuardar());
         tfKilometraje.textProperty().addListener(
                 (observable, anterior, texto) -> actualizarEstadoBotonGuardar());
+        tfKilometraje.focusedProperty().addListener(
+                (observable, anterior, enfocado) -> {
+                    if (!enfocado) {
+                        actualizarEstadoBotonGuardar();
+                    }
+                });
 
         cbAnioFabricacion.valueProperty().addListener(
                 (observable, anterior, valor) -> actualizarEstadoBotonGuardar());
@@ -373,6 +397,28 @@ public class VehiculoController {
 
             @Override
             public Cliente fromString(String texto) {
+                if (texto == null) {
+                    return null;
+                }
+
+                String valor = texto.trim();
+                if (valor.isEmpty()) {
+                    return null;
+                }
+
+                Cliente actual = cbClienteExistente.getValue();
+                if (actual != null && (valor.equals(textoCliente(actual))
+                        || valor.equalsIgnoreCase(actual.getNombre()))) {
+                    return actual;
+                }
+
+                for (Cliente cliente : clientesCombo) {
+                    if (valor.equals(textoCliente(cliente))
+                            || valor.equalsIgnoreCase(cliente.getNombre())) {
+                        return cliente;
+                    }
+                }
+
                 return null;
             }
         });
@@ -390,8 +436,8 @@ public class VehiculoController {
             }
 
             // No se limpia el valor seleccionado aquí: el texto del editor puede
-            // cambiar antes de que el ComboBox actualice su valor. La validación
-            // exige que el texto coincida con el cliente seleccionado.
+            // cambiar antes de que el ComboBox actualice su valor. La selección
+            // se confirma al perder el foco mediante fromString(...).
             String busqueda = valor.toLowerCase();
             clientesFiltradosCombo.setPredicate(cliente -> busqueda.isEmpty()
                     || contiene(cliente.getNombre(), busqueda)
@@ -444,6 +490,12 @@ public class VehiculoController {
             }
 
             DialogPane panelDialogo = dialogoRegistroVehiculo.getDialogPane();
+            panelDialogo.getStyleClass().add("form-dialog");
+            java.net.URL hojaEstilos = getClass().getResource(
+                    "/styles/comun/vistas-formularios.css");
+            if (hojaEstilos != null) {
+                panelDialogo.getStylesheets().add(hojaEstilos.toExternalForm());
+            }
             panelDialogo.setContent(popupRegistroVehiculo);
             panelDialogo.getButtonTypes().clear();
             panelDialogo.setPrefSize(820, 560);
@@ -528,10 +580,14 @@ public class VehiculoController {
         rbCombustion.setSelected(true);
         rbClienteExistente.setSelected(true);
 
-        marcas.clear();
+        // Limpia valores, selección e ítems para que al reabrir el popup no
+        // queden datos visuales de una apertura anterior.
+        cbMarca.setValue(null);
+        cbModelo.setValue(null);
         cbMarca.getSelectionModel().clearSelection();
-        modelos.clear();
         cbModelo.getSelectionModel().clearSelection();
+        marcas.clear();
+        modelos.clear();
         cbModelo.setDisable(true);
 
         actualizandoComboCliente = true;
@@ -553,6 +609,9 @@ public class VehiculoController {
 
         if (tipoAutomovil != null && tipoMoto != null && tipoAmbos != null) {
             cargarMarcasPorTipo();
+            cbMarca.setValue(null);
+            cbModelo.setValue(null);
+            cbModelo.setDisable(true);
         } else {
             cbMarca.setDisable(true);
             actualizarEstadoBotonGuardar();
@@ -632,7 +691,10 @@ public class VehiculoController {
 
     private void actualizarEstadoBotonGuardar() {
         String error = validarFormulario();
-        btnGuardarVehiculo.setDisable(error != null);
+
+        // El botón no se bloquea: al pulsarlo se vuelve a validar con el texto
+        // actual. Así un mensaje viejo no impide recuperar el formulario.
+        btnGuardarVehiculo.setDisable(false);
 
         if (lblAvisoCliente != null) {
             lblAvisoCliente.setText(error == null ? "Listo para guardar." : error);
@@ -664,7 +726,7 @@ public class VehiculoController {
 
         Integer kilometraje = parsearEntero(tfKilometraje.getText());
         if (kilometraje == null || kilometraje < 0) {
-            return "El kilometraje debe ser un número mayor o igual a 0.";
+            return "El kilometraje debe ser un número entero mayor o igual a 0 (ej. 45000 o 45.000).";
         }
 
         if (rbClienteExistente.isSelected()) {
@@ -697,7 +759,13 @@ public class VehiculoController {
         }
 
         String texto = cbClienteExistente.getEditor().getText();
-        return texto != null && textoCliente(seleccionado).equals(texto.trim());
+        if (texto == null || texto.isBlank()) {
+            return false;
+        }
+
+        String valor = texto.trim();
+        return valor.equals(textoCliente(seleccionado))
+                || valor.equalsIgnoreCase(seleccionado.getNombre());
     }
 
     private void guardarVehiculo() {
@@ -710,6 +778,7 @@ public class VehiculoController {
 
         String error = validarFormulario();
         if (error != null) {
+            actualizarEstadoBotonGuardar();
             mostrarAlerta(Alert.AlertType.WARNING, "Datos incompletos", error);
             return;
         }
@@ -736,13 +805,12 @@ public class VehiculoController {
                 clienteDAO.registrarClienteConAutomovil(cliente, automovil, sesion);
             }
 
-            cargarVehiculos();
-            cargarClientesExistentes();
+            // Cierra el formulario y refresca la lista inmediatamente al guardar,
+            // sin un diálogo de confirmación posterior que obligue a pulsar Aceptar.
             cerrarFormularioRegistroVehiculo();
             limpiarFormulario();
-
-            mostrarAlerta(Alert.AlertType.INFORMATION, "Vehículo registrado",
-                    "El vehículo " + automovil.patenteNormalizada() + " se registró correctamente.");
+            cargarVehiculos();
+            cargarClientesExistentes();
 
         } catch (IllegalArgumentException e) {
             mostrarAlerta(Alert.AlertType.WARNING, "Datos inválidos", e.getMessage());
@@ -795,9 +863,17 @@ public class VehiculoController {
     }
 
     private Integer obtenerAnio() {
-        Integer anio = cbAnioFabricacion.getValue();
-        if (anio != null) {
-            return anio;
+        // En un ComboBox editable, al escribir el valor puede llegar como
+        // String aunque el combo esté declarado como ComboBox<Integer>.
+        Object valor = cbAnioFabricacion.getValue();
+        if (valor instanceof Integer) {
+            return (Integer) valor;
+        }
+        if (valor instanceof String) {
+            Integer parseado = parsearEntero((String) valor);
+            if (parseado != null) {
+                return parseado;
+            }
         }
         return cbAnioFabricacion.getEditor() == null
                 ? null
@@ -805,11 +881,27 @@ public class VehiculoController {
     }
 
     private Integer parsearEntero(String texto) {
-        if (texto == null || texto.trim().isEmpty()) {
+        if (texto == null) {
             return null;
         }
+
+        String valor = texto.strip()
+                .replaceAll("[\\s\\p{Cf}]", "");
+
+        if (valor.isEmpty()) {
+            return null;
+        }
+
+        if (!valor.matches("\\d+")) {
+            // Acepta separadores de miles: 45.000, 45,000, 1.234.567.
+            if (!valor.matches("\\d{1,3}([.,]\\d{3})+")) {
+                return null;
+            }
+            valor = valor.replace(".", "").replace(",", "");
+        }
+
         try {
-            return Integer.valueOf(texto.trim());
+            return Integer.valueOf(valor);
         } catch (NumberFormatException e) {
             return null;
         }
@@ -963,6 +1055,13 @@ public class VehiculoController {
 
     private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
         Alert alerta = new Alert(tipo);
+        DialogPane panel = alerta.getDialogPane();
+        panel.getStyleClass().add("form-dialog");
+        java.net.URL hojaEstilos = getClass().getResource(
+                "/styles/comun/vistas-formularios.css");
+        if (hojaEstilos != null) {
+            panel.getStylesheets().add(hojaEstilos.toExternalForm());
+        }
         alerta.setTitle(titulo);
         alerta.setHeaderText(null);
         alerta.setContentText(mensaje);

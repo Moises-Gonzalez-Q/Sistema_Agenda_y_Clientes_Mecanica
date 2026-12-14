@@ -59,11 +59,14 @@
 .finance-primary-button {
     -fx-background-color: #4EA1AF;
     -fx-background-insets: 0;
-    -fx-background-radius: 6;
+    -fx-background-radius: 8;
+    -fx-border-color: #4EA1AF;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
     -fx-text-fill: #F8EFD3;
     -fx-font-size: 12px;
     -fx-font-weight: bold;
-    -fx-padding: 8 13;
+    -fx-padding: 8 14;
     -fx-cursor: hand;
     -fx-focus-color: transparent;
     -fx-faint-focus-color: transparent;
@@ -71,14 +74,17 @@
 
 .finance-primary-button:hover {
     -fx-background-color: #C0902E;
+    -fx-border-color: #C0902E;
 }
 
 .finance-primary-button:pressed {
     -fx-background-color: rgba(192, 144, 46, 0.78);
+    -fx-border-color: rgba(192, 144, 46, 0.78);
 }
 
 .finance-primary-button:focused {
     -fx-background-color: #C0902E;
+    -fx-border-color: #C0902E;
 }
 
 .finance-primary-button:disabled {
@@ -88,25 +94,26 @@
 .finance-secondary-button {
     -fx-background-color: transparent;
     -fx-background-insets: 0;
-    -fx-background-radius: 6;
-    -fx-border-color: rgba(192, 144, 46, 0.35);
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(192, 144, 46, 0.40);
     -fx-border-width: 1;
-    -fx-border-radius: 6;
+    -fx-border-radius: 8;
     -fx-text-fill: #F8EFD3;
     -fx-font-size: 12px;
-    -fx-padding: 8 13;
+    -fx-padding: 8 14;
     -fx-cursor: hand;
     -fx-focus-color: transparent;
     -fx-faint-focus-color: transparent;
 }
 
 .finance-secondary-button:hover {
-    -fx-background-color: rgba(78, 161, 175, 0.18);
-    -fx-border-color: rgba(192, 144, 46, 0.55);
+    -fx-background-color: #4EA1AF;
+    -fx-border-color: #4EA1AF;
 }
 
 .finance-secondary-button:pressed {
-    -fx-background-color: rgba(78, 161, 175, 0.30);
+    -fx-background-color: rgba(78, 161, 175, 0.70);
+    -fx-border-color: rgba(78, 161, 175, 0.70);
 }
 
 .finance-secondary-button:focused {

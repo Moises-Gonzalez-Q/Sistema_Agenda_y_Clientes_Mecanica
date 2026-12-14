@@ -9,6 +9,7 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
@@ -16,6 +17,7 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Dialog;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TableColumn;
@@ -636,7 +638,6 @@ public class AgendaController {
 
         Dialog<ButtonType> dialogo = new Dialog<>();
         dialogo.setTitle("Nueva Cita");
-        dialogo.setHeaderText("Registrar una cita enlazada a una orden");
         if (btnNuevaCita.getScene() != null) {
             dialogo.initOwner(btnNuevaCita.getScene().getWindow());
         }
@@ -644,8 +645,11 @@ public class AgendaController {
         ButtonType guardar = new ButtonType("Guardar", ButtonBar.ButtonData.OK_DONE);
         ButtonType cancelar = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
         dialogo.getDialogPane().getButtonTypes().addAll(guardar, cancelar);
-        dialogo.getDialogPane().setContent(formulario.contenido());
-        dialogo.getDialogPane().setPrefWidth(600.0);
+        dialogo.getDialogPane().setContent(formulario.contenido("Nueva Cita",
+                "Registra la cita y enlázala a una orden de trabajo."));
+        dialogo.getDialogPane().setPrefWidth(640.0);
+        aplicarEstiloDialogo(dialogo);
+        aplicarEstiloBotones(dialogo, guardar, cancelar);
 
         Button botonGuardar = (Button) dialogo.getDialogPane().lookupButton(guardar);
         botonGuardar.addEventFilter(ActionEvent.ACTION, evento -> {
@@ -911,6 +915,93 @@ public class AgendaController {
     }
 
     // ---------------------------------------------------------------------
+    // Estructura visual compartida de los diálogos de formulario
+    // ---------------------------------------------------------------------
+
+    private static VBox crearPopupFormulario(String titulo, String subtitulo,
+            double ancho, double altoViewport, VBox... secciones) {
+        Label lblTitulo = new Label(titulo);
+        lblTitulo.getStyleClass().add("page-title");
+
+        Label lblSubtitulo = new Label(subtitulo);
+        lblSubtitulo.getStyleClass().add("text-muted-sm");
+        lblSubtitulo.setWrapText(true);
+
+        VBox cabecera = new VBox(2.0, lblTitulo, lblSubtitulo);
+
+        VBox contenido = new VBox(12.0, secciones);
+        ScrollPane scroll = new ScrollPane(contenido);
+        scroll.setFitToWidth(true);
+        scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        // Mantiene visible la barra de botones del diálogo.
+        scroll.setPrefViewportHeight(altoViewport);
+        scroll.setMaxHeight(Double.MAX_VALUE);
+        scroll.getStyleClass().add("view-scroll");
+        VBox.setVgrow(scroll, Priority.ALWAYS);
+
+        VBox popup = new VBox(12.0, cabecera, scroll);
+        popup.getStyleClass().add("form-popup");
+        popup.setPrefWidth(ancho);
+        return popup;
+    }
+
+    private static VBox crearSeccionFormulario(String titulo, Node contenido) {
+        Label lblTitulo = new Label(titulo);
+        lblTitulo.getStyleClass().add("card-title");
+
+        VBox seccion = new VBox(10.0, lblTitulo, contenido);
+        seccion.getStyleClass().add("form-section");
+        return seccion;
+    }
+
+    private static Label etiquetaFormulario(String texto) {
+        Label etiqueta = new Label(texto);
+        etiqueta.getStyleClass().add("form-label");
+        return etiqueta;
+    }
+
+    private static GridPane crearGridFormulario() {
+        GridPane grid = new GridPane();
+        grid.setHgap(12.0);
+        grid.setVgap(10.0);
+        grid.setMaxWidth(Double.MAX_VALUE);
+
+        ColumnConstraints etiquetas = new ColumnConstraints();
+        etiquetas.setMinWidth(140.0);
+        etiquetas.setPrefWidth(140.0);
+        ColumnConstraints controles = new ColumnConstraints();
+        controles.setHgrow(Priority.ALWAYS);
+        grid.getColumnConstraints().addAll(etiquetas, controles);
+        return grid;
+    }
+
+    private static void aplicarEstiloDialogo(Dialog<?> dialogo) {
+        dialogo.setHeaderText(null);
+
+        DialogPane panel = dialogo.getDialogPane();
+        panel.getStyleClass().add("form-dialog");
+
+        var hoja = AgendaController.class.getResource(
+                "/styles/comun/vistas-formularios.css");
+        if (hoja != null) {
+            panel.getStylesheets().add(hoja.toExternalForm());
+        }
+    }
+
+    private static void aplicarEstiloBotones(Dialog<ButtonType> dialogo,
+            ButtonType principal, ButtonType cancelar) {
+        Button botonPrincipal = (Button) dialogo.getDialogPane().lookupButton(principal);
+        if (botonPrincipal != null) {
+            botonPrincipal.getStyleClass().add("button-primary");
+        }
+
+        Button botonCancelar = (Button) dialogo.getDialogPane().lookupButton(cancelar);
+        if (botonCancelar != null) {
+            botonCancelar.getStyleClass().add("button-secondary");
+        }
+    }
+
+    // ---------------------------------------------------------------------
     // Formulario de nueva cita
     // ---------------------------------------------------------------------
 
@@ -972,27 +1063,31 @@ public class AgendaController {
             motivo.setPromptText("Selecciona un motivo");
         }
 
-        private VBox contenido() {
-            GridPane grid = crearGrid();
-            grid.setPrefWidth(540.0);
+        private VBox contenido(String titulo, String subtitulo) {
+            GridPane general = crearGridFormulario();
+            general.addRow(0, etiquetaFormulario("Vehículo:"), vehiculo);
+            general.addRow(1, etiquetaFormulario("Orden:"), orden);
 
-            int fila = 0;
-            grid.addRow(fila++, new Label("Vehículo:"), vehiculo);
-            grid.addRow(fila++, new Label("Orden:"), orden);
-            grid.addRow(fila++, new Label("Fecha:"), fecha);
-            grid.addRow(fila++, new Label("Hora:"), hora);
-            grid.addRow(fila++, new Label("Estado:"), estado);
-            grid.addRow(fila, new Label("Motivo:"), motivo);
+            GridPane programacion = crearGridFormulario();
+            programacion.addRow(0, etiquetaFormulario("Fecha:"), fecha);
+            programacion.addRow(1, etiquetaFormulario("Hora:"), hora);
+            programacion.addRow(2, etiquetaFormulario("Estado:"), estado);
+            programacion.addRow(3, etiquetaFormulario("Motivo:"), motivo);
 
             for (var control : List.of(vehiculo, orden, fecha, hora, estado,
                     motivo)) {
+                control.getStyleClass().add("form-field");
                 control.setMaxWidth(Double.MAX_VALUE);
                 GridPane.setHgrow(control, Priority.ALWAYS);
             }
 
-            VBox contenido = new VBox(10.0, grid);
-            contenido.setPrefWidth(560.0);
-            return contenido;
+            VBox seccionGeneral = crearSeccionFormulario(
+                    "Vehículo y orden", general);
+            VBox seccionProgramacion = crearSeccionFormulario(
+                    "Programación de la cita", programacion);
+
+            return crearPopupFormulario(titulo, subtitulo,
+                    600.0, 400.0, seccionGeneral, seccionProgramacion);
         }
 
         private void actualizarOrdenes(Automovil vehiculoSeleccionado) {

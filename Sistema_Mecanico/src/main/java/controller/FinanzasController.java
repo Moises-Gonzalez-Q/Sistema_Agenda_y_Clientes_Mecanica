@@ -10,18 +10,20 @@ import javafx.fxml.FXML;
 import javafx.scene.chart.AreaChart;
 import javafx.scene.chart.CategoryAxis;
 import javafx.scene.chart.PieChart;
+import javafx.scene.Node;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
-import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Dialog;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.SeparatorMenuItem;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
@@ -608,17 +610,41 @@ public class FinanzasController {
 
     private void abrirDialogoRegistrar() {
         List<String> opciones = List.of("Ingreso (pago de orden)", "Gasto");
-        ChoiceDialog<String> eleccion = new ChoiceDialog<>(opciones.get(0), opciones);
-        eleccion.setTitle("Registrar movimiento");
-        eleccion.setHeaderText("¿Qué movimiento deseas registrar?");
-        eleccion.setContentText("Tipo:");
+        ComboBox<String> tipo = new ComboBox<>(
+                FXCollections.observableArrayList(opciones));
+        tipo.getSelectionModel().selectFirst();
+        tipo.getStyleClass().add("form-field");
+        tipo.setMaxWidth(Double.MAX_VALUE);
 
-        Optional<String> resultado = eleccion.showAndWait();
-        if (resultado.isEmpty()) {
+        GridPane formulario = crearGridFormulario();
+        formulario.addRow(0, etiquetaFormulario("Tipo:"), tipo);
+
+        VBox seccion = crearSeccionFormulario("Tipo de movimiento", formulario);
+        VBox contenido = crearPopupFormulario("Registrar movimiento",
+                "Selecciona el tipo de movimiento que deseas registrar.",
+                440.0, 220.0, seccion);
+
+        Dialog<ButtonType> dialogo = new Dialog<>();
+        dialogo.setTitle("Registrar movimiento");
+        if (btnRegistrarIngresoGasto.getScene() != null) {
+            dialogo.initOwner(btnRegistrarIngresoGasto.getScene().getWindow());
+        }
+
+        ButtonType continuar = new ButtonType("Continuar", ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancelar = new ButtonType("Cancelar",
+                ButtonBar.ButtonData.CANCEL_CLOSE);
+        dialogo.getDialogPane().getButtonTypes().addAll(continuar, cancelar);
+        dialogo.getDialogPane().setContent(contenido);
+        dialogo.getDialogPane().setPrefWidth(480.0);
+        aplicarEstiloDialogo(dialogo);
+        aplicarEstiloBotones(dialogo, continuar, cancelar);
+
+        Optional<ButtonType> resultado = dialogo.showAndWait();
+        if (resultado.isEmpty() || resultado.get() != continuar) {
             return;
         }
 
-        if (resultado.get().startsWith("Ingreso")) {
+        if (tipo.getValue() != null && tipo.getValue().startsWith("Ingreso")) {
             abrirDialogoPago(null);
         } else {
             abrirDialogoGasto(null);
@@ -660,11 +686,14 @@ public class FinanzasController {
         FormularioPago formulario = new FormularioPago(
                 ordenes, metodosPago, existente);
 
+        String titulo = existente == null
+                ? "Registrar ingreso" : "Editar ingreso";
+        String subtitulo = existente == null
+                ? "Registra el pago de una orden de trabajo."
+                : "Actualiza los datos del pago seleccionado.";
+
         Dialog<ButtonType> dialogo = new Dialog<>();
-        dialogo.setTitle(existente == null ? "Registrar ingreso" : "Editar ingreso");
-        dialogo.setHeaderText(existente == null
-                ? "Registrar un pago o factura"
-                : "Editar el pago seleccionado");
+        dialogo.setTitle(titulo);
         if (tvTransacciones.getScene() != null) {
             dialogo.initOwner(tvTransacciones.getScene().getWindow());
         }
@@ -673,8 +702,10 @@ public class FinanzasController {
         ButtonType cancelar = new ButtonType("Cancelar",
                 ButtonBar.ButtonData.CANCEL_CLOSE);
         dialogo.getDialogPane().getButtonTypes().addAll(guardar, cancelar);
-        dialogo.getDialogPane().setContent(formulario.contenido());
-        dialogo.getDialogPane().setPrefWidth(560.0);
+        dialogo.getDialogPane().setContent(formulario.contenido(titulo, subtitulo));
+        dialogo.getDialogPane().setPrefWidth(600.0);
+        aplicarEstiloDialogo(dialogo);
+        aplicarEstiloBotones(dialogo, guardar, cancelar);
 
         Button botonGuardar = (Button) dialogo.getDialogPane().lookupButton(guardar);
         botonGuardar.addEventFilter(ActionEvent.ACTION, evento -> {
@@ -743,11 +774,14 @@ public class FinanzasController {
         FormularioGasto formulario = new FormularioGasto(
                 categoriasGasto, existente);
 
+        String titulo = existente == null
+                ? "Registrar gasto" : "Editar gasto";
+        String subtitulo = existente == null
+                ? "Registra un gasto del taller."
+                : "Actualiza los datos del gasto seleccionado.";
+
         Dialog<ButtonType> dialogo = new Dialog<>();
-        dialogo.setTitle(existente == null ? "Registrar gasto" : "Editar gasto");
-        dialogo.setHeaderText(existente == null
-                ? "Registrar un gasto del taller"
-                : "Editar el gasto seleccionado");
+        dialogo.setTitle(titulo);
         if (tvTransacciones.getScene() != null) {
             dialogo.initOwner(tvTransacciones.getScene().getWindow());
         }
@@ -756,8 +790,10 @@ public class FinanzasController {
         ButtonType cancelar = new ButtonType("Cancelar",
                 ButtonBar.ButtonData.CANCEL_CLOSE);
         dialogo.getDialogPane().getButtonTypes().addAll(guardar, cancelar);
-        dialogo.getDialogPane().setContent(formulario.contenido());
-        dialogo.getDialogPane().setPrefWidth(500.0);
+        dialogo.getDialogPane().setContent(formulario.contenido(titulo, subtitulo));
+        dialogo.getDialogPane().setPrefWidth(560.0);
+        aplicarEstiloDialogo(dialogo);
+        aplicarEstiloBotones(dialogo, guardar, cancelar);
 
         Button botonGuardar = (Button) dialogo.getDialogPane().lookupButton(guardar);
         botonGuardar.addEventFilter(ActionEvent.ACTION, evento -> {
@@ -846,13 +882,40 @@ public class FinanzasController {
             return;
         }
 
-        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        Dialog<ButtonType> confirmacion = new Dialog<>();
         confirmacion.setTitle("Eliminar movimiento");
-        confirmacion.setHeaderText("¿Eliminar el movimiento seleccionado?");
-        confirmacion.setContentText(transaccion.concepto());
+        if (tvTransacciones.getScene() != null) {
+            confirmacion.initOwner(tvTransacciones.getScene().getWindow());
+        }
+
+        ButtonType eliminar = new ButtonType("Eliminar", ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancelar = new ButtonType("Cancelar",
+                ButtonBar.ButtonData.CANCEL_CLOSE);
+        confirmacion.getDialogPane().getButtonTypes().addAll(eliminar, cancelar);
+
+        Label detalle = new Label(transaccion.concepto());
+        detalle.getStyleClass().add("detail-value");
+        detalle.setWrapText(true);
+
+        VBox seccion = crearSeccionFormulario("Movimiento seleccionado", detalle);
+        VBox contenido = crearPopupFormulario("Eliminar movimiento",
+                "¿Confirmas que deseas eliminar este movimiento?",
+                480.0, 220.0, seccion);
+        confirmacion.getDialogPane().setContent(contenido);
+        confirmacion.getDialogPane().setPrefWidth(520.0);
+        aplicarEstiloDialogo(confirmacion);
+
+        Button botonEliminar = (Button) confirmacion.getDialogPane().lookupButton(eliminar);
+        if (botonEliminar != null) {
+            botonEliminar.getStyleClass().add("button-danger");
+        }
+        Button botonCancelar = (Button) confirmacion.getDialogPane().lookupButton(cancelar);
+        if (botonCancelar != null) {
+            botonCancelar.getStyleClass().add("button-secondary");
+        }
 
         Optional<ButtonType> resultado = confirmacion.showAndWait();
-        if (resultado.isEmpty() || resultado.get() != ButtonType.OK) {
+        if (resultado.isEmpty() || resultado.get() != eliminar) {
             return;
         }
 
@@ -1006,23 +1069,23 @@ public class FinanzasController {
             }
         }
 
-        private VBox contenido() {
-            GridPane grid = crearGrid();
+        private VBox contenido(String titulo, String subtitulo) {
+            GridPane grid = crearGridFormulario();
             int fila = 0;
-            grid.addRow(fila++, new Label("Orden:"), orden);
-            grid.addRow(fila++, new Label("Método:"), metodo);
-            grid.addRow(fila++, new Label("Monto:"), monto);
-            grid.addRow(fila++, new Label("Fecha:"), fecha);
-            grid.addRow(fila, new Label("Estado:"), estado);
+            grid.addRow(fila++, etiquetaFormulario("Orden:"), orden);
+            grid.addRow(fila++, etiquetaFormulario("Método:"), metodo);
+            grid.addRow(fila++, etiquetaFormulario("Monto:"), monto);
+            grid.addRow(fila++, etiquetaFormulario("Fecha:"), fecha);
+            grid.addRow(fila, etiquetaFormulario("Estado:"), estado);
 
             for (var control : List.of(orden, metodo, monto, fecha, estado)) {
+                control.getStyleClass().add("form-field");
                 control.setMaxWidth(Double.MAX_VALUE);
                 GridPane.setHgrow(control, Priority.ALWAYS);
             }
 
-            VBox contenido = new VBox(10.0, grid);
-            contenido.setPrefWidth(520.0);
-            return contenido;
+            VBox seccion = crearSeccionFormulario("Datos del ingreso", grid);
+            return crearPopupFormulario(titulo, subtitulo, 560.0, 360.0, seccion);
         }
 
         private String validar() {
@@ -1101,24 +1164,24 @@ public class FinanzasController {
             }
         }
 
-        private VBox contenido() {
-            GridPane grid = crearGrid();
+        private VBox contenido(String titulo, String subtitulo) {
+            GridPane grid = crearGridFormulario();
             int fila = 0;
-            grid.addRow(fila++, new Label("Concepto:"), concepto);
-            grid.addRow(fila++, new Label("Monto:"), monto);
-            grid.addRow(fila++, new Label("Fecha:"), fecha);
-            grid.addRow(fila++, new Label("Categoría:"), categoria);
-            grid.addRow(fila, new Label("Descripción:"), descripcion);
+            grid.addRow(fila++, etiquetaFormulario("Concepto:"), concepto);
+            grid.addRow(fila++, etiquetaFormulario("Monto:"), monto);
+            grid.addRow(fila++, etiquetaFormulario("Fecha:"), fecha);
+            grid.addRow(fila++, etiquetaFormulario("Categoría:"), categoria);
+            grid.addRow(fila, etiquetaFormulario("Descripción:"), descripcion);
 
             for (var control : List.of(concepto, monto, fecha, categoria,
                     descripcion)) {
+                control.getStyleClass().add("form-field");
                 control.setMaxWidth(Double.MAX_VALUE);
                 GridPane.setHgrow(control, Priority.ALWAYS);
             }
 
-            VBox contenido = new VBox(10.0, grid);
-            contenido.setPrefWidth(470.0);
-            return contenido;
+            VBox seccion = crearSeccionFormulario("Datos del gasto", grid);
+            return crearPopupFormulario(titulo, subtitulo, 520.0, 380.0, seccion);
         }
 
         private String validar() {
@@ -1314,16 +1377,91 @@ public class FinanzasController {
         }
     }
 
-    private static GridPane crearGrid() {
+    // ---------------------------------------------------------------------
+    // Estructura visual compartida de los diálogos de formulario
+    // ---------------------------------------------------------------------
+
+    private static VBox crearPopupFormulario(String titulo, String subtitulo,
+            double ancho, double altoViewport, VBox... secciones) {
+        Label lblTitulo = new Label(titulo);
+        lblTitulo.getStyleClass().add("page-title");
+
+        Label lblSubtitulo = new Label(subtitulo);
+        lblSubtitulo.getStyleClass().add("text-muted-sm");
+        lblSubtitulo.setWrapText(true);
+
+        VBox cabecera = new VBox(2.0, lblTitulo, lblSubtitulo);
+
+        VBox contenido = new VBox(12.0, secciones);
+        ScrollPane scroll = new ScrollPane(contenido);
+        scroll.setFitToWidth(true);
+        scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        // Mantiene visible la barra de botones del diálogo.
+        scroll.setPrefViewportHeight(altoViewport);
+        scroll.setMaxHeight(Double.MAX_VALUE);
+        scroll.getStyleClass().add("view-scroll");
+        VBox.setVgrow(scroll, Priority.ALWAYS);
+
+        VBox popup = new VBox(12.0, cabecera, scroll);
+        popup.getStyleClass().add("form-popup");
+        popup.setPrefWidth(ancho);
+        return popup;
+    }
+
+    private static VBox crearSeccionFormulario(String titulo, Node contenido) {
+        Label lblTitulo = new Label(titulo);
+        lblTitulo.getStyleClass().add("card-title");
+
+        VBox seccion = new VBox(10.0, lblTitulo, contenido);
+        seccion.getStyleClass().add("form-section");
+        return seccion;
+    }
+
+    private static Label etiquetaFormulario(String texto) {
+        Label etiqueta = new Label(texto);
+        etiqueta.getStyleClass().add("form-label");
+        return etiqueta;
+    }
+
+    private static GridPane crearGridFormulario() {
         GridPane grid = new GridPane();
-        grid.setHgap(10.0);
-        grid.setVgap(8.0);
+        grid.setHgap(12.0);
+        grid.setVgap(10.0);
+        grid.setMaxWidth(Double.MAX_VALUE);
 
         ColumnConstraints etiquetas = new ColumnConstraints();
+        etiquetas.setMinWidth(140.0);
+        etiquetas.setPrefWidth(140.0);
         ColumnConstraints controles = new ColumnConstraints();
         controles.setHgrow(Priority.ALWAYS);
         grid.getColumnConstraints().addAll(etiquetas, controles);
         return grid;
+    }
+
+    private static void aplicarEstiloDialogo(Dialog<?> dialogo) {
+        dialogo.setHeaderText(null);
+
+        DialogPane panel = dialogo.getDialogPane();
+        panel.getStyleClass().add("form-dialog");
+
+        var hoja = FinanzasController.class.getResource(
+                "/styles/comun/vistas-formularios.css");
+        if (hoja != null) {
+            panel.getStylesheets().add(hoja.toExternalForm());
+        }
+    }
+
+    private static void aplicarEstiloBotones(Dialog<ButtonType> dialogo,
+            ButtonType principal, ButtonType cancelar) {
+        Button botonPrincipal = (Button) dialogo.getDialogPane().lookupButton(principal);
+        if (botonPrincipal != null) {
+            botonPrincipal.getStyleClass().add("button-primary");
+        }
+
+        Button botonCancelar = (Button) dialogo.getDialogPane().lookupButton(cancelar);
+        if (botonCancelar != null) {
+            botonCancelar.getStyleClass().add("button-secondary");
+        }
     }
 
     private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {

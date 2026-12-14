@@ -19,8 +19,10 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Dialog;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -481,14 +483,14 @@ public class ServiciosController {
 
         Dialog<ButtonType> dialogo = new Dialog<>();
         dialogo.setTitle("Nueva Orden de Trabajo");
-        dialogo.setHeaderText("Registrar una orden de trabajo");
         asignarPropietario(dialogo);
 
         ButtonType guardar = new ButtonType("Guardar", ButtonBar.ButtonData.OK_DONE);
         ButtonType cancelar = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
         dialogo.getDialogPane().getButtonTypes().addAll(guardar, cancelar);
         dialogo.getDialogPane().setContent(formulario.contenido());
-        dialogo.getDialogPane().setPrefWidth(620);
+        dialogo.getDialogPane().setPrefWidth(680);
+        aplicarEstiloDialogo(dialogo, guardar, cancelar);
 
         Button botonGuardar = (Button) dialogo.getDialogPane().lookupButton(guardar);
         botonGuardar.addEventFilter(ActionEvent.ACTION, evento -> {
@@ -602,14 +604,14 @@ public class ServiciosController {
 
         Dialog<ButtonType> dialogo = new Dialog<>();
         dialogo.setTitle("Nuevo Servicio");
-        dialogo.setHeaderText("Registrar un nuevo servicio");
         asignarPropietario(dialogo);
 
         ButtonType guardar = new ButtonType("Guardar", ButtonBar.ButtonData.OK_DONE);
         ButtonType cancelar = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
         dialogo.getDialogPane().getButtonTypes().addAll(guardar, cancelar);
-        dialogo.getDialogPane().setContent(formulario.contenido(false));
-        dialogo.getDialogPane().setPrefWidth(540);
+        dialogo.getDialogPane().setContent(formulario.contenido(false, null));
+        dialogo.getDialogPane().setPrefWidth(640);
+        aplicarEstiloDialogo(dialogo, guardar, cancelar);
 
         Button botonGuardar = (Button) dialogo.getDialogPane().lookupButton(guardar);
         botonGuardar.addEventFilter(ActionEvent.ACTION, evento -> {
@@ -663,14 +665,15 @@ public class ServiciosController {
 
         Dialog<ButtonType> dialogo = new Dialog<>();
         dialogo.setTitle("Editar Servicio");
-        dialogo.setHeaderText("Editar el servicio ID " + servicio.getIdServicio());
         asignarPropietario(dialogo);
 
         ButtonType guardar = new ButtonType("Guardar", ButtonBar.ButtonData.OK_DONE);
         ButtonType cancelar = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
         dialogo.getDialogPane().getButtonTypes().addAll(guardar, cancelar);
-        dialogo.getDialogPane().setContent(formulario.contenido(true));
-        dialogo.getDialogPane().setPrefWidth(540);
+        dialogo.getDialogPane().setContent(formulario.contenido(true,
+                "Actualiza el servicio ID " + servicio.getIdServicio() + "."));
+        dialogo.getDialogPane().setPrefWidth(640);
+        aplicarEstiloDialogo(dialogo, guardar, cancelar);
 
         Button botonGuardar = (Button) dialogo.getDialogPane().lookupButton(guardar);
         botonGuardar.addEventFilter(ActionEvent.ACTION, evento -> {
@@ -1248,6 +1251,91 @@ public class ServiciosController {
         }
     }
 
+    // ---------------------------------------------------------------------
+    // Estructura visual compartida de los diálogos de formulario
+    // ---------------------------------------------------------------------
+
+    private static VBox crearPopupFormulario(String titulo, String subtitulo,
+            double ancho, double altoViewport, VBox... secciones) {
+        Label lblTitulo = new Label(titulo);
+        lblTitulo.getStyleClass().add("page-title");
+
+        Label lblSubtitulo = new Label(subtitulo);
+        lblSubtitulo.getStyleClass().add("text-muted-sm");
+        lblSubtitulo.setWrapText(true);
+
+        VBox cabecera = new VBox(2.0, lblTitulo, lblSubtitulo);
+
+        VBox contenido = new VBox(12.0, secciones);
+        ScrollPane scroll = new ScrollPane(contenido);
+        scroll.setFitToWidth(true);
+        scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        // Mantiene visible la barra de botones del diálogo.
+        scroll.setPrefViewportHeight(altoViewport);
+        scroll.setMaxHeight(Double.MAX_VALUE);
+        scroll.getStyleClass().add("view-scroll");
+        VBox.setVgrow(scroll, Priority.ALWAYS);
+
+        VBox popup = new VBox(12.0, cabecera, scroll);
+        popup.getStyleClass().add("form-popup");
+        popup.setPrefWidth(ancho);
+        return popup;
+    }
+
+    private static VBox crearSeccionFormulario(String titulo, GridPane grid) {
+        Label lblTitulo = new Label(titulo);
+        lblTitulo.getStyleClass().add("card-title");
+
+        VBox seccion = new VBox(10.0, lblTitulo, grid);
+        seccion.getStyleClass().add("form-section");
+        return seccion;
+    }
+
+    private static GridPane crearGridFormulario() {
+        GridPane grid = new GridPane();
+        grid.setHgap(12.0);
+        grid.setVgap(10.0);
+        grid.setMaxWidth(Double.MAX_VALUE);
+
+        ColumnConstraints etiquetas = new ColumnConstraints();
+        etiquetas.setMinWidth(140.0);
+        etiquetas.setPrefWidth(140.0);
+        ColumnConstraints controles = new ColumnConstraints();
+        controles.setHgrow(Priority.ALWAYS);
+        grid.getColumnConstraints().addAll(etiquetas, controles);
+        return grid;
+    }
+
+    private static Label etiquetaFormulario(String texto) {
+        Label etiqueta = new Label(texto);
+        etiqueta.getStyleClass().add("form-label");
+        return etiqueta;
+    }
+
+    private static void aplicarEstiloDialogo(Dialog<?> dialogo,
+            ButtonType guardar, ButtonType cancelar) {
+        dialogo.setHeaderText(null);
+
+        DialogPane panel = dialogo.getDialogPane();
+        panel.getStyleClass().add("form-dialog");
+
+        var hoja = ServiciosController.class.getResource(
+                "/styles/comun/vistas-formularios.css");
+        if (hoja != null) {
+            panel.getStylesheets().add(hoja.toExternalForm());
+        }
+
+        Button botonGuardar = (Button) panel.lookupButton(guardar);
+        if (botonGuardar != null) {
+            botonGuardar.getStyleClass().add("button-primary");
+        }
+
+        Button botonCancelar = (Button) panel.lookupButton(cancelar);
+        if (botonCancelar != null) {
+            botonCancelar.getStyleClass().add("button-secondary");
+        }
+    }
+
     private void mostrarPendiente(String detalle) {
         mostrarAlerta(Alert.AlertType.INFORMATION, TITULO_PENDIENTE,
                 detalle + "\n\n" + MENSAJE_PENDIENTE);
@@ -1403,37 +1491,41 @@ public class ServiciosController {
                     servicioSeleccionado.getPrecioManoObra()));
         }
 
-        private GridPane contenido() {
-            GridPane grid = new GridPane();
-            grid.setHgap(10);
-            grid.setVgap(8);
-            grid.setPrefWidth(580);
-
-            ColumnConstraints columnaEtiquetas = new ColumnConstraints();
-            ColumnConstraints columnaControles = new ColumnConstraints();
-            columnaControles.setHgrow(Priority.ALWAYS);
-            grid.getColumnConstraints().addAll(columnaEtiquetas, columnaControles);
+        private VBox contenido() {
+            GridPane general = crearGridFormulario();
 
             int fila = 0;
-            grid.addRow(fila++, new Label("Vehículo:"), vehiculo);
-            grid.addRow(fila++, new Label("Servicio:"), servicio);
-            grid.addRow(fila++, new Label("Técnico:"), empleado);
-            grid.addRow(fila++, new Label("Fecha de ingreso:"), fechaIngreso);
-            grid.addRow(fila++, new Label("Fecha de entrega:"), fechaEntrega);
-            grid.addRow(fila++, new Label("Diagnóstico:"), diagnostico);
-            grid.addRow(fila++, new Label("Kilometraje:"), kilometraje);
-            grid.addRow(fila++, new Label("Estado:"), estado);
-            grid.addRow(fila++, new Label("Prioridad:"), prioridad);
-            grid.addRow(fila, new Label("Costo estimado:"), costo);
+            general.addRow(fila++, etiquetaFormulario("Vehículo:"), vehiculo);
+            general.addRow(fila++, etiquetaFormulario("Servicio:"), servicio);
+            general.addRow(fila++, etiquetaFormulario("Técnico:"), empleado);
+            general.addRow(fila++, etiquetaFormulario("Fecha de ingreso:"), fechaIngreso);
+            general.addRow(fila, etiquetaFormulario("Fecha de entrega:"), fechaEntrega);
+
+            GridPane seguimiento = crearGridFormulario();
+
+            fila = 0;
+            seguimiento.addRow(fila++, etiquetaFormulario("Diagnóstico:"), diagnostico);
+            seguimiento.addRow(fila++, etiquetaFormulario("Kilometraje:"), kilometraje);
+            seguimiento.addRow(fila++, etiquetaFormulario("Estado:"), estado);
+            seguimiento.addRow(fila++, etiquetaFormulario("Prioridad:"), prioridad);
+            seguimiento.addRow(fila, etiquetaFormulario("Costo estimado:"), costo);
 
             for (var control : List.of(vehiculo, servicio, empleado, fechaIngreso,
                     fechaEntrega, diagnostico, kilometraje, estado, prioridad,
                     costo)) {
+                control.getStyleClass().add("form-field");
                 control.setMaxWidth(Double.MAX_VALUE);
                 GridPane.setHgrow(control, Priority.ALWAYS);
             }
 
-            return grid;
+            VBox seccionGeneral = crearSeccionFormulario(
+                    "Vehículo y servicio", general);
+            VBox seccionSeguimiento = crearSeccionFormulario(
+                    "Diagnóstico y seguimiento", seguimiento);
+
+            return crearPopupFormulario("Nueva Orden de Trabajo",
+                    "Registra la orden, asigna el técnico y define el diagnóstico.",
+                    640.0, 440.0, seccionGeneral, seccionSeguimiento);
         }
 
         private String validar() {
@@ -1545,34 +1637,35 @@ public class ServiciosController {
             activo.setSelected(true);
         }
 
-        private GridPane contenido(boolean edicion) {
-            GridPane grid = new GridPane();
-            grid.setHgap(10);
-            grid.setVgap(8);
-            grid.setPrefWidth(500);
-
-            ColumnConstraints columnaEtiquetas = new ColumnConstraints();
-            ColumnConstraints columnaControles = new ColumnConstraints();
-            columnaControles.setHgrow(Priority.ALWAYS);
-            grid.getColumnConstraints().addAll(columnaEtiquetas, columnaControles);
+        private VBox contenido(boolean edicion, String subtitulo) {
+            GridPane grid = crearGridFormulario();
 
             int fila = 0;
-            grid.addRow(fila++, new Label("Nombre:"), nombre);
-            grid.addRow(fila++, new Label("Descripción:"), descripcion);
-            grid.addRow(fila++, new Label("Tipo de servicio:"), tipo);
-            grid.addRow(fila++, new Label("Duración (min):"), duracion);
-            grid.addRow(fila++, new Label("Precio mano de obra:"), precio);
-            grid.addRow(fila++, new Label("Repuestos:"), repuestos);
+            grid.addRow(fila++, etiquetaFormulario("Nombre:"), nombre);
+            grid.addRow(fila++, etiquetaFormulario("Descripción:"), descripcion);
+            grid.addRow(fila++, etiquetaFormulario("Tipo de servicio:"), tipo);
+            grid.addRow(fila++, etiquetaFormulario("Duración (min):"), duracion);
+            grid.addRow(fila++, etiquetaFormulario("Precio mano de obra:"), precio);
+            grid.addRow(fila++, etiquetaFormulario("Repuestos:"), repuestos);
             if (edicion) {
-                grid.addRow(fila, new Label("Estado:"), activo);
+                grid.addRow(fila, etiquetaFormulario("Estado:"), activo);
             }
 
             for (var control : List.of(nombre, descripcion, tipo, duracion, precio)) {
+                control.getStyleClass().add("form-field");
                 control.setMaxWidth(Double.MAX_VALUE);
                 GridPane.setHgrow(control, Priority.ALWAYS);
             }
 
-            return grid;
+            VBox seccion = crearSeccionFormulario("Datos del servicio", grid);
+
+            String textoTitulo = edicion ? "Editar Servicio" : "Nuevo Servicio";
+            String textoSubtitulo = subtitulo == null
+                    ? "Registra el servicio, su duración y tarifa."
+                    : subtitulo;
+
+            return crearPopupFormulario(textoTitulo, textoSubtitulo,
+                    600.0, 400.0, seccion);
         }
 
         private void cargar(Servicio servicio) {

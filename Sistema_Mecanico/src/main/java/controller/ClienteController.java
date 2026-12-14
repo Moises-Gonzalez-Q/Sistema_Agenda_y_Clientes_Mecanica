@@ -20,7 +20,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
-import javafx.scene.control.Separator;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -298,17 +298,26 @@ public class ClienteController {
         }
 
         Dialog<ButtonType> dialogo = new Dialog<>();
-        dialogo.setTitle("Nuevo Cliente y Vehículo");
-        dialogo.setHeaderText("Registrar un cliente con su vehículo");
+        dialogo.setTitle("Registrar Cliente");
+        dialogo.setHeaderText(null);
         dialogo.initOwner(tvClientes.getScene().getWindow());
 
         ButtonType crear = new ButtonType("Crear", ButtonBar.ButtonData.OK_DONE);
         ButtonType cancelar = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
-        dialogo.getDialogPane().getButtonTypes().addAll(crear, cancelar);
-        dialogo.getDialogPane().setContent(formulario.contenido());
-        dialogo.getDialogPane().setPrefWidth(720);
 
-        Button botonCrear = (Button) dialogo.getDialogPane().lookupButton(crear);
+        var panelDialogo = dialogo.getDialogPane();
+        panelDialogo.getStyleClass().add("form-dialog");
+        var hojaEstilos = ClienteController.class.getResource(
+                "/styles/comun/vistas-formularios.css");
+        if (hojaEstilos != null) {
+            panelDialogo.getStylesheets().add(hojaEstilos.toExternalForm());
+        }
+        panelDialogo.getButtonTypes().addAll(crear, cancelar);
+        panelDialogo.setContent(formulario.contenido());
+        panelDialogo.setPrefWidth(720);
+
+        Button botonCrear = (Button) panelDialogo.lookupButton(crear);
+        botonCrear.getStyleClass().add("button-primary");
         botonCrear.addEventFilter(ActionEvent.ACTION, evento -> {
             String error = formulario.validar();
             if (error != null) {
@@ -316,6 +325,9 @@ public class ClienteController {
                 mostrarAlerta(Alert.AlertType.WARNING, "Datos inválidos", error);
             }
         });
+
+        Button botonCancelar = (Button) panelDialogo.lookupButton(cancelar);
+        botonCancelar.getStyleClass().add("button-secondary");
 
         Optional<ButtonType> resultado = dialogo.showAndWait();
         if (resultado.isEmpty() || resultado.get() != crear) {
@@ -544,6 +556,11 @@ public class ClienteController {
             rbElectrico.setToggleGroup(tgCombustible);
             rbCombustion.setSelected(true);
 
+            for (RadioButton radio : List.of(rbAutomovil, rbMoto, rbManual,
+                    rbAutomatico, rbCombustion, rbElectrico)) {
+                radio.getStyleClass().add("form-radio");
+            }
+
             cbMarca.setItems(marcas);
             cbMarca.setPromptText("Selecciona la marca");
             cbModelo.setItems(modelos);
@@ -631,18 +648,28 @@ public class ClienteController {
         }
 
         private VBox contenido() {
-            VBox raiz = new VBox(10.0);
+            VBox raiz = new VBox(12.0);
+            raiz.getStyleClass().add("form-popup");
             raiz.setPrefWidth(680.0);
 
-            Label tituloCliente = new Label("Datos del cliente");
-            GridPane clienteGrid = crearGrid();
-            clienteGrid.addRow(0, new Label("Nombre:"), nombre);
-            clienteGrid.addRow(1, new Label("RUT:"), rut);
-            clienteGrid.addRow(2, new Label("Teléfono:"), telefono);
-            clienteGrid.addRow(3, new Label("Correo:"), correo);
-            clienteGrid.addRow(4, new Label("Dirección:"), direccion);
+            Label titulo = new Label("Registrar Cliente");
+            titulo.getStyleClass().add("page-title");
+            Label subtitulo = new Label(
+                    "Registra los datos del cliente y asocia su vehículo.");
+            subtitulo.getStyleClass().add("text-muted-sm");
+            VBox cabecera = new VBox(2.0, titulo, subtitulo);
 
-            Label tituloVehiculo = new Label("Datos del vehículo");
+            GridPane clienteGrid = crearGrid();
+            clienteGrid.addRow(0, crearEtiqueta("Nombre:"), nombre);
+            clienteGrid.addRow(1, crearEtiqueta("RUT:"), rut);
+            clienteGrid.addRow(2, crearEtiqueta("Teléfono:"), telefono);
+            clienteGrid.addRow(3, crearEtiqueta("Correo:"), correo);
+            clienteGrid.addRow(4, crearEtiqueta("Dirección:"), direccion);
+
+            VBox seccionCliente = new VBox(10.0,
+                    crearTituloSeccion("Datos del cliente"), clienteGrid);
+            seccionCliente.getStyleClass().add("form-section");
+
             GridPane vehiculoGrid = crearGrid();
 
             HBox tipoVehiculo = new HBox(12.0, rbAutomovil, rbMoto);
@@ -650,32 +677,58 @@ public class ClienteController {
             HBox combustible = new HBox(12.0, rbCombustion, rbElectrico);
 
             int fila = 0;
-            vehiculoGrid.addRow(fila++, new Label("Tipo:"), tipoVehiculo);
-            vehiculoGrid.addRow(fila++, new Label("Marca:"), cbMarca);
-            vehiculoGrid.addRow(fila++, new Label("Modelo:"), cbModelo);
-            vehiculoGrid.addRow(fila++, new Label("Patente:"), tfPatente);
-            vehiculoGrid.addRow(fila++, new Label("Año:"), cbAnio);
-            vehiculoGrid.addRow(fila++, new Label("Kilometraje:"), tfKilometraje);
-            vehiculoGrid.addRow(fila++, new Label("Transmisión:"), transmision);
-            vehiculoGrid.addRow(fila, new Label("Combustible:"), combustible);
+            vehiculoGrid.addRow(fila++, crearEtiqueta("Tipo:"), tipoVehiculo);
+            vehiculoGrid.addRow(fila++, crearEtiqueta("Marca:"), cbMarca);
+            vehiculoGrid.addRow(fila++, crearEtiqueta("Modelo:"), cbModelo);
+            vehiculoGrid.addRow(fila++, crearEtiqueta("Patente:"), tfPatente);
+            vehiculoGrid.addRow(fila++, crearEtiqueta("Año:"), cbAnio);
+            vehiculoGrid.addRow(fila++, crearEtiqueta("Kilometraje:"), tfKilometraje);
+            vehiculoGrid.addRow(fila++, crearEtiqueta("Transmisión:"), transmision);
+            vehiculoGrid.addRow(fila, crearEtiqueta("Combustible:"), combustible);
+
+            VBox seccionVehiculo = new VBox(10.0,
+                    crearTituloSeccion("Datos del vehículo"), vehiculoGrid);
+            seccionVehiculo.getStyleClass().add("form-section");
 
             for (var control : List.of(nombre, rut, telefono, correo, direccion,
                     cbMarca, cbModelo, tfPatente, cbAnio, tfKilometraje)) {
+                control.getStyleClass().add("form-field");
                 control.setMaxWidth(Double.MAX_VALUE);
                 GridPane.setHgrow(control, Priority.ALWAYS);
             }
 
-            raiz.getChildren().addAll(
-                    tituloCliente, clienteGrid, new Separator(),
-                    tituloVehiculo, vehiculoGrid);
+            VBox formulario = new VBox(12.0, seccionCliente, seccionVehiculo);
 
+            ScrollPane scroll = new ScrollPane(formulario);
+            scroll.setFitToWidth(true);
+            scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+            // Limita la altura visible para que la barra de botones del
+            // diálogo no quede fuera de la pantalla.
+            scroll.setPrefViewportHeight(440.0);
+            scroll.setMaxHeight(Double.MAX_VALUE);
+            scroll.getStyleClass().add("view-scroll");
+            VBox.setVgrow(scroll, Priority.ALWAYS);
+
+            raiz.getChildren().addAll(cabecera, scroll);
             return raiz;
+        }
+
+        private Label crearEtiqueta(String texto) {
+            Label etiqueta = new Label(texto);
+            etiqueta.getStyleClass().add("form-label");
+            return etiqueta;
+        }
+
+        private Label crearTituloSeccion(String texto) {
+            Label etiqueta = new Label(texto);
+            etiqueta.getStyleClass().add("card-title");
+            return etiqueta;
         }
 
         private GridPane crearGrid() {
             GridPane grid = new GridPane();
-            grid.setHgap(10.0);
-            grid.setVgap(8.0);
+            grid.setHgap(12.0);
+            grid.setVgap(10.0);
 
             ColumnConstraints etiquetas = new ColumnConstraints();
             ColumnConstraints controles = new ColumnConstraints();

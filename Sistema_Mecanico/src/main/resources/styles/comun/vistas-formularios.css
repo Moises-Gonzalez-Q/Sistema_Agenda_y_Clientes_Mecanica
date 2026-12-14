@@ -32,7 +32,9 @@
 }
 
 .text-field,
-.combo-box {
+.text-area,
+.combo-box,
+.date-picker {
     -fx-background-color: rgba(248, 239, 211, 0.045);
     -fx-background-insets: 0;
     -fx-background-radius: 7;
@@ -47,8 +49,16 @@
     -fx-faint-focus-color: transparent;
 }
 
+.text-area,
+.date-picker {
+    -fx-padding: 0;
+}
+
 .text-field:focused,
-.combo-box:focused {
+.text-area:focused,
+.combo-box:focused,
+.date-picker:focused {
+    -fx-background-color: rgba(248, 239, 211, 0.06);
     -fx-border-color: #4EA1AF;
 }
 
@@ -453,6 +463,102 @@
 }
 
 /* --------------------------------------------------------------------------
+   Campos extendidos: TextArea, DatePicker y CheckBox
+   -------------------------------------------------------------------------- */
+
+.text-area .content {
+    -fx-background-color: rgba(248, 239, 211, 0.045);
+    -fx-background-radius: 6;
+    -fx-padding: 4;
+}
+
+.text-area:focused .content {
+    -fx-background-color: rgba(248, 239, 211, 0.06);
+}
+
+.text-area .scroll-pane,
+.text-area .scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.date-picker > .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: #F8EFD3;
+    -fx-prompt-text-fill: rgba(248, 239, 211, 0.45);
+    -fx-padding: 6 8;
+}
+
+.date-picker > .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.date-picker > .arrow-button > .arrow {
+    -fx-background-color: #C0902E;
+}
+
+.date-picker-popup {
+    -fx-background-color: #122130;
+    -fx-border-color: rgba(192, 144, 46, 0.35);
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.date-picker-popup .month-year-pane {
+    -fx-background-color: rgba(248, 239, 211, 0.06);
+}
+
+.date-picker-popup .day-cell {
+    -fx-text-fill: #F8EFD3;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: rgba(78, 161, 175, 0.20);
+}
+
+.date-picker-popup .selected {
+    -fx-background-color: #4EA1AF;
+    -fx-text-fill: #F8EFD3;
+}
+
+.date-picker-popup .week-day-cell {
+    -fx-text-fill: rgba(248, 239, 211, 0.62);
+}
+
+.check-box {
+    -fx-text-fill: rgba(248, 239, 211, 0.82);
+    -fx-font-size: 12px;
+    -fx-mark-color: #122130;
+}
+
+.check-box > .box {
+    -fx-background-color: rgba(248, 239, 211, 0.04);
+    -fx-border-color: rgba(192, 144, 46, 0.45);
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 3;
+}
+
+.check-box:selected > .box {
+    -fx-background-color: #4EA1AF;
+    -fx-border-color: #4EA1AF;
+}
+
+.check-box:selected > .box > .mark {
+    -fx-background-color: #122130;
+    -fx-background-insets: 0;
+}
+
+.check-box:focused > .box {
+    -fx-border-color: #C0902E;
+}
+
+.check-box:selected:focused > .box {
+    -fx-background-color: #4EA1AF;
+    -fx-border-color: #C0902E;
+}
+
+/* --------------------------------------------------------------------------
    Indicadores de suscripción
    -------------------------------------------------------------------------- */
 
@@ -583,7 +689,8 @@
     -fx-text-fill: #C0902E;
 }
 
-.vehicle-popup {
+.vehicle-popup,
+.form-popup {
     -fx-background-color: #122130;
     -fx-padding: 16;
     -fx-background-radius: 12;
@@ -592,12 +699,50 @@
     -fx-border-width: 1;
 }
 
-.vehicle-form-section {
+.vehicle-form-section,
+.form-section {
     -fx-background-color: rgba(248, 239, 211, 0.035);
     -fx-background-radius: 10;
     -fx-border-color: rgba(192, 144, 46, 0.28);
     -fx-border-radius: 10;
     -fx-padding: 12;
+}
+
+/* Diálogo modal que hospeda los popups de formulario. */
+.form-dialog.dialog-pane {
+    -fx-background-color: #122130;
+}
+
+.form-dialog.dialog-pane > .content {
+    -fx-background-color: #122130;
+    -fx-padding: 12;
+}
+
+.form-dialog.dialog-pane > .button-bar > .container {
+    -fx-background-color: #122130;
+    -fx-border-color: rgba(192, 144, 46, 0.28) transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 10 16 16 16;
+}
+
+.form-dialog.dialog-pane .button-primary:focused {
+    -fx-background-color: #4EA1AF;
+    -fx-border-color: #4EA1AF;
+}
+
+.form-dialog.dialog-pane .button-primary:focused:hover {
+    -fx-background-color: #C0902E;
+    -fx-border-color: #C0902E;
+}
+
+.form-dialog.dialog-pane .button-secondary:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: #4EA1AF;
+}
+
+.form-dialog.dialog-pane .button-secondary:focused:hover {
+    -fx-background-color: #4EA1AF;
+    -fx-border-color: #4EA1AF;
 }
 
 

@@ -9,6 +9,8 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
@@ -16,12 +18,15 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Dialog;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.util.StringConverter;
@@ -378,12 +383,15 @@ public class PersonalInternoController {
         FormularioEmpleado formulario = new FormularioEmpleado(turnos);
         formulario.limpiar();
 
-        Dialog<ButtonType> dialogo = crearDialogo(
-                "Registrar Personal", "Nuevo empleado", formulario.contenido());
+        Dialog<ButtonType> dialogo = crearDialogoEstilizado(
+                "Registrar Personal",
+                formulario.contenido("Registrar Personal",
+                        "Completa los datos del nuevo empleado."));
         ButtonType guardar = new ButtonType("Guardar", ButtonBar.ButtonData.OK_DONE);
         ButtonType cancelar = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
         dialogo.getDialogPane().getButtonTypes().addAll(guardar, cancelar);
         dialogo.getDialogPane().setPrefWidth(640);
+        aplicarEstiloBotones(dialogo, guardar, cancelar);
 
         Button botonGuardar = (Button) dialogo.getDialogPane().lookupButton(guardar);
         botonGuardar.addEventFilter(ActionEvent.ACTION, evento -> {
@@ -443,13 +451,16 @@ public class PersonalInternoController {
         FormularioEmpleado formulario = new FormularioEmpleado(turnos);
         formulario.cargar(seleccionado);
 
-        Dialog<ButtonType> dialogo = crearDialogo(
-                "Editar Perfil", seleccionado.getNombreMecanico(),
-                formulario.contenido());
+        Dialog<ButtonType> dialogo = crearDialogoEstilizado(
+                "Editar Perfil",
+                formulario.contenido("Editar Perfil",
+                        "Actualiza el perfil de "
+                                + seleccionado.getNombreMecanico() + "."));
         ButtonType guardar = new ButtonType("Guardar", ButtonBar.ButtonData.OK_DONE);
         ButtonType cancelar = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
         dialogo.getDialogPane().getButtonTypes().addAll(guardar, cancelar);
         dialogo.getDialogPane().setPrefWidth(640);
+        aplicarEstiloBotones(dialogo, guardar, cancelar);
 
         Button botonGuardar = (Button) dialogo.getDialogPane().lookupButton(guardar);
         botonGuardar.addEventFilter(ActionEvent.ACTION, evento -> {
@@ -570,22 +581,32 @@ public class PersonalInternoController {
             }
         });
 
+        comboEmpleado.getStyleClass().add("form-field");
+        comboTurno.getStyleClass().add("form-field");
+        nuevoTurno.getStyleClass().add("button-secondary-xs");
+
         GridPane formulario = crearGrid();
-        formulario.addRow(0, new Label("Empleado:"), comboEmpleado);
-        formulario.addRow(1, new Label("Turno:"), comboTurno);
-        formulario.addRow(2, new Label(""), nuevoTurno);
+        formulario.addRow(0, etiquetaFormulario("Empleado:"), comboEmpleado);
+        formulario.addRow(1, etiquetaFormulario("Turno:"), comboTurno);
         GridPane.setHgrow(comboEmpleado, Priority.ALWAYS);
         GridPane.setHgrow(comboTurno, Priority.ALWAYS);
 
-        VBox contenido = new VBox(10.0, formulario);
-        contenido.setPrefWidth(480.0);
+        VBox seccion = crearSeccionFormulario("Asignación de turno", formulario);
+        HBox acciones = new HBox(nuevoTurno);
+        acciones.setAlignment(Pos.CENTER_RIGHT);
+        seccion.getChildren().add(acciones);
 
-        Dialog<ButtonType> dialogo = crearDialogo(
-                "Asignar Turno", "Asignar turno a un empleado", contenido);
+        VBox contenido = crearPopupFormulario("Asignar Turno",
+                "Selecciona el empleado y el turno que se le asignará.",
+                520.0, 260.0, seccion);
+
+        Dialog<ButtonType> dialogo = crearDialogoEstilizado(
+                "Asignar Turno", contenido);
         ButtonType asignar = new ButtonType("Asignar", ButtonBar.ButtonData.OK_DONE);
         ButtonType cancelar = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
         dialogo.getDialogPane().getButtonTypes().addAll(asignar, cancelar);
         dialogo.getDialogPane().setPrefWidth(560);
+        aplicarEstiloBotones(dialogo, asignar, cancelar);
 
         Button botonAsignar = (Button) dialogo.getDialogPane().lookupButton(asignar);
         botonAsignar.addEventFilter(ActionEvent.ACTION, evento -> {
@@ -642,24 +663,28 @@ public class PersonalInternoController {
         fin.setPromptText("16:00");
 
         GridPane formulario = crearGrid();
-        formulario.addRow(0, new Label("Nombre:"), nombre);
-        formulario.addRow(1, new Label("Hora inicio:"), inicio);
-        formulario.addRow(2, new Label("Hora fin:"), fin);
+        formulario.addRow(0, etiquetaFormulario("Nombre:"), nombre);
+        formulario.addRow(1, etiquetaFormulario("Hora inicio:"), inicio);
+        formulario.addRow(2, etiquetaFormulario("Hora fin:"), fin);
 
         for (var control : List.of(nombre, inicio, fin)) {
+            control.getStyleClass().add("form-field");
             control.setMaxWidth(Double.MAX_VALUE);
             GridPane.setHgrow(control, Priority.ALWAYS);
         }
 
-        VBox contenido = new VBox(10.0, formulario);
-        contenido.setPrefWidth(360.0);
+        VBox seccion = crearSeccionFormulario("Datos del turno", formulario);
+        VBox contenido = crearPopupFormulario("Nuevo Turno",
+                "Define el nombre y el horario del turno.",
+                400.0, 220.0, seccion);
 
-        Dialog<ButtonType> dialogo = crearDialogo(
-                "Nuevo Turno", "Crear un turno", contenido);
+        Dialog<ButtonType> dialogo = crearDialogoEstilizado(
+                "Nuevo Turno", contenido);
         ButtonType crear = new ButtonType("Crear", ButtonBar.ButtonData.OK_DONE);
         ButtonType cancelar = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
         dialogo.getDialogPane().getButtonTypes().addAll(crear, cancelar);
         dialogo.getDialogPane().setPrefWidth(460);
+        aplicarEstiloBotones(dialogo, crear, cancelar);
 
         Button botonCrear = (Button) dialogo.getDialogPane().lookupButton(crear);
         botonCrear.addEventFilter(ActionEvent.ACTION, evento -> {
@@ -806,19 +831,27 @@ public class PersonalInternoController {
         tabla.getColumns().addAll(List.of(colOrden, colIngreso, colEntrega,
                 colVehiculo, colServicio, colEstado, colPrioridad, colAvance,
                 colCosto));
-        tabla.setPrefSize(820.0, 340.0);
+        tabla.setPrefHeight(340.0);
+        tabla.setMaxWidth(Double.MAX_VALUE);
+        tabla.getStyleClass().add("view-table");
 
-        VBox contenido = new VBox(8.0,
-                new Label("Empleado: " + seleccionado.getNombreMecanico()), tabla);
-        contenido.setPrefWidth(840.0);
+        VBox seccion = crearSeccionFormulario("Órdenes registradas", tabla);
+        VBox contenido = crearPopupFormulario("Historial de Trabajos",
+                "Órdenes de " + seleccionado.getNombreMecanico() + ".",
+                820.0, 400.0, seccion);
 
-        Dialog<ButtonType> dialogo = crearDialogo(
-                "Historial de Trabajos",
-                "Órdenes de " + seleccionado.getNombreMecanico(),
-                contenido);
-        dialogo.getDialogPane().getButtonTypes().add(
-                new ButtonType("Cerrar", ButtonBar.ButtonData.CANCEL_CLOSE));
+        Dialog<ButtonType> dialogo = crearDialogoEstilizado(
+                "Historial de Trabajos", contenido);
+
+        ButtonType cerrar = new ButtonType("Cerrar", ButtonBar.ButtonData.CANCEL_CLOSE);
+        dialogo.getDialogPane().getButtonTypes().add(cerrar);
         dialogo.getDialogPane().setPrefWidth(880);
+
+        Button botonCerrar = (Button) dialogo.getDialogPane().lookupButton(cerrar);
+        if (botonCerrar != null) {
+            botonCerrar.getStyleClass().add("button-primary");
+        }
+
         dialogo.showAndWait();
     }
 
@@ -870,29 +903,28 @@ public class PersonalInternoController {
             activo.setSelected(true);
         }
 
-        private VBox contenido() {
+        private VBox contenido(String titulo, String subtitulo) {
             GridPane grid = crearGrid();
-            grid.setPrefWidth(540.0);
 
             int fila = 0;
-            grid.addRow(fila++, new Label("Nombre:"), nombre);
-            grid.addRow(fila++, new Label("Cargo:"), cargo);
-            grid.addRow(fila++, new Label("Especialidad:"), especialidad);
-            grid.addRow(fila++, new Label("Turno:"), turno);
-            grid.addRow(fila++, new Label("Teléfono:"), telefono);
-            grid.addRow(fila++, new Label("Correo:"), correo);
-            grid.addRow(fila++, new Label("Estado:"), estado);
-            grid.addRow(fila, new Label("Activo:"), activo);
+            grid.addRow(fila++, etiquetaFormulario("Nombre:"), nombre);
+            grid.addRow(fila++, etiquetaFormulario("Cargo:"), cargo);
+            grid.addRow(fila++, etiquetaFormulario("Especialidad:"), especialidad);
+            grid.addRow(fila++, etiquetaFormulario("Turno:"), turno);
+            grid.addRow(fila++, etiquetaFormulario("Teléfono:"), telefono);
+            grid.addRow(fila++, etiquetaFormulario("Correo:"), correo);
+            grid.addRow(fila++, etiquetaFormulario("Estado:"), estado);
+            grid.addRow(fila, etiquetaFormulario("Activo:"), activo);
 
             for (var control : List.of(nombre, cargo, especialidad, turno,
                     telefono, correo, estado)) {
+                control.getStyleClass().add("form-field");
                 control.setMaxWidth(Double.MAX_VALUE);
                 GridPane.setHgrow(control, Priority.ALWAYS);
             }
 
-            VBox contenido = new VBox(10.0, grid);
-            contenido.setPrefWidth(560.0);
-            return contenido;
+            VBox seccion = crearSeccionFormulario("Datos del empleado", grid);
+            return crearPopupFormulario(titulo, subtitulo, 600.0, 400.0, seccion);
         }
 
         private void cargar(Empleado empleado) {
@@ -1233,31 +1265,101 @@ public class PersonalInternoController {
         };
     }
 
-    private static GridPane crearGrid() {
-        GridPane grid = new GridPane();
-        grid.setHgap(10.0);
-        grid.setVgap(8.0);
+    // ---------------------------------------------------------------------
+    // Estructura visual compartida de los diálogos de formulario
+    // ---------------------------------------------------------------------
 
-        ColumnConstraints etiquetas = new ColumnConstraints();
-        ColumnConstraints controles = new ColumnConstraints();
-        controles.setHgrow(Priority.ALWAYS);
-        grid.getColumnConstraints().addAll(etiquetas, controles);
+    private static VBox crearPopupFormulario(String titulo, String subtitulo,
+            double ancho, double altoViewport, VBox... secciones) {
+        Label lblTitulo = new Label(titulo);
+        lblTitulo.getStyleClass().add("page-title");
 
-        return grid;
+        Label lblSubtitulo = new Label(subtitulo);
+        lblSubtitulo.getStyleClass().add("text-muted-sm");
+        lblSubtitulo.setWrapText(true);
+
+        VBox cabecera = new VBox(2.0, lblTitulo, lblSubtitulo);
+
+        VBox contenido = new VBox(12.0, secciones);
+        ScrollPane scroll = new ScrollPane(contenido);
+        scroll.setFitToWidth(true);
+        scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        // Mantiene visible la barra de botones del diálogo.
+        scroll.setPrefViewportHeight(altoViewport);
+        scroll.setMaxHeight(Double.MAX_VALUE);
+        scroll.getStyleClass().add("view-scroll");
+        VBox.setVgrow(scroll, Priority.ALWAYS);
+
+        VBox popup = new VBox(12.0, cabecera, scroll);
+        popup.getStyleClass().add("form-popup");
+        popup.setPrefWidth(ancho);
+        return popup;
     }
 
-    private Dialog<ButtonType> crearDialogo(String titulo, String cabecera,
-                                            VBox contenido) {
+    private static VBox crearSeccionFormulario(String titulo, Node contenido) {
+        Label lblTitulo = new Label(titulo);
+        lblTitulo.getStyleClass().add("card-title");
+
+        VBox seccion = new VBox(10.0, lblTitulo, contenido);
+        seccion.getStyleClass().add("form-section");
+        return seccion;
+    }
+
+    private static Label etiquetaFormulario(String texto) {
+        Label etiqueta = new Label(texto);
+        etiqueta.getStyleClass().add("form-label");
+        return etiqueta;
+    }
+
+    private Dialog<ButtonType> crearDialogoEstilizado(String titulo, VBox contenido) {
         Dialog<ButtonType> dialogo = new Dialog<>();
         dialogo.setTitle(titulo);
-        dialogo.setHeaderText(cabecera);
+        dialogo.setHeaderText(null);
 
         if (tvPersonal.getScene() != null) {
             dialogo.initOwner(tvPersonal.getScene().getWindow());
         }
 
-        dialogo.getDialogPane().setContent(contenido);
+        DialogPane panel = dialogo.getDialogPane();
+        panel.getStyleClass().add("form-dialog");
+
+        var hoja = PersonalInternoController.class.getResource(
+                "/styles/comun/vistas-formularios.css");
+        if (hoja != null) {
+            panel.getStylesheets().add(hoja.toExternalForm());
+        }
+
+        panel.setContent(contenido);
         return dialogo;
+    }
+
+    private static void aplicarEstiloBotones(Dialog<ButtonType> dialogo,
+            ButtonType principal, ButtonType cancelar) {
+        Button botonPrincipal = (Button) dialogo.getDialogPane().lookupButton(principal);
+        if (botonPrincipal != null) {
+            botonPrincipal.getStyleClass().add("button-primary");
+        }
+
+        Button botonCancelar = (Button) dialogo.getDialogPane().lookupButton(cancelar);
+        if (botonCancelar != null) {
+            botonCancelar.getStyleClass().add("button-secondary");
+        }
+    }
+
+    private static GridPane crearGrid() {
+        GridPane grid = new GridPane();
+        grid.setHgap(12.0);
+        grid.setVgap(10.0);
+        grid.setMaxWidth(Double.MAX_VALUE);
+
+        ColumnConstraints etiquetas = new ColumnConstraints();
+        etiquetas.setMinWidth(140.0);
+        etiquetas.setPrefWidth(140.0);
+        ColumnConstraints controles = new ColumnConstraints();
+        controles.setHgrow(Priority.ALWAYS);
+        grid.getColumnConstraints().addAll(etiquetas, controles);
+
+        return grid;
     }
 
     private long obtenerIdEmpresa() {
